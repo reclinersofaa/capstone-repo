@@ -247,6 +247,13 @@ populations. The corpus fix, not the population choice, was what drove V-Triad's
 click rank between the two versions — say this if asked, it's the honest finding,
 not a convenient one.
 
+**If asked "what IS the actual rule the model uses, with sources":** see
+`PHISHING_LINK_RULES.md` — a full, cited rule set (UCI Mohammad/Thabtah/McCluskey
+feature set, APWG Global Phishing Survey data, the `@`-symbol and IDN-homograph
+techniques, etc.), scoped explicitly to what a text-only LLM extractor with no
+live network calls can and can't apply. It also proposes a more specific
+replacement for the one-line `suspicious_link` prompt rule, not yet applied.
+
 ---
 
 ## 7. "What's the actual headline number, and what can't you claim from it?"
