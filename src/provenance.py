@@ -76,10 +76,10 @@ SOURCE_REGISTRY = {
         "cleaning": "V-Triad-guided prompts (visceral/tribal/danger); corporate tone, minimal overt cues; fictional entities only",
         "citation": "This project — synthetic V-Triad phishing (no public V-Triad corpus exists).",
     },
-    # ---- planned additions (from the dataset-expansion research) ----
+    # ---- expanded in the dataset-expansion pass (all now ingested; see DATA_PROVENANCE.md "transforms" section) ----
     "nazario": {
         "display_name": "Nazario Phishing Corpus", "kind": "real_phishing", "actual_class": 1,
-        "status": "planned", "origin": "J. Nazario in-the-wild phishing collection",
+        "status": "in_dataset", "origin": "J. Nazario in-the-wild phishing collection",
         "access": "kaggle_csv", "url": "https://monkey.org/~jose/phishing/",
         "mirror": "kaggle:naserabdullahalam/phishing-email-dataset (Nazario.csv)",
         "license": "Academic-use collection — cite original, verify redistribution",
@@ -89,7 +89,7 @@ SOURCE_REGISTRY = {
     },
     "ceas08": {
         "display_name": "CEAS 2008 Live Spam Challenge (phishing subset)", "kind": "real_phishing",
-        "actual_class": 1, "status": "planned", "origin": "CEAS 2008 conference corpus",
+        "actual_class": 1, "status": "in_dataset", "origin": "CEAS 2008 conference corpus",
         "access": "kaggle_csv", "url": "https://www.kaggle.com/datasets/naserabdullahalam/phishing-email-dataset",
         "mirror": "kaggle:naserabdullahalam/phishing-email-dataset (CEAS_08.csv)",
         "license": "Merged Kaggle listing unclear — cite original CEAS-08 source",
@@ -99,7 +99,7 @@ SOURCE_REGISTRY = {
     },
     "nigerian_fraud": {
         "display_name": "Nigerian / 419 Fraudulent Email Corpus", "kind": "real_phishing",
-        "actual_class": 1, "status": "planned", "origin": "Advance-fee (419) fraud email collection",
+        "actual_class": 1, "status": "in_dataset", "origin": "Advance-fee (419) fraud email collection",
         "access": "kaggle_csv", "url": "https://www.kaggle.com/datasets/rtatman/fraudulent-email-corpus",
         "mirror": "kaggle:naserabdullahalam/phishing-email-dataset (Nigerian_Fraud.csv)",
         "license": "Public-domain-style academic corpus — verify", "license_status": "verify",
@@ -108,7 +108,7 @@ SOURCE_REGISTRY = {
     },
     "enron_clean": {
         "display_name": "Enron emails (pre-cleaned)", "kind": "benign", "actual_class": 0,
-        "status": "planned", "origin": "CMU/FERC Enron corpus, parsed",
+        "status": "in_dataset", "origin": "CMU/FERC Enron corpus, parsed",
         "access": "huggingface", "url": "https://huggingface.co/datasets/corbt/enron-emails",
         "license": "Enron corpus is public (CMU/FERC); HF card omits explicit license — cite, do not re-host",
         "license_status": "verify", "retrieved": "2026-07-16",

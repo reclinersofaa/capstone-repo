@@ -30,6 +30,16 @@ distinction you should state up front rather than let the panel discover:
    **Not** used for the headline run. If asked "is this the same 30 people as the
    results," the honest answer is no for the live scorer — say so.
 
+**A third, dormant path exists in code and is worth knowing about before someone else
+finds it:** `AgentV2.random_agent()` (`agent_v2.py:383`) is reachable via
+`run_simulation_v2(population=<anything other than "scenario">, correlated=False)`,
+but `population` defaults to `"scenario"` and takes priority over `correlated` in the
+branching logic — so every actual invocation in this codebase (every script, every
+notebook) always resolves to `build_scenario_agents()`, never this path. It's real,
+unused code, not vestigial dead code — if a panel member greps `agent_v2.py` and asks
+"what's this `random_agent` function," the honest answer is: it exists, it's reachable
+in principle, nothing that produced a reported number ever calls it.
+
 **Why fixed, not random, for the headline run?** Scenario point, not a sample claim.
 The docstring at the top of `scenarios.py` is explicit about this: "Randomness in the
 simulation is confined to the per-cue decision loop (controlled by seed), and
@@ -131,7 +141,7 @@ before any individual cue's own difficulty is factored in.
   geometric mean: `(1-Fatigue)^0.5 * Motivation^0.3 * RoleClarity^0.2`. Geometric,
   not multiplicative-product, specifically because the old multiplicative form
   compressed JP into a narrow [0.05, 0.39] band (said directly in the docstring,
-  agent_v2.py:244) — exponents summing to 1 keep a geometric mean of three [0,1]
+  agent_v2.py:246) — exponents summing to 1 keep a geometric mean of three [0,1]
   factors itself in [0,1] with full dynamic range, no clamp needed.
 - `PerceivedVulnerability` (PV) enters **protectively** — higher PV means lower FPL,
   i.e. more caution. This is deliberate and cited: it matches the sign of the
@@ -141,12 +151,12 @@ before any individual cue's own difficulty is factored in.
 
 **Per-cue adjustment: `get_cue_fpl()`** (agent_v2.py:291). FPL is a *base* rate;
 each individual cue is easier or harder to miss depending on its inherent salience
-(`_CUE_STRENGTH` dict, agent_v2.py:40-50 — e.g. `suspicious_link`/`suspicious_sender`
+(`_CUE_STRENGTH` dict, agent_v2.py:46-56 — e.g. `suspicious_link`/`suspicious_sender`
 = 0.8 strength = hard to miss, `spelling_grammar` = 0.4 = easy to miss):
 `cue_fpl = FPL_base * (1 - CueStrength[cue])`, then two trait-based nudges (age/
 education raise the miss chance for link/sender cues; desk workers with complex
 jobs get a small "exposure" discount on threat/personal-info/too-good-true cues —
-agent_v2.py:302-308), then floored at 0.02 and capped at 0.90 (agent_v2.py:309) so
+agent_v2.py:302-308), then floored at 0.02 and capped at 0.90 (agent_v2.py:310) so
 no cue is ever completely unmissable or completely uncatchable.
 
 **The decision loop itself: `simulate_email()`** (src/decision_loop.py:5-60). Per
@@ -179,7 +189,7 @@ agent_v2.py:107-108).
 **Why hold these two constant specifically?** They're the two traits with the
 largest documented individual-difference effect on phishing susceptibility
 (perceived vulnerability is called out as "Shin-Carley's strongest predictor" at
-agent_v2.py:166). If departments varied on these *and* on workload/fatigue/job
+agent_v2.py:167). If departments varied on these *and* on workload/fatigue/job
 traits simultaneously, any workday or department effect you measured would be a
 tangle of several causes. Holding PV and threshold fixed isolates the workday/
 fatigue/job-trait effect specifically — that's the whole point of this scenario,

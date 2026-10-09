@@ -1,6 +1,6 @@
 # Dataset Provenance & Transparency
 
-> Auto-generated from `data\processed\master_emails_v2.csv` on 2026-09-17 16:54. Do not edit by hand — regenerate with `python -m src.provenance`.
+> Auto-generated from `data\processed\master_emails_v2.csv` on 2026-10-09 12:05. Do not edit by hand — regenerate with `python -m src.provenance`.
 
 **Corpus:** 1595 emails — 797 benign / 798 phishing. 10 segregated sources.
 
@@ -141,6 +141,12 @@ The models that *processed* the corpus are part of the method — the extraction
 **synthetic_generation** — `qwen/qwen3.8-27b (Groq)`
 - Why: best writing quality; only ~24 calls needed at batch_size=4, well under the model's 1000 output-tokens-per-minute cap
 - Note: used ONLY for plain_llm / hybrid_vtriad generation. Fictional entities only. Prior model llama-3.3-70b-versatile was retired by Groq (Sept 2026, confirmed via a live 404) and replaced; groq/compound-mini and gpt-oss-120b were tried first and refuse the phishing-generation prompt outright, even under an academic-research framing.
+
+
+## Corpus transforms applied after ingestion
+
+- **Inert links on every phishing item (Oct 2026).** Each phishing body's URLs were replaced with a subdomain of the reserved `example.com` domain (RFC 2606) as a portal-style address, and phishing bodies without a URL received one. The original source links were usually obviously suspicious or shortened, so link quality varied by source. Normalizing it removes that as a confound between sources; the cue counts reflect wording, not link quality. Benign rows are unchanged. The pre-transform corpus is kept as `master_emails_v2.csv.bak_pre_links`.
+- **Simulated workforce.** The 30 simulated employees are six departments of five each, with fixed scenario baselines (`src/scenarios.py`). These are modelling assumptions, not measured data. Randomness is confined to the per-cue decision loop and is varied across seeds in the robustness analysis.
 
 
 ## Publication policy

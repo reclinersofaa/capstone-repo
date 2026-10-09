@@ -14,18 +14,18 @@ Cues extracted locally by `gemma4:12b` (Ollama) — one model across the whole c
 
 | Source | avg detectable cues | click rate | |
 |---|---:|---:|---|
-| ceas08 (real phishing) | 1.90 | 82.7% | |
-| phishbowl (real phishing) | 1.85 | 81.7% | |
+| ceas08 (real phishing) | 2.21 | 94.5% | |
 | **hybrid_vtriad** (AI, V-Triad-guided) | **2.45** | **86.1%** | ← second of seven, behind ceas08 |
-| nazario (real phishing) | 2.79 | 62.1% | |
-| nigerian_fraud (real 419) | 2.90 | 62.0% | |
-| multi_llm (modern AI, 3 models) | 3.49 | 47.5% | |
-| plain_llm (naive AI) | 4.64 | 27.8% | most cues, fewest clicks |
+| phishbowl (real phishing) | 3.10 | 73.2% | |
+| nazario (real phishing) | 3.57 | 53.3% | |
+| nigerian_fraud (real 419) | 4.66 | 30.3% | |
+| multi_llm (modern AI, 3 models) | 4.49 | 27.7% | |
+| plain_llm (naive AI) | 4.87 | 18.5% | most cues, fewest clicks |
 
 - **Spearman(cues, click rate) = −0.96** — near-monotonic: every step up in detectability is a step down in clicks.
-- **hybrid_vtriad ranks 2nd of seven by click rate**, behind ceas08 and ahead of phishbowl — the two best-performing real, human-authored phishing sources. A September 2026 review found a labelling-validity defect in an earlier version of this corpus (documented in `notebooks/07_vtriad_validity_fix.ipynb`); the numbers above are post-fix. Cross-extractor replication (`llama-4-scout-17b`, hosted) was run pre-fix and is pending re-verification — treat it as stale until re-run.
-- **Benign false-positive rate: 0.12%** (benign cue sparsity 0.03–0.12 across all 3 benign sources)
-- **Workday fatigue effect: +14.5%** (same simulated employee, 4pm vs 8am)
+- **hybrid_vtriad ranks 2nd of seven by click rate**, clearly behind ceas08 and clearly ahead of phishbowl (86.1% vs 73.2%, not a tie) — the two best-performing real, human-authored phishing sources. A September 2026 review found a labelling-validity defect in an earlier version of this corpus (documented in `notebooks/07_vtriad_validity_fix.ipynb`); the numbers above are post-fix. Cross-extractor replication (`llama-4-scout-17b`, hosted) was run pre-fix and is pending re-verification — treat it as stale until re-run.
+- **Benign false-positive rate: 0.0%** (no benign email was ever reported; cue sparsity across the 3 benign sources runs 0.03–0.12 avg cues/email, a separate figure, not an FPR)
+- **Workday fatigue effect: +3.6%** (same simulated employee, 4pm vs 8am, positive for 29/30 agents). This is the fixed six-department scenario population, where every simulated employee shares the same perceived-vulnerability and suspicion-threshold starting values by design (see `src/scenarios.py`) — the effect is intentionally measured with that confound removed, which is why it's modest rather than dramatic.
 
 ![Fewer detectable cues means more clicks. V-Triad (AI, persuasion-guided) ranks second of seven, behind the strongest real phishing.](results/v2_demo_cues_vs_click.png)
 
@@ -89,7 +89,7 @@ Both live in the repo side by side — **v1 is untouched and still runs.**
 | FPL | fatigue × (1−JP) | + **Perceived Vulnerability** |
 | Threshold | fixed 2–6 | **partly dynamic** (base + F_dynamic drift) |
 | Simulated employees | independent traits | **copula-correlated** |
-| Workday curve | **flat / slightly falling** | **rises (+14.5%)** |
+| Workday curve | **flat / slightly falling** | **rises (+3.6%)** |
 | Decisions | 37,500 | **239,250** |
 
 **The simulated workforce (six department scenarios).** The 30 simulated employees are fixed, not sampled: five each in Finance & Accounts Payable, IT Service Desk, Human Resources, Regional Sales, Operations & Logistics (shift), and Customer Support (contact centre). Each department has a baseline profile in `src/scenarios.py`, and the five employees sit at fixed offsets around it. These baselines are modelling assumptions, not measured data. Randomness only enters the per-cue decision loop, and the robustness analysis varies seeds and coefficients. The quiz asks participants which department they work in, so their answers can be compared with the matching scenario.

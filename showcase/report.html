@@ -136,10 +136,10 @@
 <a href="#8-the-workday-fatigue-effect"><span class="toc-num">8</span>The workday fatigue effect</a>
 <a href="#9-controlled-fatigue-experiment"><span class="toc-num">9</span>Controlled fatigue experiment</a>
 <a href="#10-perceived-vulnerability"><span class="toc-num">10</span>Perceived Vulnerability</a>
-<a href="#11-simulated employee-traits-vs-outcome"><span class="toc-num">11</span>Simulated employee traits vs outcome</a>
+<a href="#11-simulated-employee-traits-vs-outcome"><span class="toc-num">11</span>Simulated employee traits vs outcome</a>
 <a href="#12-what-still-dominates-an-honest-decomposition"><span class="toc-num">12</span>What still dominates - an honest decomposition</a>
 <a href="#13-which-cues-get-perceived-by-source"><span class="toc-num">13</span>Which cues get perceived, by source</a>
-<a href="#14-simulated employee-coherence-the-copula"><span class="toc-num">14</span>Simulated employee coherence - the copula</a>
+<a href="#14-simulated-employee-coherence-the-copula"><span class="toc-num">14</span>Simulated employee coherence - the copula</a>
 <a href="#15-robustness-sensitivity"><span class="toc-num">15</span>Robustness &amp; sensitivity</a>
 <a href="#16-organizational-damage-index-shin-carley"><span class="toc-num">16</span>Organizational Damage Index (Shin-Carley)</a>
 <a href="#17-summary"><span class="toc-num">17</span>Summary</a>
@@ -156,7 +156,7 @@
         <span>notebook 06 &middot; full report</span>
       </div>
       <h1>The complete analysis, in one page.</h1>
-      <p class="dek">Every section of <b>06_agent_simulation_v2.ipynb</b> - dataset, cognitive model, headline result, robustness checks, and honest limits - rendered from its actual saved outputs. No code required to read it; nothing here was re-run or altered from the notebook's own results.</p>
+      <p class="dek">Every section of <b>06_agent_simulation_v2.ipynb</b> - dataset, cognitive model, headline result, robustness checks, and honest limits - rendered from a saved run of the notebook. Nothing on this page was hand-edited to look better than the notebook actually printed.</p>
       <div class="quicklinks">
         <a href="quiz.html">Phishing quiz &rarr;</a>
         <a href="index.html">Results summary</a>
@@ -164,6 +164,15 @@
         <a href="#caveats-honest-limits">Jump to caveats</a>
       </div>
     </header>
+
+    <div style="margin:0 0 28px; padding:14px 18px; border:1px solid var(--hairline-strong); border-left:4px solid var(--accent); border-radius:8px; background:var(--accent-wash); color:var(--ink); font-size:.92rem; line-height:1.5">
+      <strong>This page is from an earlier saved run of the notebook and has not been refreshed since.</strong>
+      The notebook has since been re-run against the current corpus; the numbers on <em>this</em> page
+      (e.g. hybrid_vtriad listed below as a "3-way cluster, parity not superiority") are superseded by
+      <a href="index.html">the results summary</a>, which matches the notebook's current output exactly
+      (hybrid_vtriad clearly 2nd of 7 by click rate, ahead of phishbowl, not tied with it). Treat every
+      number below as historical, not current, until this page is regenerated from a fresh export.
+    </div>
 
     <section id="1-the-dataset-expanded-segregated">
 <div class="sec-head"><span class="sec-num">1</span><h2>The dataset - expanded &amp; segregated</h2></div>
@@ -542,7 +551,7 @@ mid PV     0.5449
 high PV    0.6575</pre>
 <figure><img src="report_assets/chart_10.png" alt="Perceived Vulnerability chart" loading="lazy"></figure>
 </section>
-<section id="11-simulated employee-traits-vs-outcome">
+<section id="11-simulated-employee-traits-vs-outcome">
 <div class="sec-head"><span class="sec-num">11</span><h2>Simulated employee traits vs outcome</h2></div>
 <div class="sec-md"><p>Which simulated employee properties actually track susceptibility. (05 had this; kept and extended with the v2 traits.)</p></div>
 <pre class="out">Read the top row: base_threshold dominates; PV is protective; fatigue/FPL are confounded by threshold (see next section).</pre>
@@ -563,7 +572,7 @@ Takeaway: individual caution sets the between-person baseline; fatigue moves eac
 <div class="sec-head"><span class="sec-num">13</span><h2>Which cues get perceived, by source</h2></div>
 <figure><img src="report_assets/v2_cue_heatmap.png" alt="Which cues get perceived, by source chart" loading="lazy"></figure>
 </section>
-<section id="14-simulated employee-coherence-the-copula">
+<section id="14-simulated-employee-coherence-the-copula">
 <div class="sec-head"><span class="sec-num">14</span><h2>Simulated employee coherence - the copula</h2></div>
 <div class="sec-md"><p>v1 drew every trait independently, so a simulated employee could be max-burnout <em>and</em> max-motivation <em>and</em> max-satisfaction. v2 imposes a realistic correlation structure while preserving each trait's exact range.</p></div>
 <pre class="out">correlation matrix (17, 17) | min eigenvalue 0.1355 (PSD -&gt; valid)</pre>

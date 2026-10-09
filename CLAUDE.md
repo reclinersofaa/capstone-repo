@@ -76,16 +76,21 @@ result — extraction never returns `[]` on failure (see the truncation-bug note
 src/                  the model: agent_v2.py, decision_loop.py, dataset_v2.py,
                        groq_client.py, ollama_extractor.py, llm_providers.py
 notebooks/06_*.ipynb  THE analysis — run top-to-bottom, no model needed (cached)
-showcase/index.html   static results page — no model, no keys, host it anywhere
-server/               live scorer web app — the ONLY model-dependent frontend piece
+showcase/              static pages — no model, no keys, host it anywhere; route table in server/README.md
+                       index.html (results), report.html (full notebook export, flagged stale),
+                       quiz.html (human comparison), emails.html (cue highlights + per-dept timeline),
+                       live.html (live scorer frontend)
+server/                FastAPI app serving showcase/ plus /api/score and /api/health — see server/README.md
 scripts/bootstrap.py  run this first, always
 data/cue_cache_v2/gemma4-12b/   the committed, published cue cache (1,595 files)
 README.md, SYSTEM.md, ARCHITECTURE.md, DATA_PROVENANCE.md   docs, in that order of depth
+PANEL_QA.md, PHISHING_LINK_RULES.md   panel-prep Q&A and a cited link-detection rule set, not for the panel to read directly
 ```
 
 ## If you're about to demo this
 
 Run `python scripts/bootstrap.py` on the actual demo machine, in advance, not for the
 first time in front of an audience. If it reports any FAIL, the showcase
-(`showcase/index.html`) still works with zero dependencies — it's pre-baked, static,
+(`showcase/index.html`, `report.html`, `quiz.html`, `emails.html`) still works with zero
+dependencies — it's pre-baked, static,
 and cannot fail live. Treat it as the fallback of last resort.

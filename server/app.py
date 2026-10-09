@@ -64,6 +64,11 @@ def health():
 def score(inp: EmailIn):
     if not (inp.subject.strip() or inp.body.strip()):
         return JSONResponse(status_code=400, content={"error": "Provide at least a subject or a body."})
+    if len(inp.subject) + len(inp.sender) + len(inp.body) > MAX_BODY:
+        # Mirrors /api/quiz/response's guard -- without this, a client can send an
+        # arbitrarily large body straight into a live model call (hosted-API cost,
+        # or a slow local inference) with no server-side limit.
+        return JSONResponse(status_code=413, content={"error": f"Email text too large (max {MAX_BODY} characters combined)."})
     try:
         ext = extract_cues(inp.subject, inp.sender, inp.body)   # <- the swapper
     except RuntimeError as e:

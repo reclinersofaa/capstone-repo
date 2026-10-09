@@ -1,6 +1,6 @@
 # Demo notes (not for the final product)
 
-- The team scenario (index page section 04b, `data/scenarios/demo_roster.csv`,
+- The team scenario (index page section 06, `id="demo-scenario"`, `data/scenarios/demo_roster.csv`,
   `src/demo_roster.py`, `results/demo_scenario_results.csv`) uses illustrative team
   profiles written for the panel presentation. They are not a validated model.
 - Team source labels in the roster (for example "SoSafe 2021", "4C Group", "UW Study")
