@@ -180,6 +180,33 @@
   };
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  // Why a specific link was flagged, computed from the actual researched rule (see
+  // PHISHING_LINK_RULES.md), not a generic label. The base domain alone is never the
+  // reason -- example.com is a valid, reserved domain; this explains what actually fired.
+  var SHORTENERS = ['bit.ly','tinyurl.com','t.co','goo.gl','ow.ly','buff.ly','is.gd','rb.gy'];
+  var ODD_TLDS = ['tk','xyz','top','ml','ga','cf','gq','icu','cam'];
+  function linkReason(rawUrl){
+    var host = '';
+    try { host = new URL(rawUrl).hostname.toLowerCase(); }
+    catch(e){ var m = /^https?:\/\/([^\/\s]+)/i.exec(rawUrl); host = m ? m[1].toLowerCase() : ''; }
+    if (/^https?:\/\/[^\/\s]*@/i.test(rawUrl)) {
+      return 'has an "@" before the real address (' + host + ') -- browsers ignore everything before the @, so the visible part can say anything';
+    }
+    var labels = host.split(':')[0].split('.');
+    var tld = labels[labels.length-1];
+    if (SHORTENERS.indexOf(labels.slice(-2).join('.')) >= 0) {
+      return 'uses a URL shortener (' + host + '), which hides the real destination';
+    }
+    if (ODD_TLDS.indexOf(tld) >= 0) {
+      return 'uses an unusual or free top-level domain (.' + tld + ')';
+    }
+    if (labels.length >= 3) {
+      var sub = labels.slice(0, labels.length-2).join('.');
+      var registrable = labels.slice(-2).join('.');
+      return 'the subdomain "' + sub + '" on ' + registrable + ' does not match what this email is actually about -- ' + registrable + ' itself is an ordinary domain, not inherently suspicious';
+    }
+    return 'domain does not match the email\'s claimed sender or topic';
+  }
   // Purely visual: breaks a wall-of-text body into paragraphs at sentence boundaries
   // (every 2nd sentence). Safe on already-escaped/highlighted HTML -- no cue label
   // or highlight markup contains ". " followed by a capital letter.
@@ -196,22 +223,24 @@
     (cues || []).forEach(function(c){
       if (c === 'suspicious_link'){
         var re = /https?:\/\/[^\s<>"']+/gi, u;
-        while ((u = re.exec(text))) spans.push({s:u.index, e:u.index + u[0].length, c:c});
+        while ((u = re.exec(text))) spans.push({s:u.index, e:u.index + u[0].length, c:c, r: linkReason(u[0])});
         return;
       }
       var m = PAT[c] && PAT[c].exec(text);
       if (m) spans.push({s:m.index, e:m.index + m[0].length, c:c});
     });
     spans.sort(function(a,b){ return a.s - b.s; });
-    var out = '', pos = 0, used = [];
+    var out = '', pos = 0, used = [], linkReasons = [];
     spans.forEach(function(sp){
       if (sp.s < pos) return;
-      out += esc(text.slice(pos, sp.s)) + '<span class="hl c-' + sp.c + '" title="' + esc(CUE[sp.c]) + '">' +
+      var title = sp.r ? (CUE[sp.c] + ': ' + sp.r) : CUE[sp.c];
+      out += esc(text.slice(pos, sp.s)) + '<span class="hl c-' + sp.c + '" title="' + esc(title) + '">' +
              esc(text.slice(sp.s, sp.e)) + '</span>';
       pos = sp.e; used.push(sp.c);
+      if (sp.r) linkReasons.push(sp.r);
     });
     out += esc(text.slice(pos));
-    return {html: paragraphize(out), used: used};
+    return {html: paragraphize(out), used: used, linkReasons: linkReasons};
   }
 
   function renderMail(prefix, sender, subject, body, cues){
@@ -230,6 +259,11 @@
     var chips = '';
     (cues || []).forEach(function(c){
       var located = b.used.indexOf(c) >= 0 || (c === 'suspicious_sender' && senderHl);
+      if (c === 'suspicious_link' && b.linkReasons.length) {
+        chips += '<span class="chip c-suspicious_link" title="' + esc(b.linkReasons.join('; ')) + '">' +
+                 esc(CUE.suspicious_link) + ': ' + esc(b.linkReasons[0]) + '</span>';
+        return;
+      }
       chips += located
         ? '<span class="chip c-' + c + '">' + esc(CUE[c] || c) + '</span>'
         : '<span class="chip nf">' + esc(CUE[c] || c) + ' (no phrase located)</span>';
