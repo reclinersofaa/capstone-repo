@@ -1,5 +1,8 @@
 """Fatigue across the workday vs click rate, plus each metric's correlation with click rate.
-Reads data/simulation_results_v2.csv (main run) and writes results/fatigue_vs_click.png."""
+Reads data/simulation_results_v3.csv (main run) and writes results/fatigue_vs_click.png
+(copied to showcase/report_assets/ for the results page).
+Traits that are CONSTANT across the population (perceived vulnerability, base threshold in
+the scenario workforce) are dropped: their correlation is undefined (0/0), not zero."""
 from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
@@ -7,7 +10,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
-r = pd.read_csv(ROOT / "data" / "simulation_results_v2.csv")
+r = pd.read_csv(ROOT / "data" / "simulation_results_v3.csv")
 r["clicked"] = (r.decision == "clicked").astype(float)
 ph = r[r.actual_class == 1]
 
@@ -19,6 +22,7 @@ cell = ph.groupby(["agent_id", "workday_hour"]).agg(click=("clicked", "mean"), f
                                                     pv=("perceived_vulnerability", "mean"),
                                                     threshold=("suspicion_threshold", "mean"),
                                                     p_click=("p_click", "mean"))
+cell = cell[[c for c in cell.columns if cell[c].nunique() > 1]]  # never correlate a constant trait
 corr = cell.corr()["click"].drop("click").sort_values()
 
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 4.6))
@@ -46,6 +50,8 @@ ax2.set_xlim(-1.05, 1.05); ax2.grid(alpha=.3, axis="x")
 plt.tight_layout()
 out = ROOT / "results" / "fatigue_vs_click.png"
 plt.savefig(out, dpi=150)
+import shutil
+shutil.copy(out, ROOT / "showcase" / "report_assets" / "fatigue_vs_click.png")
 print(by_hour.round(3).to_string())
 print(corr.round(3).to_string())
 print("saved", out)

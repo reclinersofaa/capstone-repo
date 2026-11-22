@@ -89,7 +89,9 @@ which are the two mechanisms that actually explain why this corpus's inert
 `example.com` links get flagged (see `PANEL_QA.md` §6 for the live-tested
 walkthrough of exactly this).
 
-**This is a prompt change, not yet applied.** Changing it would, strictly
+**Status (Nov 2026): applied, then superseded.** The one-line rule above was applied in v2 (commit 9ef5dab); the v3 extractor (`src/cue_rules_v3.py`, rule 9) goes further and encodes this document's lexical features as 19 sub-rules (a–s), with do-not-flag cases. The paragraph below is kept as the original record.
+
+~~This is a prompt change, not yet applied.~~ Changing it would, strictly
 speaking, invalidate the committed cue cache for any email whose `suspicious_link`
 call sits near this boundary, so re-running it against the full 1,595-email
 corpus should be a deliberate decision, not a silent side effect. Say the word

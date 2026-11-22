@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from src.scenarios import DEPARTMENTS  # noqa: E402
 
-RESULTS = ROOT / "data" / "simulation_results_v2.csv"
+RESULTS = ROOT / "data" / "simulation_results_v3.csv"
 EVIDENCE = ROOT / "showcase" / "evidence_items.json"
 OUT = ROOT / "showcase" / "email_timeline.json"
 HOURS = [8.0, 10.0, 12.0, 14.0, 16.0]
@@ -97,6 +97,7 @@ def main():
             "subject": ev.get("subject", ""),
             "sender": ev.get("sender", ""),
             "body": ev.get("body", ""),
+            "attachments": ev.get("attachments", ""),
             "cues": ev.get("cues", []),
             "hours": HOURS,
             "hourly_click_pct": hourly,

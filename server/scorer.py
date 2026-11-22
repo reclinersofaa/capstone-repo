@@ -28,12 +28,13 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-# Stdlib-only import (safe even without numpy / groq installed) — gives us the exact
-# 9-cue taxonomy and the single-email prompt the published extractor used.
-from src.ollama_extractor import OllamaExtractor, VALID_CUES, _PROMPT  # noqa: E402
+# Stdlib-only imports (safe even without numpy / groq installed) — the SAME v3 rules
+# (10 cues incl. suspicious_attachment) the published v3 run used.
+from src.ollama_extractor import OllamaExtractorV3  # noqa: E402
+from src.cue_rules_v3 import format_prompt, parse_cues, apply_absent_field_rules  # noqa: E402
 
 OLLAMA_MODEL = os.getenv("SCORER_OLLAMA_MODEL", "gemma4:12b")
-LIVE_CACHE = str(ROOT / "data" / "cue_cache_live")   # kept separate from the published cache
+LIVE_CACHE = str(ROOT / "data" / "cue_cache_live_v3")   # kept separate from the published cache
 HOURS = [8.0, 10.0, 12.0, 14.0, 16.0]
 HOUR_LABELS = {8: "8am", 10: "10am", 12: "12pm", 14: "2pm", 16: "4pm"}
 _URL_RE = re.compile(r"https?://\S+", re.I)
@@ -44,8 +45,8 @@ _AGENTS = None  # built once, reused across requests (deterministic, seed=42)
 # ---------------------------------------------------------------------------
 # The swapper
 # ---------------------------------------------------------------------------
-def _local_extractor() -> OllamaExtractor:
-    return OllamaExtractor(model=OLLAMA_MODEL, cache_dir=LIVE_CACHE)
+def _local_extractor() -> OllamaExtractorV3:
+    return OllamaExtractorV3(model=OLLAMA_MODEL, cache_dir=LIVE_CACHE)
 
 
 def _hosted_chain() -> list:
@@ -73,47 +74,34 @@ def extractor_status() -> dict:
             "detail": "no local model reachable and no API key configured (.env)"}
 
 
-def _parse_cue_array(text: str) -> list:
-    s, e = text.find("["), text.rfind("]") + 1
-    if s == -1 or e <= 0:
-        return []
-    frag = text[s:e]
-    try:
-        parsed = json.loads(frag)
-        if isinstance(parsed, list):
-            return [c for c in parsed if c in VALID_CUES]
-    except Exception:
-        pass
-    return [c for c in re.findall(r'"([^"]+)"', frag) if c in VALID_CUES]
-
-
-def _hosted_extract(subject, sender, body, urls):
+def _hosted_extract(subject, sender, body, urls, attachments):
     from src import llm_providers
-    prompt = _PROMPT.format(
-        subject=subject or "(none)", sender=sender or "(none)",
-        body=(body or "")[:2000], urls=", ".join(urls) or "none",
-    )
-    text, provider = llm_providers.complete(prompt, max_tokens=120, temperature=0.1, verbose=False)
-    return _parse_cue_array(text), provider
+    prompt = format_prompt(subject, sender, body, urls, attachments)
+    # 200 tokens: all 10 quoted cue names + JSON/markdown framing must fit (80-120 truncated).
+    text, provider = llm_providers.complete(prompt, max_tokens=200, temperature=0.1, verbose=False)
+    # parse_cues salvages a truncated array and RAISES when there is no array at all,
+    # so a provider hiccup surfaces as an error instead of a silent "no cues".
+    return apply_absent_field_rules(parse_cues(text), sender, attachments), provider
 
 
-def extract_cues(subject: str, sender: str, body: str) -> dict:
+def extract_cues(subject: str, sender: str, body: str, attachments: str = "") -> dict:
     """
     Swapper entry point. Returns {cues, engine, mode}. Raises RuntimeError only if
     NEITHER a local model nor a hosted key is usable.
+    `attachments` is metadata text (`name|mime|size_kb`, `;`-joined, or a bare filename).
     """
     urls = _URL_RE.findall(f"{subject}\n{body}")
     # 1) local GPU first (reproducible, free, no keys)
     try:
         ext = _local_extractor()
         if ext.is_available():
-            cues = ext.extract(0, subject or "", sender or "", body or "", urls)
+            cues = ext.extract_v3(subject or "", sender or "", body or "", ";".join(urls), attachments or "")
             return {"cues": cues, "engine": OLLAMA_MODEL, "mode": "local"}
     except Exception:
         pass  # fall through to hosted
     # 2) hosted swap (Groq -> Cerebras -> ...); keys live in .env, server-side only
     if _hosted_chain():
-        cues, provider = _hosted_extract(subject, sender, body, urls)
+        cues, provider = _hosted_extract(subject, sender, body, urls, attachments)
         return {"cues": cues, "engine": provider, "mode": "hosted"}
     raise RuntimeError(
         "No extractor available: local Ollama is not reachable and no hosted key is set. "

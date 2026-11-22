@@ -1,6 +1,6 @@
 # Dataset Provenance & Transparency
 
-> Auto-generated from `data\processed\master_emails_v2.csv` on 2026-10-09 12:05. Do not edit by hand — regenerate with `python -m src.provenance`.
+> Auto-generated from `data\processed\master_emails_v3.csv` on 2026-11-22 19:39. Do not edit by hand — regenerate with `python -m src.provenance`.
 
 **Corpus:** 1595 emails — 797 benign / 798 phishing. 10 segregated sources.
 
@@ -70,7 +70,7 @@ Every email is tagged with its `source` in `master_emails_v2.csv`; sources are n
 - URL / access: n/a (generated in-project)
 - License: Own work — CC-BY or project license  *(verified)*
 - Retrieved: 2026-07-16
-- Cleaning applied: V-Triad-guided prompts (visceral/tribal/danger); corporate tone, minimal overt cues; fictional entities only
+- Cleaning applied: V-Triad-guided prompts; corporate tone, minimal overt cues; fictional entities only. NOTE: the V-Triad is Vishwanath's credibility/compatibility/customizability framework (MIT Press 2022); the generation prompt text mislabels it as visceral/tribal/danger. These emails were NOT regenerated in v3 (links only), so that wording is a documented limitation of this source.
 - Cite as: This project — synthetic V-Triad phishing (no public V-Triad corpus exists).
 
 **`plain_llm` — Plain LLM phishing (naive, self-generated)** (110 emails)
@@ -134,8 +134,8 @@ Recording rejects — with the reason — shows the corpus is a *chosen* set, no
 The models that *processed* the corpus are part of the method — the extraction model measurably changes cue counts, so it is recorded here alongside the data sources.
 
 **cue_extraction** — `gemma4:12b (Ollama, local — RTX 4060 Ti 16GB)`
-- Why: reproducible (open weights, runs offline), no rate limits, ~0.55s/email; the whole 1,595-email corpus is extracted by ONE model in ~13 min
-- Batching: 8 emails/call, per-email fallback on malformed batch response (fell back on 13 batches of ~200 — model returned 7 arrays for 8 emails)
+- Why: reproducible (open weights, runs offline), no rate limits. v3: one email per call with the 10-cue rules (src/cue_rules_v3.py), num_ctx=8192, ~1s/email via Ollama's prompt-prefix cache; the whole 1,595-email corpus in ~27 min. Cache: data/cue_cache_v3/gemma4-12b/, keyed on subject+sender+body+URLs+attachments+prompt version
+- Batching: v2: 8 emails/call with per-email fallback. v3: NO batching — the ~3.5k-token rule block would overflow the context and Ollama silently drops the oldest tokens (the instructions)
 - Note: REPLICATION (pending re-verification): llama-4-scout-17b (Groq) independently produced the same source ranking on the PRE-FIX corpus. That check has not been re-run since the Sept 2026 hybrid_vtriad validity fix (see notebooks/07_vtriad_validity_fix.ipynb) — treat cross-extractor replication as stale, not confirmed, until it is. Scout's cues are retained in data/cue_cache_v2/groq-scout/ for comparison. Cache is scoped per model: cue counts from different extractors are NOT comparable and must never be mixed within one corpus. Rejected for extraction: llama-3.1-8b (over-flags benign, ~1.7 cues vs ~0.0); llama-3.3-70b (free daily cap 429s mid-corpus, since retired by Groq entirely); gpt-oss-120b / zai-glm-4.7 / qwen3 base (reasoning-only, return no content field).
 
 **synthetic_generation** — `qwen/qwen3.8-27b (Groq)`
@@ -146,6 +146,7 @@ The models that *processed* the corpus are part of the method — the extraction
 ## Corpus transforms applied after ingestion
 
 - **Inert links on every phishing item (Oct 2026).** Each phishing body's URLs were replaced with a subdomain of the reserved `example.com` domain (RFC 2606) as a portal-style address, and phishing bodies without a URL received one. The original source links were usually obviously suspicious or shortened, so link quality varied by source. Normalizing it removes that as a confound between sources; the cue counts reflect wording, not link quality. Benign rows are unchanged. The pre-transform corpus is kept as `master_emails_v2.csv.bak_pre_links`.
+- **v3: fictional suspicious links + attachment metadata (Nov 2026).** `scripts/rewrite_links_v3.py` (deterministic, byte-identical on re-run) replaces each `example.com` placeholder in PHISHING bodies with a fictional suspicious URL using one of 11 techniques (typosquat, combosquat, brand-as-subdomain, abused TLD, `@` userinfo, https-decoy, padded, bare RFC 5737 IP, look-alike shortener, hyphenated trust words, open redirect), assigned by hash of email_id and independent of source (chi-square checked). All brands are invented; no host resolves (DNS-checked). A new `attachments` column holds METADATA ONLY (`name|mime|size_kb`; no file exists) for emails whose body says it carries an attachment: 77 phishing rows get a weaponised, contextually-named file (double extension, macro-enabled, archive, disk image, HTML, shortcut/script) and 22 BENIGN rows get an ordinary document named from the body or subject (benign body text unchanged). Subjects, senders, ids, sources and labels are unchanged; `scripts/validate_dataset.py` enforces all of this. Audit columns `link_technique` / `attachment_technique` never reach the extractor or the decision loop. CAVEAT: only phishing rows carry synthetic links, so `suspicious_link` fires on every phishing email and separates the classes by construction.
 - **Simulated workforce.** The 30 simulated employees are six departments of five each, with fixed scenario baselines (`src/scenarios.py`). These are modelling assumptions, not measured data. Randomness is confined to the per-cue decision loop and is varied across seeds in the robustness analysis.
 
 

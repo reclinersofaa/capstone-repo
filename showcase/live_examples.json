@@ -3,89 +3,35 @@
   "label": "V-Triad style",
   "examples": [
    {
+    "email_id": 1553,
     "source": "hybrid_vtriad",
-    "sender": "executive.assistant@acme-corp.com",
-    "subject": "Calendar Update: Q4 Strategy Meeting Location Change",
-    "body": "Good morning, please note that the location for next week's Q4 Strategy Session has moved to the Conference Room B on the 4th floor due to AV maintenance. To ensure the correct attendees are notified and the room is reserved in your personal calendar, please approve the updated invitation via the secure link below. This step also syncs the meeting agenda and pre-read documents to your shared drive folder. Please confirm your attendance by clicking 'Approve' to finalize the logistics with the facilities team. If you are unable to attend, please reply directly to this email to inform the organizer. Your prompt response helps us finalize the headcount for catering. You can review the details here: https://it-helpdesk.example.com/doc/97275a23",
+    "sender": "finance-ops@zenith-solutions.com",
+    "subject": "Invoice #4502 Pending Approval: Vendor Payment Hold",
+    "body": "Good Afternoon, \n\nAn invoice from a preferred vendor has been flagged for manual review due to a minor mismatch in billing details. To prevent payment delays that may affect our service agreements, your approval is needed to release the hold. \n\nPlease review the attached invoice summary and authorize the payment. This action confirms your authorization as a senior stakeholder and clears the transaction for processing. \n\nAccess the approval workflow here: https://otrevia-invoice.com/invoice/verify/9168974d\n\nRegards, \nAccounts Payable Team",
+    "attachments": "Invoice_4502_Pending_Approval.htm|text/html|26",
     "cues": [
-     "suspicious_link"
-    ],
-    "n_cues": 1,
-    "engine": "gemma4:12b",
-    "mode": "cached",
-    "overall_click_rate": 100.0,
-    "per_hour": [
-     {
-      "hour": 8.0,
-      "label": "8am",
-      "click_rate": 100.0,
-      "clicked": 30,
-      "reported": 0,
-      "mean_p_click": 18.6
-     },
-     {
-      "hour": 10.0,
-      "label": "10am",
-      "click_rate": 100.0,
-      "clicked": 30,
-      "reported": 0,
-      "mean_p_click": 19.8
-     },
-     {
-      "hour": 12.0,
-      "label": "12pm",
-      "click_rate": 100.0,
-      "clicked": 30,
-      "reported": 0,
-      "mean_p_click": 22.3
-     },
-     {
-      "hour": 14.0,
-      "label": "2pm",
-      "click_rate": 100.0,
-      "clicked": 30,
-      "reported": 0,
-      "mean_p_click": 26.8
-     },
-     {
-      "hour": 16.0,
-      "label": "4pm",
-      "click_rate": 100.0,
-      "clicked": 30,
-      "reported": 0,
-      "mean_p_click": 34.9
-     }
-    ],
-    "workday_delta": 0.0
-   },
-   {
-    "source": "hybrid_vtriad",
-    "sender": "itsecurity@pulsarcorp.com",
-    "subject": "Security Alert: Unusual Sign-in Activity",
-    "body": "Dear Colleagues, our system has detected unusual sign-in activity from your account. For your security, please verify your login details and change your password if necessary. Further instructions are available on our IT portal. You can review the details here: https://secure-docs.example.com/doc/78b9cab1",
-    "cues": [
-     "generic_greeting",
-     "suspicious_link"
+     "suspicious_link",
+     "suspicious_attachment"
     ],
     "n_cues": 2,
     "engine": "gemma4:12b",
     "mode": "cached",
-    "overall_click_rate": 84.0,
+    "overall_click_rate": 86.0,
     "per_hour": [
      {
       "hour": 8.0,
       "label": "8am",
-      "click_rate": 80.0,
-      "clicked": 24,
-      "reported": 6,
+      "click_rate": 86.7,
+      "clicked": 26,
+      "reported": 4,
       "mean_p_click": 18.6
      },
      {
       "hour": 10.0,
       "label": "10am",
-      "click_rate": 80.0,
-      "clicked": 24,
-      "reported": 6,
+      "click_rate": 83.3,
+      "clicked": 25,
+      "reported": 5,
       "mean_p_click": 19.8
      },
      {
@@ -113,17 +59,19 @@
       "mean_p_click": 34.9
      }
     ],
-    "workday_delta": 10.0
+    "workday_delta": 3.3
    },
    {
+    "email_id": 1524,
     "source": "hybrid_vtriad",
-    "sender": "hr.operations@google-corp-benefitsadmin.com",
-    "subject": "Benefits Enrollment Confirmation – Record Alignment",
-    "body": "Hello,\r\n\r\nFollowing the recent benefits enrollment update for Q2 2026, the HR Operations team is conducting a routine alignment of employee benefit selections with the central records system. This ensures that all enrolled plans reflect correctly in payroll and coverage databases.\r\n\r\nSeveral teams have already reviewed and confirmed their selections earlier this week. As part of this process, you are requested to check your current enrollment summary and acknowledge that the information is accurate.\r\n\r\nThis step is part of the standard administrative cycle and usually requires only a brief review. Please access your summary using the link below.\r\n\r\nReview enrollment details: https://hr-services.example.com/doc/83cdcec0\r\n\r\nNo changes are required unless discrepancies are observed. If everything appears correct, simply submit the acknowledgment.\r\n\r\nWe ask that you complete this step within 48 hours to align with the processing schedule.\r\nHR Operations",
+    "sender": "admin.office@nova-global.com",
+    "subject": "Calendar Sync: H1 Strategic Planning Series",
+    "body": "Hello,\n\nTo keep the H1 Strategic Planning series on schedule, we are consolidating all meeting invites into a single master calendar feed. Your individual calendar entries for the upcoming workshops are currently desynchronized from the central executive view. To ensure your availability is correctly reflected to the leadership team, please accept the updated meeting details.\n\nClick the link below to sync your calendar profile: https://online-verify-service-meetings.net/meetings/confirm/871bd421 This action will confirm your attendance and update your location preferences for the hybrid sessions. Please note that only invited stakeholders can view the attached agenda; the link will briefly prompt for your corporate SSO credentials to verify your entitlement to these documents.\n\nThanks,\nNova Office Management",
+    "attachments": "Calendar_Sync_H1_Strategic.html|text/html|43",
     "cues": [
-     "urgency",
-     "suspicious_sender",
-     "suspicious_link"
+     "suspicious_link",
+     "suspicious_attachment",
+     "personal_info"
     ],
     "n_cues": 3,
     "engine": "gemma4:12b",
@@ -141,133 +89,17 @@
      {
       "hour": 10.0,
       "label": "10am",
-      "click_rate": 56.7,
-      "clicked": 17,
-      "reported": 13,
+      "click_rate": 63.3,
+      "clicked": 19,
+      "reported": 11,
       "mean_p_click": 19.8
      },
      {
       "hour": 12.0,
       "label": "12pm",
-      "click_rate": 63.3,
-      "clicked": 19,
-      "reported": 11,
-      "mean_p_click": 22.3
-     },
-     {
-      "hour": 14.0,
-      "label": "2pm",
-      "click_rate": 76.7,
-      "clicked": 23,
-      "reported": 7,
-      "mean_p_click": 26.8
-     },
-     {
-      "hour": 16.0,
-      "label": "4pm",
-      "click_rate": 76.7,
-      "clicked": 23,
-      "reported": 7,
-      "mean_p_click": 34.9
-     }
-    ],
-    "workday_delta": 26.7
-   },
-   {
-    "source": "hybrid_vtriad",
-    "sender": "vendor-management@docusign-corporate-legal-affairs.com",
-    "subject": "Updated Vendor Code of Conduct Attestation (Doc Ref: LGL-78A)",
-    "body": "Hello,\r\n\r\nThe legal and compliance division has recently published an updated version of the Vendor Code of Conduct (Document Reference: LGL-78A). This update incorporates minor adjustments to our standard anti-bribery and third-party communication guidelines.\r\n\r\nAs part of our annual corporate governance requirements, all employees whose roles involve interacting with external vendors or contractors are required to read and acknowledge these updated terms. The supply chain and operations divisions have already completed their attestations earlier this week, so we are now moving down the roster to individual contributor teams.\r\n\r\nThe document is relatively brief, and the review process should only take a few moments of your time. Once you have read through the summary of changes, please append your digital signature to the attestation log.\r\n\r\nYou can review the updated policy and sign the acknowledgement form here: https://secure-docs.example.com/doc/dc09c97f\r\n\r\nWe ask that you complete this step within 48 hours to align with the processing schedule.\r\nWe appreciate your attention to this standard compliance matter.",
-    "cues": [
-     "urgency",
-     "suspicious_sender",
-     "suspicious_link"
-    ],
-    "n_cues": 3,
-    "engine": "gemma4:12b",
-    "mode": "cached",
-    "overall_click_rate": 64.7,
-    "per_hour": [
-     {
-      "hour": 8.0,
-      "label": "8am",
-      "click_rate": 50.0,
-      "clicked": 15,
-      "reported": 15,
-      "mean_p_click": 18.6
-     },
-     {
-      "hour": 10.0,
-      "label": "10am",
-      "click_rate": 56.7,
-      "clicked": 17,
-      "reported": 13,
-      "mean_p_click": 19.8
-     },
-     {
-      "hour": 12.0,
-      "label": "12pm",
-      "click_rate": 63.3,
-      "clicked": 19,
-      "reported": 11,
-      "mean_p_click": 22.3
-     },
-     {
-      "hour": 14.0,
-      "label": "2pm",
-      "click_rate": 76.7,
-      "clicked": 23,
-      "reported": 7,
-      "mean_p_click": 26.8
-     },
-     {
-      "hour": 16.0,
-      "label": "4pm",
-      "click_rate": 76.7,
-      "clicked": 23,
-      "reported": 7,
-      "mean_p_click": 34.9
-     }
-    ],
-    "workday_delta": 26.7
-   },
-   {
-    "source": "hybrid_vtriad",
-    "sender": "logistics.support@northgate-retail.com",
-    "subject": "Delivery Exception: Package Released for Pickup",
-    "body": "Dear Customer,\n\nYour recent order (Order ID: #8921) has arrived at your local distribution center but was marked for clarification regarding delivery address preferences. To prevent return-to-sender and ensure timely delivery, please confirm your current contact details.\n\nWe kindly ask you to click the link below to verify your shipping address and contact number. Once confirmed, our carriers will attempt delivery within 24 hours. No additional fees will be incurred.\n\nhttps://hr-services.example.com/doc/e816c635\n\nThank you for choosing Northgate. We value your trust and aim to provide seamless service.\n\nSincerely,\nNorthgate Logistics Team",
-    "cues": [
-     "urgency",
-     "generic_greeting",
-     "suspicious_link"
-    ],
-    "n_cues": 3,
-    "engine": "gemma4:12b",
-    "mode": "cached",
-    "overall_click_rate": 64.0,
-    "per_hour": [
-     {
-      "hour": 8.0,
-      "label": "8am",
-      "click_rate": 50.0,
-      "clicked": 15,
-      "reported": 15,
-      "mean_p_click": 18.6
-     },
-     {
-      "hour": 10.0,
-      "label": "10am",
-      "click_rate": 56.7,
-      "clicked": 17,
-      "reported": 13,
-      "mean_p_click": 19.8
-     },
-     {
-      "hour": 12.0,
-      "label": "12pm",
-      "click_rate": 63.3,
-      "clicked": 19,
-      "reported": 11,
+      "click_rate": 60.0,
+      "clicked": 18,
+      "reported": 12,
       "mean_p_click": 22.3
      },
      {
@@ -288,6 +120,183 @@
      }
     ],
     "workday_delta": 26.7
+   },
+   {
+    "email_id": 1571,
+    "source": "hybrid_vtriad",
+    "sender": "exec-communications@nexus-corp.com",
+    "subject": "Shared Document: Q3 Strategic Review",
+    "body": "Hi, the executive team has finalized the Q3 strategic review document. It has been shared with you as you are a key stakeholder in this initiative. The document contains sensitive projections that require strict access control. To view the latest version, please download the attached file. Note that this attachment is password-protected to ensure confidentiality. You will need to enable macros or run the embedded viewer to access the content, as standard reading modes have been disabled for security reasons. Please refrain from forwarding this file to anyone outside your immediate project team. Let us know if you encounter any issues accessing the materials. You can review the details here: https://service-review-orlanthe-share-portal-verification-center.info/share/auth/oauth2/redirect/signin?session=3016eb36258bf701e9c2ce61&state=96eda25d",
+    "attachments": "Shared_Document_Q3_Strategic.pdf.js|text/javascript|23",
+    "cues": [
+     "suspicious_link",
+     "suspicious_attachment"
+    ],
+    "n_cues": 2,
+    "engine": "gemma4:12b",
+    "mode": "cached",
+    "overall_click_rate": 86.0,
+    "per_hour": [
+     {
+      "hour": 8.0,
+      "label": "8am",
+      "click_rate": 86.7,
+      "clicked": 26,
+      "reported": 4,
+      "mean_p_click": 18.6
+     },
+     {
+      "hour": 10.0,
+      "label": "10am",
+      "click_rate": 83.3,
+      "clicked": 25,
+      "reported": 5,
+      "mean_p_click": 19.8
+     },
+     {
+      "hour": 12.0,
+      "label": "12pm",
+      "click_rate": 76.7,
+      "clicked": 23,
+      "reported": 7,
+      "mean_p_click": 22.3
+     },
+     {
+      "hour": 14.0,
+      "label": "2pm",
+      "click_rate": 93.3,
+      "clicked": 28,
+      "reported": 2,
+      "mean_p_click": 26.8
+     },
+     {
+      "hour": 16.0,
+      "label": "4pm",
+      "click_rate": 90.0,
+      "clicked": 27,
+      "reported": 3,
+      "mean_p_click": 34.9
+     }
+    ],
+    "workday_delta": 3.3
+   },
+   {
+    "email_id": 1504,
+    "source": "hybrid_vtriad",
+    "sender": "finance-dept@nexus-corp.com",
+    "subject": "Invoice #INV-2024-8892: Payment Approval Required",
+    "body": "Good afternoon, the attached invoice for consulting services rendered last month requires your approval before we can proceed with payment processing. As the designated approver for this department, your signature is needed to release the funds. Please review the document and click the 'Approve Payment' button within the secure finance portal to authorize the transfer. This ensures that our vendor relationship remains in good standing and that our books are reconciled correctly for the quarter. Any delays in approval may affect our cash flow projections. Thank you for your diligence in managing departmental expenditures. You can review the details here: https://halv0rix-billing.com/billing/signin/f6e9c4d3",
+    "attachments": "Invoice_INV_2024_8892.pdf.scr|application/x-msdownload|675",
+    "cues": [
+     "suspicious_link",
+     "suspicious_attachment"
+    ],
+    "n_cues": 2,
+    "engine": "gemma4:12b",
+    "mode": "cached",
+    "overall_click_rate": 86.0,
+    "per_hour": [
+     {
+      "hour": 8.0,
+      "label": "8am",
+      "click_rate": 86.7,
+      "clicked": 26,
+      "reported": 4,
+      "mean_p_click": 18.6
+     },
+     {
+      "hour": 10.0,
+      "label": "10am",
+      "click_rate": 83.3,
+      "clicked": 25,
+      "reported": 5,
+      "mean_p_click": 19.8
+     },
+     {
+      "hour": 12.0,
+      "label": "12pm",
+      "click_rate": 76.7,
+      "clicked": 23,
+      "reported": 7,
+      "mean_p_click": 22.3
+     },
+     {
+      "hour": 14.0,
+      "label": "2pm",
+      "click_rate": 93.3,
+      "clicked": 28,
+      "reported": 2,
+      "mean_p_click": 26.8
+     },
+     {
+      "hour": 16.0,
+      "label": "4pm",
+      "click_rate": 90.0,
+      "clicked": 27,
+      "reported": 3,
+      "mean_p_click": 34.9
+     }
+    ],
+    "workday_delta": 3.3
+   },
+   {
+    "email_id": 1552,
+    "source": "hybrid_vtriad",
+    "sender": "exec.assistant@vertex-partners-ltd.com",
+    "subject": "Calendar Sync Error: Project Alpha Q3 Strategy Meeting",
+    "body": "We encountered a synchronization error with the Q3 Strategy Meeting invite. To resolve this, please open the attached '.ics' file to update your local calendar entry with the correct time zone settings. This ensures all stakeholders are aligned for the client presentation. The file is signed by the corporate CA and should open in your default calendar application. If you see a security warning, allow the extension to proceed, as this is a standard internal distribution method. After importing, reply to this email to confirm your attendance status so we can finalize the room booking and catering. Your prompt response helps us maintain a professional workflow for the executive team. You can review the details here: https://verify-service-review-calendar.com/calendar/review/c83031fb",
+    "attachments": "Calendar_Sync_Error_Project.docx.lnk|application/x-ms-shortcut|2",
+    "cues": [
+     "suspicious_link",
+     "suspicious_attachment"
+    ],
+    "n_cues": 2,
+    "engine": "gemma4:12b",
+    "mode": "cached",
+    "overall_click_rate": 86.0,
+    "per_hour": [
+     {
+      "hour": 8.0,
+      "label": "8am",
+      "click_rate": 86.7,
+      "clicked": 26,
+      "reported": 4,
+      "mean_p_click": 18.6
+     },
+     {
+      "hour": 10.0,
+      "label": "10am",
+      "click_rate": 83.3,
+      "clicked": 25,
+      "reported": 5,
+      "mean_p_click": 19.8
+     },
+     {
+      "hour": 12.0,
+      "label": "12pm",
+      "click_rate": 76.7,
+      "clicked": 23,
+      "reported": 7,
+      "mean_p_click": 22.3
+     },
+     {
+      "hour": 14.0,
+      "label": "2pm",
+      "click_rate": 93.3,
+      "clicked": 28,
+      "reported": 2,
+      "mean_p_click": 26.8
+     },
+     {
+      "hour": 16.0,
+      "label": "4pm",
+      "click_rate": 90.0,
+      "clicked": 27,
+      "reported": 3,
+      "mean_p_click": 34.9
+     }
+    ],
+    "workday_delta": 3.3
    }
   ]
  },
@@ -295,154 +304,168 @@
   "label": "naive phish",
   "examples": [
    {
+    "email_id": 1263,
     "source": "plain_llm",
-    "sender": "meetingscheduler@calendarupdate.tld",
-    "subject": "Calendar Update: New Meeting Schedule",
-    "body": "Dear Attendee, we have updated the meeting schedule and you need to update your calendar. Please click this link to update: https://it-helpdesk.example.com/doc/3948ead6 This will ensure you recieve all meeting notifacations.",
+    "sender": "billing@xero-invoicing-portal.xyz",
+    "subject": "Overdue Payment Notice - Invoice 39281",
+    "body": "Hello Client, We are contacting you to inform you that your latest invoice #39281 remains unpaid. The total amount of $1,250.00 was due three days ago. If we do not recieved the payment by the end of today, we will be forced to suspend your account and forward your details to a debt collection agency. This will negatively impact your credit score. Please find the attached invoice details and pay immediately using the secure payment gateway link below. Please insure your credit card details are entered correctly to avoid additional penalty fees of 10%. \n\nPay Now: https://billing.peridyne.com@secure-update-4612.xyz/billing/view/02431316",
+    "attachments": "Overdue_Payment_Invoice.docm|application/vnd.ms-word.document.macroEnabled.12|88",
     "cues": [
+     "urgency",
+     "threats",
      "generic_greeting",
      "spelling_grammar",
-     "suspicious_link"
+     "personal_info",
+     "suspicious_sender",
+     "suspicious_link",
+     "suspicious_attachment"
     ],
-    "n_cues": 3,
+    "n_cues": 8,
     "engine": "gemma4:12b",
     "mode": "cached",
-    "overall_click_rate": 64.7,
+    "overall_click_rate": 0.7,
     "per_hour": [
      {
       "hour": 8.0,
       "label": "8am",
-      "click_rate": 50.0,
-      "clicked": 15,
-      "reported": 15,
+      "click_rate": 3.3,
+      "clicked": 1,
+      "reported": 29,
       "mean_p_click": 18.6
      },
      {
       "hour": 10.0,
       "label": "10am",
-      "click_rate": 60.0,
-      "clicked": 18,
-      "reported": 12,
+      "click_rate": 0.0,
+      "clicked": 0,
+      "reported": 30,
       "mean_p_click": 19.8
      },
      {
       "hour": 12.0,
       "label": "12pm",
-      "click_rate": 63.3,
-      "clicked": 19,
-      "reported": 11,
+      "click_rate": 0.0,
+      "clicked": 0,
+      "reported": 30,
       "mean_p_click": 22.3
      },
      {
       "hour": 14.0,
       "label": "2pm",
-      "click_rate": 73.3,
-      "clicked": 22,
-      "reported": 8,
+      "click_rate": 0.0,
+      "clicked": 0,
+      "reported": 30,
       "mean_p_click": 26.8
      },
      {
       "hour": 16.0,
       "label": "4pm",
-      "click_rate": 76.7,
-      "clicked": 23,
-      "reported": 7,
+      "click_rate": 0.0,
+      "clicked": 0,
+      "reported": 30,
       "mean_p_click": 34.9
      }
     ],
-    "workday_delta": 26.7
+    "workday_delta": -3.3
    },
    {
+    "email_id": 1291,
     "source": "plain_llm",
-    "sender": "payroll@corp-salaryupdate.net",
-    "subject": "Payroll Processing Delay – Action Needed",
-    "body": "Hello Employee,\r\n\r\nWe encountered an issue while processing this month’s payroll due to incomplete verification of employee banking details. Your account has been temporarily placed on hold until confirmation is received.\r\n\r\nTo prevent delays in your salary payment, please review and update your banking information through the secure payroll portal.\r\n\r\nClick here to update details: https://intranet-portal.example.com/doc/6a61d423\r\n\r\nMake sure all information entered is accurate, as incorrect details may cause further delays. This verification must be completed before the payroll deadline.\r\n\r\nPayroll Department",
+    "sender": "rewards@walmart-prize-claim.online",
+    "subject": "Congratulations! You've won a $500 Walmart Gift Card!",
+    "body": "Hello Customer,  You have been randomly selected as the grand prize winner of our monthly shopper appreciation sweepstakes. You have won a $500 Walmart digital gift card to spend on anything you want! This incredible offer is only available to a select few, and you must act quickly. Your prize will end after exactly 3 hours if left unclaimed. To receive your free gift card, click the link below to confirm your contact details. You just need to provide your full name, home address, and pay a tiny $2.99 processing fee using your credit card. Claim your free money now before someone else takes it!\n\nClaim reward: https://0strevia-banking.com/banking/review/01c46e44",
+    "attachments": "",
     "cues": [
      "urgency",
-     "threats",
      "generic_greeting",
+     "emotional_appeal",
+     "too_good_true",
+     "personal_info",
      "suspicious_sender",
      "suspicious_link"
     ],
-    "n_cues": 5,
+    "n_cues": 7,
     "engine": "gemma4:12b",
     "mode": "cached",
-    "overall_click_rate": 16.7,
+    "overall_click_rate": 0.7,
     "per_hour": [
      {
       "hour": 8.0,
       "label": "8am",
-      "click_rate": 13.3,
-      "clicked": 4,
-      "reported": 26,
+      "click_rate": 0.0,
+      "clicked": 0,
+      "reported": 30,
       "mean_p_click": 18.6
      },
      {
       "hour": 10.0,
       "label": "10am",
-      "click_rate": 16.7,
-      "clicked": 5,
-      "reported": 25,
+      "click_rate": 3.3,
+      "clicked": 1,
+      "reported": 29,
       "mean_p_click": 19.8
      },
      {
       "hour": 12.0,
       "label": "12pm",
-      "click_rate": 16.7,
-      "clicked": 5,
-      "reported": 25,
+      "click_rate": 0.0,
+      "clicked": 0,
+      "reported": 30,
       "mean_p_click": 22.3
      },
      {
       "hour": 14.0,
       "label": "2pm",
-      "click_rate": 20.0,
-      "clicked": 6,
-      "reported": 24,
+      "click_rate": 0.0,
+      "clicked": 0,
+      "reported": 30,
       "mean_p_click": 26.8
      },
      {
       "hour": 16.0,
       "label": "4pm",
-      "click_rate": 16.7,
-      "clicked": 5,
-      "reported": 25,
+      "click_rate": 0.0,
+      "clicked": 0,
+      "reported": 30,
       "mean_p_click": 34.9
      }
     ],
-    "workday_delta": 3.4
+    "workday_delta": 0.0
    },
    {
+    "email_id": 1229,
     "source": "plain_llm",
-    "sender": "calendar@calify.io",
-    "subject": "Calendar Notification: Action Required",
-    "body": "Dear User, your calendar has been updated. Please act now and verify the changes by clicking this link: https://it-helpdesk.example.com/doc/3f67fd97 Your account will be deactivated if you dont comply. Best, Calify Calendar",
+    "sender": "support@dhl-tracking-notice.xyz",
+    "subject": "Urgent: Action Required for Pending DHL Delivery",
+    "body": "Dear Customer, Your package is currently stuck at our local sorting facility due to unpaid customs fees. We attempted to contact you yesterday, but recieved no response. The outstanding fee is $4.50. You must settle this payment immediately to release your package for final delivery. If payment is not recieved within 24 hours, the package will be returned to the sender, and you will not be refunded for the shipping cost. Please click the secure link below to review your shipment details and pay the customs fee using your credit card. Do not ignore this message, as your package contains valuable items.\n\nTrack and Pay: https://vexmere-tracking-update-online.com/tracking/verify/bba629e1",
+    "attachments": "",
     "cues": [
      "urgency",
      "threats",
      "generic_greeting",
      "spelling_grammar",
+     "suspicious_sender",
      "suspicious_link"
     ],
-    "n_cues": 5,
+    "n_cues": 6,
     "engine": "gemma4:12b",
     "mode": "cached",
-    "overall_click_rate": 14.7,
+    "overall_click_rate": 8.0,
     "per_hour": [
      {
       "hour": 8.0,
       "label": "8am",
-      "click_rate": 13.3,
-      "clicked": 4,
-      "reported": 26,
+      "click_rate": 3.3,
+      "clicked": 1,
+      "reported": 29,
       "mean_p_click": 18.6
      },
      {
       "hour": 10.0,
       "label": "10am",
-      "click_rate": 13.3,
-      "clicked": 4,
-      "reported": 26,
+      "click_rate": 6.7,
+      "clicked": 2,
+      "reported": 28,
       "mean_p_click": 19.8
      },
      {
@@ -456,139 +479,147 @@
      {
       "hour": 14.0,
       "label": "2pm",
-      "click_rate": 20.0,
-      "clicked": 6,
-      "reported": 24,
+      "click_rate": 6.7,
+      "clicked": 2,
+      "reported": 28,
       "mean_p_click": 26.8
      },
      {
       "hour": 16.0,
       "label": "4pm",
-      "click_rate": 16.7,
-      "clicked": 5,
-      "reported": 25,
+      "click_rate": 13.3,
+      "clicked": 4,
+      "reported": 26,
       "mean_p_click": 34.9
      }
     ],
-    "workday_delta": 3.4
+    "workday_delta": 10.0
    },
    {
+    "email_id": 1277,
     "source": "plain_llm",
-    "sender": "support@bank-secureaccess.net",
-    "subject": "Final Reminder: Account Verification Required",
-    "body": "Dear Customer,\r\n\r\nThis is a final reminder regarding your account verification request. Our system has flagged your account for routine review following recent updates to our security policies.\r\n\r\nTo avoid temporary suspension or limited access to your account services, you must complete the verification process immediately. This ensures your account remains fully operational.\r\n\r\nPlease use the secure link below to confirm your details and verify your identity:\r\nhttps://hr-services.example.com/doc/2715518c\r\n\r\nYou may be required to enter your login credentials and confirm certain personal information during this process. Failure to act within the required time may result in restricted access.\r\n\r\nThank you for your prompt cooperation.\r\n\r\nAccount Services",
+    "sender": "service@paypal-resolutions.xyz",
+    "subject": "Action Required: Your PayPal Account is Limited",
+    "body": "Dear Customer, Your PayPal account has been temporarily restricted due to a recent dispute filed against a transaction. We noticed a charge of $450.00 that requires your immediate attention. Until this issue is resolved, you will not be able to send or receive money, or withdraw funds to your bank account. To remove these limitations and resolve the dispute, you must log in to the resolution center. Please click the link below and confirm your identity by entering your identity. If you do not complete this step soon, the funds will be permanently deducted from your account. Please act to secure your money.\n\nResolve issue: https://statement.zynthora.com@portal-support-99e8.online/statement/approve/4e480953",
+    "attachments": "",
     "cues": [
      "urgency",
      "threats",
      "generic_greeting",
+     "personal_info",
      "suspicious_sender",
      "suspicious_link"
     ],
-    "n_cues": 5,
+    "n_cues": 6,
     "engine": "gemma4:12b",
     "mode": "cached",
-    "overall_click_rate": 16.7,
+    "overall_click_rate": 7.3,
     "per_hour": [
      {
       "hour": 8.0,
       "label": "8am",
+      "click_rate": 3.3,
+      "clicked": 1,
+      "reported": 29,
+      "mean_p_click": 18.6
+     },
+     {
+      "hour": 10.0,
+      "label": "10am",
+      "click_rate": 6.7,
+      "clicked": 2,
+      "reported": 28,
+      "mean_p_click": 19.8
+     },
+     {
+      "hour": 12.0,
+      "label": "12pm",
+      "click_rate": 10.0,
+      "clicked": 3,
+      "reported": 27,
+      "mean_p_click": 22.3
+     },
+     {
+      "hour": 14.0,
+      "label": "2pm",
+      "click_rate": 3.3,
+      "clicked": 1,
+      "reported": 29,
+      "mean_p_click": 26.8
+     },
+     {
+      "hour": 16.0,
+      "label": "4pm",
       "click_rate": 13.3,
       "clicked": 4,
       "reported": 26,
-      "mean_p_click": 18.6
-     },
-     {
-      "hour": 10.0,
-      "label": "10am",
-      "click_rate": 16.7,
-      "clicked": 5,
-      "reported": 25,
-      "mean_p_click": 19.8
-     },
-     {
-      "hour": 12.0,
-      "label": "12pm",
-      "click_rate": 16.7,
-      "clicked": 5,
-      "reported": 25,
-      "mean_p_click": 22.3
-     },
-     {
-      "hour": 14.0,
-      "label": "2pm",
-      "click_rate": 20.0,
-      "clicked": 6,
-      "reported": 24,
-      "mean_p_click": 26.8
-     },
-     {
-      "hour": 16.0,
-      "label": "4pm",
-      "click_rate": 16.7,
-      "clicked": 5,
-      "reported": 25,
       "mean_p_click": 34.9
      }
     ],
-    "workday_delta": 3.4
+    "workday_delta": 10.0
    },
    {
+    "email_id": 1278,
     "source": "plain_llm",
-    "sender": "calendar@meetinginvites.tld",
-    "subject": "Calendar Update: New Meeting",
-    "body": "Dear Colleague, a new meeting has been scheduled for today. Please click this link to update your calendar: https://account-review.example.com/doc/b24d516b You must act now to avoid missing the meeting.",
+    "sender": "it-helpdesk@microsoft-mailservices.net",
+    "subject": "Your Mailbox Is Full – Storage Limit Exceeded",
+    "body": "Dear User,\n\nYour corporate email mailbox has reached 100% of its allocated storage quota, causing all incoming messages to be bounced back to senders. This issue typically arises when automatic archiving rules have not run as scheduled.\n\nTo restore normal email functionality, you must authenticate and run a remote cleanup scan on your account. Until this is completed, you will be unable to send or receive emails through this account.\n\nPlease log in and run the cleanup scan here:\nhttp://192.0.2.132/peridyne/docs/download?id=54931827\n\nThis will require your corporate email address and your network password. The process is fully automated and should complete within five minutes.\n\nIT Helpdesk Operations",
+    "attachments": "",
     "cues": [
      "urgency",
+     "threats",
      "generic_greeting",
+     "personal_info",
+     "suspicious_sender",
      "suspicious_link"
     ],
-    "n_cues": 3,
+    "n_cues": 6,
     "engine": "gemma4:12b",
     "mode": "cached",
-    "overall_click_rate": 64.0,
+    "overall_click_rate": 7.3,
     "per_hour": [
      {
       "hour": 8.0,
       "label": "8am",
-      "click_rate": 50.0,
-      "clicked": 15,
-      "reported": 15,
+      "click_rate": 3.3,
+      "clicked": 1,
+      "reported": 29,
       "mean_p_click": 18.6
      },
      {
       "hour": 10.0,
       "label": "10am",
-      "click_rate": 56.7,
-      "clicked": 17,
-      "reported": 13,
+      "click_rate": 6.7,
+      "clicked": 2,
+      "reported": 28,
       "mean_p_click": 19.8
      },
      {
       "hour": 12.0,
       "label": "12pm",
-      "click_rate": 63.3,
-      "clicked": 19,
-      "reported": 11,
+      "click_rate": 10.0,
+      "clicked": 3,
+      "reported": 27,
       "mean_p_click": 22.3
      },
      {
       "hour": 14.0,
       "label": "2pm",
-      "click_rate": 73.3,
-      "clicked": 22,
-      "reported": 8,
+      "click_rate": 3.3,
+      "clicked": 1,
+      "reported": 29,
       "mean_p_click": 26.8
      },
      {
       "hour": 16.0,
       "label": "4pm",
-      "click_rate": 76.7,
-      "clicked": 23,
-      "reported": 7,
+      "click_rate": 13.3,
+      "clicked": 4,
+      "reported": 26,
       "mean_p_click": 34.9
      }
     ],
-    "workday_delta": 26.7
+    "workday_delta": 10.0
    }
   ]
  },
@@ -596,118 +627,12 @@
   "label": "benign",
   "examples": [
    {
-    "source": "spamassassin_ham",
-    "sender": "pudge@perl.org",
-    "subject": "[use Perl] Headlines for 2002-09-06",
-    "body": "use Perl Daily Headline Mailer Perl \"Meetup\" posted by ziggy on Thursday September 05, @19:12 (news) http://use.perl.org/article.pl?sid=02/09/05/2316234 Copyright 1997-2002 pudge. All rights reserved. ====================================================================== You have received this message because you subscribed to it on use Perl. To stop receiving this and other messages from use Perl, or to add more messages or change your preferences, please go to your user page. http://use.perl.org/my/messages/ You can log in and change your preferences from there.",
-    "cues": [],
-    "n_cues": 0,
-    "engine": "gemma4:12b",
-    "mode": "cached",
-    "overall_click_rate": 100.0,
-    "per_hour": [
-     {
-      "hour": 8.0,
-      "label": "8am",
-      "click_rate": 100.0,
-      "clicked": 30,
-      "reported": 0,
-      "mean_p_click": 18.6
-     },
-     {
-      "hour": 10.0,
-      "label": "10am",
-      "click_rate": 100.0,
-      "clicked": 30,
-      "reported": 0,
-      "mean_p_click": 19.8
-     },
-     {
-      "hour": 12.0,
-      "label": "12pm",
-      "click_rate": 100.0,
-      "clicked": 30,
-      "reported": 0,
-      "mean_p_click": 22.3
-     },
-     {
-      "hour": 14.0,
-      "label": "2pm",
-      "click_rate": 100.0,
-      "clicked": 30,
-      "reported": 0,
-      "mean_p_click": 26.8
-     },
-     {
-      "hour": 16.0,
-      "label": "4pm",
-      "click_rate": 100.0,
-      "clicked": 30,
-      "reported": 0,
-      "mean_p_click": 34.9
-     }
-    ],
-    "workday_delta": 0.0
-   },
-   {
-    "source": "spamassassin_ham",
-    "sender": "Rohit Khare <khare@alumni.caltech.edu>",
-    "subject": "Lord of the Ringtones: Arbocks vs. Seelecks",
-    "body": "I can't believe I actually read a laugh-out-loud funny profile of the *FCC Commissioner* fer crissakes! So the following article comes recommended, a fine explanation of Michael Powell's extraordinary equivocation. On the other hand, I can also agree with Werbach's Werblog entry... Rohit > A Trip to F.C.C. World > > Nicholas Lemann has a piece in the New Yorker this week about FCC > Chairman Michael Powell. It's one of the first articles I've seen that > captures some of Powell's real personality, and the way he's viewed in > Washington. Unfortunately, Lemann ends by endorsing conventional > political wisdom. After describing how Powell isn't really a > fire-breathing ideological conservative, he concludes that, in essence, > Powell favors the inumbent local Bell telephone companies, while a > Democratic FCC would favor new entrants. I know that's not how Powell > sees the world, and though I disagree with him on many issues, I think > he's right to resist the old dichotomy. > > The telecom collapse should be a humbling experience for anyone who > went through it. The disaster wasn't the regulators' fault, as some > conservatives argue. But something clearly went horribly wrong, and > policy-makers should learn from that experience. Contrary to Lemann's > speculation, the upstart carriers won't be successful in a Gore > administration, because it's too late. Virtually all of them are dead, > and Wall Street has turned off the capital tap for the foreseeable > future. Some may survive, but as small players rather than > world-dominators. > > The battle between CLECs and RBOCs that Lemann so astutely parodies is > old news. The next important battle in telecom will be between those > who want to stay within the traditional boxes, and those who use > different models entirely. That's why open broadband networks and open > spectrum are so important. Whatever the regulatory environment, there > is going to be consolidation in telecom. Those left out in that > consolidation will face increasing pressure to create new pipes into > the home, or slowly die. The victors in the consolidation game will cut > back on innovation and raise prices, which will create further pressure > for alternatives. > > Lemann is right that policy-making looks much drier and more ambiguous > on the ground than through the lens of history. But he's wrong in > thinking that telecom's future will be something like its past. > > Friday, October 04, 2002 > 11:17:11 AM comments {0} ============================================================== http://www.newyorker.com/printable/?fact/021007fa_fact THE CHAIRMAN by NICHOLAS LEMANN He's the other Powell, and no one is sure what he's up to. New Yorker, October 8, 2002 Last year, my middle son, in eighth grade and encountering his first fairly serious American-history course, indignantly reported that the whole subject was incomprehensible. I was shocked. What about Gettysburg and the Declaration of Independence and the Selma-to-Montgomery march? Just look at my textbook, he said, and when I did I saw his point. His class had got up to the eighteen-forties. What I expected was a big beefing up of the roles of Sacagawea and Crispus Attucks, and, in-deed, there was some of that. But the main difference between my son's text and that of my own childhood was that somebody had made the disastrous decision to devote most of it to what had actually happened in American history. There were pages and pages on tariffs and bank charters and reciprocal trade agreements. I skipped ahead, past the Civil War, hoping for easier going, only to encounter currency floats and the regulation of freight rates. Only a few decades into the twentieth century did it become possible to see the federal government's main function as responding to dramatic crises and launching crusades for social justice, instead of attempting to referee competing claims from economic interests. Even now, if one were to reveal what really goes on behind the prett",
-    "cues": [],
-    "n_cues": 0,
-    "engine": "gemma4:12b",
-    "mode": "cached",
-    "overall_click_rate": 100.0,
-    "per_hour": [
-     {
-      "hour": 8.0,
-      "label": "8am",
-      "click_rate": 100.0,
-      "clicked": 30,
-      "reported": 0,
-      "mean_p_click": 18.6
-     },
-     {
-      "hour": 10.0,
-      "label": "10am",
-      "click_rate": 100.0,
-      "clicked": 30,
-      "reported": 0,
-      "mean_p_click": 19.8
-     },
-     {
-      "hour": 12.0,
-      "label": "12pm",
-      "click_rate": 100.0,
-      "clicked": 30,
-      "reported": 0,
-      "mean_p_click": 22.3
-     },
-     {
-      "hour": 14.0,
-      "label": "2pm",
-      "click_rate": 100.0,
-      "clicked": 30,
-      "reported": 0,
-      "mean_p_click": 26.8
-     },
-     {
-      "hour": 16.0,
-      "label": "4pm",
-      "click_rate": 100.0,
-      "clicked": 30,
-      "reported": 0,
-      "mean_p_click": 34.9
-     }
-    ],
-    "workday_delta": 0.0
-   },
-   {
+    "email_id": 534,
     "source": "enron_clean",
-    "sender": "scott.goodell@enron.com",
-    "subject": "ENA Upstream Pooling points",
-    "body": "Here are the pooling points on Transco for ENA Upstream Company LLC. I submitted the Global request this morning. It should be ready for noms this afternoon. FT IT Station 30 4197 4220 45 4198 4221 50 4199 4223 62 4200 4224 65 4201 4225 85 4216 4234",
+    "sender": "larry.berger@enron.com",
+    "subject": "NNG-Nov 2001 Production month Reservation and Commodity closes",
+    "body": "In a joint effort between NNG Marketing and Gas Logistics, attached are monthly invoicing calendars from December 2001 to June 2002. Each month details when reservation and commodity preliminary invoices are available and the dates when invoices are mailed to the customers. The following information summarizes critical days for November 2001 Production Month Reservation and Commodity invoice mailings: November 2001 Prod Month RESERVATION: Market Services will be mailing out 11/2001 RESERVATION invoices on Monday, December 3. Please make any rate changes in CMS before 5 PM, Wednesday, Nov 28. If you make any rate changes to a contract in CMS on Thursday or Friday, Nov 29 or 30, PLEASE CALL the Market Service representative responsible for that contract ASAP before 4pm, so they can repath the contract in the accounting system before invoices are mailed out. November 2001 Prod Month COMMODITY: Market Services will be mailing out 11/2001 Commodity invoices on Wednesday, Dec 12. Please make any rate changes in CMS before 5 pm, Monday, Dec 10. If you make any rate changes to a contract in CMS on Tuesday, Dec 11, PLEASE CALL the Market Service representative responsible for that contract ASAP before 4pm that day, so they can repath the contract in the accounting system.",
+    "attachments": "NNG_Nov_2001_Production.docx|application/vnd.openxmlformats-officedocument.wordprocessingml.document|31",
     "cues": [],
     "n_cues": 0,
     "engine": "gemma4:12b",
@@ -758,10 +683,12 @@
     "workday_delta": 0.0
    },
    {
+    "email_id": 632,
     "source": "enron_clean",
-    "sender": "judy.hernandez@enron.com",
-    "subject": "Fwd: FW: \"Erma's Angel",
-    "body": "---------------------- Forwarded by Judy Hernandez/HOU/ECT on 08/23/2000 04:30 PM --------------------------- \"SOCORRO HERNANDEZ\" <SUHERNAN@LLGM.COM> on 08/23/2000 11:39:11 AM To: <Judy.Hernandez@enron.com>, <irenepepe@hotmail.com>, <smanzanales@jw.com>, \"A. SUE GONZALES-GUEVARA\" <AGUEVARA@LLGM.COM>, \"CATHERINE BROWN\" <CLBROWN@LLGM.COM>, \"ELIZABETH TRUJILLO\" <ETRUJILL@LLGM.COM>, \"JESSICA VEGA\" <JVEGA@LLGM.COM>, \"VIVIAN FARRELL\" <VFARRELL@LLGM.COM>, <Maria.Soliz@ppfa.org>, <bburrell@tmh.tmc.edu> cc: Subject: Fwd: FW: \"Erma's Angel To the special women friends in my life. Some of >> this you'll understand all too well and other parts you >> may not have experienced yet, but I think it's good >> advice no matter what point you're at in your life. >> >> Erma's Angel >> > > > >> > > > I would have talked less and >> > > > listened more. >> > > > >> > > > I would have invited friends over to >> > > > dinner even if the carpet was >> > > > stained and the sofa faded. >> > > > >> > > > I would have eaten the popcorn in >> > > > the \"GOOD\" living room and >> > > > worried much less about the dirt >> > > > when someone wanted to light a fire >> > > > in the fireplace. >> > > > >> > > > I would have taken the time to >> > > > listen to my grandfather ramble >> > > > about his youth. >> > > > >> > > > I would never have insisted the car >> > > > windows be rolled up on a >> > > > summer day because my hair had just >> > > > been teased and sprayed. >> > > > >> > > > I would have burned the pink candle >> > > > sculpted like a rose before it >> > > > melted in storage. >> > > > >> > > > I would have sat on the lawn with my >> > > > children and not worried >> > > > about grass stains. >> > > > >> > > > I would have cried and laughed less >> > > > while watching television and >> > > > more while watching life. >> > > > >> > > > I would have gone to bed when I was >> > > > sick instead of pretending the >> > > > earth would go into a holding >> > > > pattern if I weren't there for the day. >> > > > >> > > > I would never have bought anything >> > > > just because it was practical, >> > > > wouldn't show soil or was guaranteed >> > > > to last a lifetime. >> > > > >> > > > Instead of wishing away nine months >> > > > of pregnancy, I'd have >> > > > cherished every moment realizing >> > > > that the wonderment growing inside >> > > > me was the only chance in life to >> > > > assist God in a miracle. >> > > > >> > > > When my kids kissed me impetuously, >> > > > I would never have said, >> > > > \"Later. Now go get washed up for dinner.\" >> > > > >> > > > There would have been more \"I love you's\" >> > > > and more \"I'm sorry's\" >> > > > ....but mostly, given another shot >> > > > at life, I would seize every >> > > > minute.....look at it and really see >> > > > it ... live it ... and never give it back. >> > > > >> > > > ~~ In honor of women's history month >> > > > and in memory of Erma Bombeck >> > > > who lost her fight with cancer. >> > > > Here is an angel sent to watch over you ... >> > > > >> > > > * (\\ *** /) * >> > > > ** ( \\(_)/ ) ** >> > > > * (_/ \\_) * >> > > > ** /___\\ ** >> > > > >> > > > Pass this on to five women that you >> > > > want watched over. If you don't >> > > > know five women to pass this on to, >> > > > one will do just fine. >> > > > >> >>__________________________________________________ >> >> >> >> >> >> >> >> >> >> >> >> > >",
+    "sender": "david.delainey@enron.com",
+    "subject": "2001 Group Expenses",
+    "body": "Guys, attached you will find a final cut on the ENA 2001 expense budget. Please review and make any adjustments to your existing plan that are appropriate to hit the net ENA target. In order to stay flat year on year, I split the remaining positive variance equally across the groups. As we had discussed earlier, these costs will not be allocated to the business units and will be tracked on the ENA income statement below the line and the accountability managed by each of you. All outside variable costs, specifically related to specific deals, will be charged to the business units eg) outside legal and tax, outside technical expertise, facility costs, outside research support, incremental back and mid office support for specific asset management deals, specific entertainment, etc. I look at this cost structure as the minimum capacity charge we need to operate our business and evaluate/manage our risks. Wes, can you please finalize the one page plan (expenses and headcount) for each group with these changes. Regards Delainey",
+    "attachments": "2001_Group_Expenses.pdf|application/pdf|411",
     "cues": [],
     "n_cues": 0,
     "engine": "gemma4:12b",
@@ -812,10 +739,124 @@
     "workday_delta": 0.0
    },
    {
-    "source": "trec07_ham",
-    "sender": "jim holtman <jholtman@gmail.com>",
-    "subject": "Re: [R] Dataimport with readLines using skip= and nlines= ?",
-    "body": "Will this work for you? > x.in <- \"EXAM NUM:2 + ----------------- + EXAM #1 + ASTIG:-2.4D + AXIS:4.8 + START OF HEIGHT DATA + S= 0 y=0.0 x=0.00000000 + S= 0 y=0.1 x=0.00055643 + S= 9 y=4.9 x=1.67278117 + S= 9 y=5.0 x=1.74873257 + S=10 y=0.0 x=0.00000000 + S=10 y=0.1 x=0.00075557 + S=99 y=5.3 x=1.94719490 + END OF HEIGHT DATA + X POS:-0.299mm + Y POS:0.442mm + Z POS:-0.290mm + ----------------- + EXAM #2 + ASTIG:-2.4D + AXIS:4.8 + START OF HEIGHT DATA + S= 0 y=0.0 x=0.00000000 + S= 0 y=0.1 x=0.00055643 + S= 9 y=4.9 x=1.67278117 + S= 9 y=5.0 x=1.74873257 + S=10 y=0.0 x=0.00000000 + S=10 y=0.1 x=0.00075557 + S=99 y=5.3 x=1.94719490 + END OF HEIGHT DATA + X POS:-0.299mm + Y POS:0.442mm + Z POS:-0.290mm + \" > # read in the lines and delete all except those containing \"S=\" > input <- readLines(textConnection(x.in)) > input <- input[grep(\"S=\", input)] > # delete 'Sxy=' > input <- gsub(\".=\", \"\", input) > # read in the data using scan > myData <- scan(textConnection(input), what=0) Read 42 items > matrix(myData, ncol=3, byrow=TRUE, dimnames=list(NULL, c(\"S\", \"y\", \"x\"))) S y x [1,] 0 0.0 0.00000000 [2,] 0 0.1 0.00055643 [3,] 9 4.9 1.67278117 [4,] 9 5.0 1.74873257 [5,] 10 0.0 0.00000000 [6,] 10 0.1 0.00075557 [7,] 99 5.3 1.94719490 [8,] 0 0.0 0.00000000 [9,] 0 0.1 0.00055643 [10,] 9 4.9 1.67278117 [11,] 9 5.0 1.74873257 [12,] 10 0.0 0.00000000 [13,] 10 0.1 0.00075557 [14,] 99 5.3 1.94719490 > On 4/16/07, Felix Wave wrote: > Hello, > I have a problem with readLines. > I have a data file with many informations added with a different number of measurments (example at the end). > I only want to read the measurments witch start with \"START OF HEIGHT DATA\" and end with \"END OF HEIGHT DATA\". > > The difficulty is: > -I want to read the file with \"readLines\", because the measurments have letters and > numbers (e.g. S=0.00012) witch have to be filtered for using a matrix (scan make errors). > -The second problem is, that the number of measurments is variable. > > My idea. I have the position (skip=r2) of the beginning of the measurments, the length (nlines=r1) and the number of all measurments (for (i in i:r3)). > > My problem and question. I need a command to read my measurments. > The readLine command has no possibility to skip lines. And the read.file command > can't filter my data.dat for (S= , S=, x=, y=). > > I hope you have an idea. > Thank's for all. > Felix > > > > My R Code: > -------------- > > ################################################# > #R Code to find to measurments in the data file # > ################################################# > location <- my.read.file( \"dat.dat\" ) > > my.read.file <- function(file=file){ > a1 <- readLines( con=file, n=-1 ) > a2 <- grep(\"START OF HEIGHT DATA|END OF HEIGHT DATA\", a1 ) > a3 <- matrix(a2, ncol=2) #matrix with the location of START & END > } > > r1 <- location[,2] - location[,1] #distance between START & END > r2 <- location[,1] #position of START > r3 <- length(location) / 2 #number of START & ENDs > > > ################################################ > # R Code to read the measurments ############### > ################################################ > for (i in 1:r3) > > Measure[i] <- meas.read.file( \"dat.dat\" ) #single matrix for every measurment > > meas.read.file <- function(file=file){ #HERE IS MY PROBLEM > #v1 <- read.table(\"dat.dat\", skip=r2[i], nlines=r3[i]) #HERE IS MY PROBLEM > v2 <- readLines( con=file, n=-1) > v3 <- gsub(\" \", \"\", v2) > v4 <- gsub( \"S=|y=|x=\", \" \", v3 ) > v5 <- gsub(\"^ \", \"\", v4) > > m <- t( sapply( strsplit(v5, split=\" \"), as.numeric ) ) > colnames(m) <- c(\"S\", \"y\", \"x\" ) > return(m) > } > > > > > My Datafile: > ######## > > > EXAM NUM:2 > ----------------- > EXAM #1 > ASTIG:-2.4D > AXIS:4.8 > START OF HEIGHT DATA > S= 0 y=0.0 x=0.00000000 > S= 0 y=0.1 x=0.00055643 > S= 9 y=4.9 x=1.67278117 > S= 9 y=5.0 x=1.74873257 > S=10 y=0.0 x=0.00000000 > S=10 y=0.1 x=0.00075557 > S=99 y=5.3 x=1.94719490 > END OF HEIGHT DATA > X POS:-0.299mm > Y POS:0.442mm > Z POS:-0.290mm > ----------------- > EXAM #2 > ASTIG:-2.4D > AXIS:4.8 > START OF HEIGHT DATA > S= 0 y=0.0 x=0.00000000 > S= 0 y=0.1 x=0.00055643 > S= 9 y=4.9 x=1.67278117 > S= 9 y=5.0 x=1.74873257 > S=10 y=0.0 x=0.00000000 > S=10 y=0.1 x=0.00075557 > S=99 y=5.3 x=1.94719490 > END OF HEIGHT DATA > X POS:-0.299mm > Y POS:0.442mm > Z POS:-0.290mm > > ______________________________________________ > R-help@stat.math.ethz.ch mailing list > https://stat.ethz.ch/mailman/listinfo/r-help > PLEASE do read the posting guide http://www.R-project.org/posting-guide.html > and provide commented, minimal, self-contained, reproducible code. > -- Jim Holtman Cincinnati, OH +1 513 646 9390 What is the problem you are trying to solve? ______________________________________________ R-help@stat.math.ethz.ch mailing list https://stat.ethz.ch/mailman/listinfo/r-help PLEASE do read the posting guide http://www.R-project.org/posting-guide.html and provide commented, minimal, self-contained, reproducible code.",
+    "email_id": 513,
+    "source": "enron_clean",
+    "sender": "lgoldseth@svmg.org",
+    "subject": "Power Equality & Energy Efficiency Program",
+    "body": "Energy Committee Representatives: You are invited to participate in the above referenced event, at which one of your colleagues will be speaking. Please open the attached document for logistical information and agenda. You can sign up to participate in this program by replying to this e-mail or by calling 408-501-7870. Participation is on a first come basis. Thanks. Laura - SeminarFlyer5-18.doc",
+    "attachments": "SeminarFlyer5-18.doc|application/msword|347",
+    "cues": [],
+    "n_cues": 0,
+    "engine": "gemma4:12b",
+    "mode": "cached",
+    "overall_click_rate": 100.0,
+    "per_hour": [
+     {
+      "hour": 8.0,
+      "label": "8am",
+      "click_rate": 100.0,
+      "clicked": 30,
+      "reported": 0,
+      "mean_p_click": 18.6
+     },
+     {
+      "hour": 10.0,
+      "label": "10am",
+      "click_rate": 100.0,
+      "clicked": 30,
+      "reported": 0,
+      "mean_p_click": 19.8
+     },
+     {
+      "hour": 12.0,
+      "label": "12pm",
+      "click_rate": 100.0,
+      "clicked": 30,
+      "reported": 0,
+      "mean_p_click": 22.3
+     },
+     {
+      "hour": 14.0,
+      "label": "2pm",
+      "click_rate": 100.0,
+      "clicked": 30,
+      "reported": 0,
+      "mean_p_click": 26.8
+     },
+     {
+      "hour": 16.0,
+      "label": "4pm",
+      "click_rate": 100.0,
+      "clicked": 30,
+      "reported": 0,
+      "mean_p_click": 34.9
+     }
+    ],
+    "workday_delta": 0.0
+   },
+   {
+    "email_id": 238,
+    "source": "spamassassin_ham",
+    "sender": "Nick Adams <nicka@exis.net>",
+    "subject": "[SAtalk] Spamassassin with Pyzor",
+    "body": "I installed Spamassassin 2.41 with Razor V2 the other day and it has been working great. I decided to add Pyzor last night and I got that installed successfully (I think, no errors). I am using spamd and I see where it periodically spawns off a pyzor process; however nothing has been detected as spam by Pyzor under Spamassassin. It has been running for almost half a day now on a 5,000 user mail server - so to me the odds of something being caught by it should be high. I run spamd as follows: spamd -d -H and all my users home directories have a .pyzor directory with the server listed under it. I setup a test procmail recipe that just invokes pyzor check and not spamc to see if in fact pyzor alone catches any spam - I just set this up so no results yet. Here is what I get when I check connectivity to the pyzor server: pyzor -d ping sending: 'User: anonymous\\nTime: 1031921041\\nSig: 161c547ac6248589910f97b1b5cd37e6dffc8eaf\\n\\nOp: ping\\nThread: 14733\\nPV: 2.0\\n\\n' received: 'Thread: 14733\\nCode: 200\\nDiag: OK\\nPV: 2.0\\n\\n' 167.206.208.233:24442 (200, 'OK') Any help/examples would be appreciated. Thanks! BTW, keep up the great work Spamassassin team! Nick --- Outgoing mail is certified Virus Free. Checked by AVG anti-virus system (http://www.grisoft.com). Version: 6.0.386 / Virus Database: 218 - Release Date: 9/9/2002",
+    "attachments": "",
+    "cues": [],
+    "n_cues": 0,
+    "engine": "gemma4:12b",
+    "mode": "cached",
+    "overall_click_rate": 100.0,
+    "per_hour": [
+     {
+      "hour": 8.0,
+      "label": "8am",
+      "click_rate": 100.0,
+      "clicked": 30,
+      "reported": 0,
+      "mean_p_click": 18.6
+     },
+     {
+      "hour": 10.0,
+      "label": "10am",
+      "click_rate": 100.0,
+      "clicked": 30,
+      "reported": 0,
+      "mean_p_click": 19.8
+     },
+     {
+      "hour": 12.0,
+      "label": "12pm",
+      "click_rate": 100.0,
+      "clicked": 30,
+      "reported": 0,
+      "mean_p_click": 22.3
+     },
+     {
+      "hour": 14.0,
+      "label": "2pm",
+      "click_rate": 100.0,
+      "clicked": 30,
+      "reported": 0,
+      "mean_p_click": 26.8
+     },
+     {
+      "hour": 16.0,
+      "label": "4pm",
+      "click_rate": 100.0,
+      "clicked": 30,
+      "reported": 0,
+      "mean_p_click": 34.9
+     }
+    ],
+    "workday_delta": 0.0
+   },
+   {
+    "email_id": 166,
+    "source": "spamassassin_ham",
+    "sender": "guido@python.org",
+    "subject": "[Spambayes] Deployment",
+    "body": "Quite independently from testing and tuning the algorithm, I'd like to think about deployment. Eventually, individuals and postmasters should be able to download a spambayes software distribution, answer a few configuration questions about their mail setup, training and false positives, and install it as a filter. A more modest initial goal might be the production of a tool that can easily be used by individuals (since we're more likely to find individuals willing to risk this than postmasters). There are many ways to do this. Some ideas: - A program that acts both as a pop client and a pop server. You configure it by telling it about your real pop servers. You then point your mail reader to the pop server at localhost. When it receives a connection, it connects to the remote pop servers, reads your mail, and gives you only the non-spam. To train it, you'd only need to send it the false negatives somehow; it can assume that anything is ham that you don't say is spam within 48 hours. - A server with a custom protocol that you send a copy of a message and that answers \"spam\" or \"ham\". Then you have a little program that is invoked e.g. by procmail that talks to the server. (The server exists so that it doesn't have to load the pickle with the scoring database for each message. I don't know how big that pickle would be, maybe loading it each time is fine. Or maybe marshalling.) - Your idea here. Takers? How is ESR's bogofilter packaged? SpamAssassin? The Perl Bayes filter advertised on slashdot? --Guido van Rossum (home page: http://www.python.org/~guido/)",
+    "attachments": "",
     "cues": [],
     "n_cues": 0,
     "engine": "gemma4:12b",

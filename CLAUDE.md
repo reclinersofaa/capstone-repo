@@ -65,10 +65,12 @@ result — extraction never returns `[]` on failure (see the truncation-bug note
   cue-rich phishing email silently scores as "no cues," inverting the whole result.
   Already happened once and was fixed in `src/ollama_extractor.py` — if you touch
   extraction, re-verify with a deliberately cue-rich test email, not just a normal one.
-- **The cue cache is scoped per extraction model** (`data/cue_cache_v2/<model>/`,
-  content-hash keyed, not positional). Never point a run at the bare `cue_cache_v2/`
-  root or mix caches from different models — cue counts are only comparable within one
-  extractor.
+- **The cue cache is scoped per extraction model AND rule set** (`data/cue_cache_v3/<model>/`
+  for the current v3 headline, `data/cue_cache_v2/<model>/` for v2; content-hash keyed, not
+  positional). Never point a run at a bare `cue_cache_v*/` root or mix caches from different
+  models or rule versions — cue counts are only comparable within one extractor + rule set.
+  The v3 key also covers sender, URLs, attachments and `PROMPT_VERSION`; the v2 key is
+  subject+body only and silently reuses stale cues if the prompt changes.
 
 ## Where things are
 
@@ -82,7 +84,8 @@ showcase/              static pages — no model, no keys, host it anywhere; rou
                        live.html (live scorer frontend)
 server/                FastAPI app serving showcase/ plus /api/score and /api/health — see server/README.md
 scripts/bootstrap.py  run this first, always
-data/cue_cache_v2/gemma4-12b/   the committed, published cue cache (1,595 files)
+data/cue_cache_v3/gemma4-12b/   the current (v3) cue cache, 1,595 files; v2 cache kept in cue_cache_v2/
+scripts/rewrite_links_v3.py, validate_dataset.py, run_v3.py   the v3 corpus -> validate -> test pipeline
 README.md, SYSTEM.md, ARCHITECTURE.md, DATA_PROVENANCE.md   docs, in that order of depth
 PANEL_QA.md, PHISHING_LINK_RULES.md   panel-prep Q&A and a cited link-detection rule set, not for the panel to read directly
 ```

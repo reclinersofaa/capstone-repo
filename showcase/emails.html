@@ -162,6 +162,7 @@
   .ev-root .c-personal_info{background:#b3e5fc; border-color:#0277bd}
   .ev-root .c-suspicious_sender{background:#d7ccc8; border-color:#4e342e}
   .ev-root .c-suspicious_link{background:#ffccbc; border-color:#bf360c}
+  .ev-root .c-suspicious_attachment{background:#cfd8dc; border-color:#37474f}
   .ev-root .legend{display:flex; gap:8px; flex-wrap:wrap}
   .ev-root .chip{font-size:.82rem; padding:4px 10px; border-radius:14px; border:1px solid transparent}
   .ev-root .hl, .ev-root .chip{color:#111}
@@ -217,6 +218,12 @@
   .mw-from{font-size:.92rem; font-weight:600; word-break:break-word}
   .mw-from .addr{color:var(--muted); font-weight:400}
   .mw-to{font-size:.8rem; color:var(--muted); margin-top:2px}
+  .mw-att{display:flex; flex-wrap:wrap; gap:8px; margin:-4px 0 14px}
+  .mw-att:empty{display:none}
+  .mw-file{display:inline-flex; align-items:center; gap:6px; font-size:.84rem; padding:5px 10px; border:1px solid var(--hairline,var(--line)); border-radius:8px; background:var(--bg); color:var(--ink); word-break:break-all}
+  .mw-file .sz{color:var(--muted); font-size:.78rem}
+  .mw-file.hl, .mw-file.hl.c-suspicious_attachment{background:#cfd8dc; border-color:#37474f; color:#111}
+  .mw-file.hl .sz{color:#37474f}
   .mw-body{white-space:normal; line-height:1.7; font-size:.95rem}
   .mw-body p{margin:0 0 .9em}
   .mw-body p:last-child{margin-bottom:0}
@@ -241,7 +248,7 @@
   </header>
 
   <section id="why-phishing" class="ev-root">
-    <div class="sec-head"><span class="sec-num">01</span><div><h2>Why it is phishing</h2><p class="sec-note">Real phishing emails from the corpus, with each cue the model detected highlighted in the text. Colours match the legend. Dashed chips are cues with no single phrase in the text.</p></div></div>
+    <div class="sec-head"><span class="sec-num">01</span><div><h2>Why it is phishing</h2><p class="sec-note">Real phishing emails from the corpus, with each cue the model detected highlighted in the text. Colours match the legend. Dashed chips are cues with no single phrase in the text. The first eight are hand-picked strong examples covering every phishing source; the rest of the 798 follow in corpus order.</p></div></div>
     <div class="ev-ctl"><span id="ev-counter">Loading</span><button id="ev-next" class="ev-btn">Next email</button></div>
     <div class="mail-window">
       <div class="verdict" id="ev-verdict"></div>
@@ -253,6 +260,7 @@
           <div class="mw-to">to you</div>
         </div>
       </div>
+      <div class="mw-att" id="ev-att" aria-label="Attachments"></div>
       <div class="mw-body" id="ev-body"></div>
     </div>
     <div class="card"><div class="legend" id="ev-legend"></div></div>
@@ -276,6 +284,7 @@
                 <div class="mw-to">to you</div>
               </div>
             </div>
+            <div class="mw-att" id="tl-att" aria-label="Attachments"></div>
             <div class="mw-body" id="tl-body"></div>
           </div>
         </div>
@@ -307,7 +316,8 @@
   var CUES = {
     urgency:'Pressure to act now', threats:'Threatens a consequence', generic_greeting:'Impersonal greeting',
     spelling_grammar:'Spelling or grammar problem', emotional_appeal:'Emotional pull', too_good_true:'Too-good-to-be-true offer',
-    personal_info:'Asks for sensitive details', suspicious_sender:'Sender looks mismatched', suspicious_link:'Link looks suspicious'
+    personal_info:'Asks for sensitive details', suspicious_sender:'Sender looks mismatched', suspicious_link:'Link looks suspicious',
+    suspicious_attachment:'Attachment looks dangerous'
   };
   // Patterns that locate each cue in the text. A cue with no match is listed, not hidden.
   var PAT = {
@@ -322,32 +332,64 @@
   var items = [], i = 0;
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-  // Why a specific link was flagged, computed from the actual researched rule (see
-  // PHISHING_LINK_RULES.md), not a generic label. The base domain alone is never the
-  // reason -- example.com is a valid, reserved domain; this explains what actually fired.
+  // Why a specific link / attachment was flagged, computed from the v3 cue rules
+  // (src/cue_rules_v3.py, sub-rules 9a-s and 10a-j), not a generic label. Every link and
+  // file in the corpus is synthetic and fictional: no host resolves, no file exists.
   var SHORTENERS = ['bit.ly','tinyurl.com','t.co','goo.gl','ow.ly','buff.ly','is.gd','rb.gy'];
-  var ODD_TLDS = ['tk','xyz','top','ml','ga','cf','gq','icu','cam'];
+  var ODD_TLDS = ['tk','ml','ga','cf','gq','xyz','top','click','link','online','site','info','biz','work','icu','cam','loan','win'];
+  var TRUST = ['secure','login','verify','account','update','portal','auth','service','center','support','online','access','review','verification'];
   function linkReason(rawUrl){
     var host = '';
     try { host = new URL(rawUrl).hostname.toLowerCase(); }
-    catch(e){ var m = /^https?:\/\/([^\/\s]+)/i.exec(rawUrl); host = m ? m[1].toLowerCase() : ''; }
+    catch(e){ var m = /^https?:\/\/(?:[^\/\s@]*@)?([^\/\s?]+)/i.exec(rawUrl); host = m ? m[1].toLowerCase() : ''; }
+    host = host.split(':')[0];
+    var labels = host.split('.'), tld = labels[labels.length-1], reg = labels.slice(-2).join('.');
     if (/^https?:\/\/[^\/\s]*@/i.test(rawUrl)) {
-      return 'has an "@" before the real address (' + host + ') -- browsers ignore everything before the @, so the visible part can say anything';
+      var shown = /^https?:\/\/([^\/\s@]*)@/i.exec(rawUrl)[1];
+      return 'the "@" trick: it looks like ' + shown + ', but browsers ignore everything before the @ and go to ' + host;
     }
-    var labels = host.split(':')[0].split('.');
-    var tld = labels[labels.length-1];
-    if (SHORTENERS.indexOf(labels.slice(-2).join('.')) >= 0) {
-      return 'uses a URL shortener (' + host + '), which hides the real destination';
-    }
-    if (ODD_TLDS.indexOf(tld) >= 0) {
-      return 'uses an unusual or free top-level domain (.' + tld + ')';
-    }
-    if (labels.length >= 3) {
-      var sub = labels.slice(0, labels.length-2).join('.');
-      var registrable = labels.slice(-2).join('.');
-      return 'the subdomain "' + sub + '" on ' + registrable + ' does not match what this email is actually about -- ' + registrable + ' itself is an ordinary domain, not inherently suspicious';
-    }
+    if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) return 'points at a bare IP address (' + host + ') instead of a named website';
+    if (SHORTENERS.indexOf(reg) >= 0 || /(lnk|shrt|tnyurl|bitlnk)/.test(labels[0]))
+      return 'a short-link address (' + host + ') that hides where it really goes';
+    var q = /[?&](url|redirect|return_to|next|continue)=([^&]+)/i.exec(rawUrl);
+    if (q) { var dest = decodeURIComponent(q[2]); var dh = (/^https?:\/\/([^\/]+)/i.exec(dest) || [,dest])[1];
+      return 'a redirect: the link starts at ' + host + ' but forwards you to ' + dh; }
+    if (/^(https?|secure)-/.test(labels[labels.length-2] || ''))
+      return '"' + labels[labels.length-2].split('-')[0] + '" is part of the domain name itself (' + reg + '), not the secure protocol it imitates';
+    var dotcom = labels.indexOf('com');
+    if (dotcom >= 0 && dotcom < labels.length - 2)
+      return 'a brand name used as decoration: "' + labels.slice(0, dotcom+1).join('.') + '" sits in front of the real domain, ' + reg;
+    if (rawUrl.length > 75) return 'a padded, ' + rawUrl.length + '-character address that pushes the real domain out of view';
+    if (ODD_TLDS.indexOf(tld) >= 0) return 'uses a cheap, frequently-abused top-level domain (.' + tld + ')';
+    var words = (labels[labels.length-2] || '').split('-');
+    if (/[a-z][0-9][a-z]|[0-9][a-z]{2}|[a-z]{2}[0-9]\b/.test(words[0])) return 'look-alike spelling: "' + words[0] + '" swaps a letter for a digit';
+    var nTrust = words.filter(function(w){ return TRUST.indexOf(w) >= 0; }).length;
+    if (nTrust >= 2 && words.length >= 3 && TRUST.indexOf(words[0]) >= 0) return 'a domain stitched together from trust words (' + reg + '), not any real organisation\'s site';
+    if (nTrust >= 1 && words.length >= 3) return 'a company name bolted onto trust words (' + reg + ') -- a look-alike domain, not the company\'s own';
+    if (words.length >= 2) return 'a name joined with hyphenated service words (' + reg + '), a domain the organisation would not use -- possibly a misspelling';
     return 'domain does not match the email\'s claimed sender or topic';
+  }
+  function attParse(s){
+    return String(s || '').split(';').filter(Boolean).map(function(x){ var p = x.split('|'); return {name:p[0], mime:p[1]||'', kb:p[2]||''}; });
+  }
+  function attReason(a){
+    var n = a.name.toLowerCase(), parts = n.split('.'), ext = parts[parts.length-1], prev = parts.length > 2 ? parts[parts.length-2] : '';
+    var EXEC = ['exe','scr','com','pif','bat','cmd','msi','js','jse','vbs','wsf','hta','ps1','jar','lnk'];
+    if (EXEC.indexOf(ext) >= 0 && ['pdf','doc','docx','xls','xlsx','txt','jpg','png'].indexOf(prev) >= 0)
+      return 'double extension: it looks like a .' + prev + ' but is really a .' + ext + ' program';
+    if (EXEC.indexOf(ext) >= 0) return '.' + ext + ' is a program or script, not a document';
+    if (['docm','xlsm','pptm','dotm','xlam'].indexOf(ext) >= 0) return '.' + ext + ' is a macro-enabled Office file that can run code';
+    if (['iso','img','vhd','vhdx'].indexOf(ext) >= 0) return '.' + ext + ' is a disk image, used to slip past download protections';
+    if (['html','htm','shtml','svg'].indexOf(ext) >= 0) return 'an attached web page (.' + ext + ') that can host a fake sign-in form';
+    if (['zip','rar','7z','gz','cab'].indexOf(ext) >= 0) return 'an archive (.' + ext + ') where a document would be expected, hiding what is inside';
+    return 'file type does not fit what the email says it is';
+  }
+  function attHtml(s, flagged){
+    return attParse(s).map(function(a){
+      var r = flagged ? attReason(a) : '';
+      return '<span class="mw-file' + (flagged ? ' hl c-suspicious_attachment' : '') + '"' + (r ? ' title="' + esc(r) + '"' : '') +
+             '>&#128206; ' + esc(a.name) + (a.kb ? ' <span class="sz">' + esc(a.kb) + ' KB</span>' : '') + '</span>';
+    }).join('');
   }
   // Purely visual: breaks a wall-of-text body into paragraphs at sentence boundaries
   // (every 2nd sentence). Operates on the already-escaped/highlighted HTML; safe
@@ -397,14 +439,21 @@
         ? '<span class="hl c-suspicious_sender" title="' + esc(CUES.suspicious_sender) + '">' + esc(name) + '</span>'
         : esc(name)) + ' <span class="addr">&lt;' + esc(mail) + '&gt;</span>';
     $('ev-subj').textContent = it.subject;
+    var attFlag = cues.indexOf('suspicious_attachment') >= 0;
+    $('ev-att').innerHTML = attHtml(it.attachments, attFlag);
     $('ev-body').innerHTML = b.html;
-    $('ev-counter').textContent = 'Phishing email ' + (i + 1) + ' of ' + items.length + ' (source: ' + it.source + ')';
+    $('ev-counter').textContent = 'Phishing email ' + (i + 1) + ' of ' + items.length + ' (source: ' + it.source + (it.featured ? ', featured example' : '') + ')';
     var chips = '';
     cues.forEach(function(c){
       var located = b.used.indexOf(c) >= 0 || (c === 'suspicious_sender' && senderHl);
       if (c === 'suspicious_link' && b.linkReasons.length) {
         chips += '<span class="chip c-suspicious_link" title="' + esc(b.linkReasons.join('; ')) + '">' +
                  esc(CUES.suspicious_link) + ': ' + esc(b.linkReasons[0]) + '</span>';
+        return;
+      }
+      if (c === 'suspicious_attachment' && attParse(it.attachments).length) {
+        chips += '<span class="chip c-suspicious_attachment">' + esc(CUES.suspicious_attachment) + ': ' +
+                 esc(attReason(attParse(it.attachments)[0])) + '</span>';
         return;
       }
       chips += located
@@ -430,7 +479,8 @@
   var CUE = {
     urgency:'pressure to act now', threats:'threatens a consequence', generic_greeting:'impersonal greeting',
     spelling_grammar:'spelling or grammar problem', emotional_appeal:'emotional pull', too_good_true:'too-good-to-be-true offer',
-    personal_info:'asks for sensitive details', suspicious_sender:'sender looks mismatched', suspicious_link:'link looks suspicious'
+    personal_info:'asks for sensitive details', suspicious_sender:'sender looks mismatched', suspicious_link:'link looks suspicious',
+    suspicious_attachment:'attachment looks dangerous'
   };
   var HOUR_LABEL = {8:'8am',10:'10am',12:'12pm',14:'2pm',16:'4pm'};
   var data = null, si = 0, hi = 0;
@@ -469,6 +519,10 @@
     $('tl-avatar').textContent = (name.charAt(0) || '?').toUpperCase();
     $('tl-from').innerHTML = esc(name) + (mail ? ' <span class="addr">&lt;' + esc(mail) + '&gt;</span>' : '');
     $('tl-subj').textContent = e.subject;
+    $('tl-att').innerHTML = String(e.attachments || '').split(';').filter(Boolean).map(function(x){
+      var p = x.split('|');
+      return '<span class="mw-file">&#128206; ' + esc(p[0]) + (p[2] ? ' <span class="sz">' + esc(p[2]) + ' KB</span>' : '') + '</span>';
+    }).join('');
     $('tl-body').innerHTML = paragraphize(esc(e.body));
   }
 

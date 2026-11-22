@@ -17,7 +17,7 @@ Format: **Q** (what the panel is likely to ask) → **A** (the honest answer) �
 distinction you should state up front rather than let the panel discover:
 
 1. **`src/scenarios.py: build_scenario_agents()`** (line 72) — the population behind
-   every headline number on the showcase (the 239,250-decision run, `data/simulation_results_v2.csv`).
+   every headline number on the showcase (the 239,250-decision v3 run, `data/simulation_results_v3.csv`; the v2 run `data/simulation_results_v2.csv` uses the same population).
    Thirty `AgentV2` objects, six departments x five people, built from six hand-set
    department baseline dicts (`DEPARTMENTS`, line 18) plus five **fixed, deterministic
    offsets** per department (`_OFFSETS = [-0.4, -0.2, 0.0, 0.2, 0.4]`, line 59) — not
@@ -115,9 +115,10 @@ around it — stated directly in the code comments, not hidden.
    morning-dip artifact that total fatigue (which includes the static sleep term)
    would introduce.
 
-**Current measured size of the effect (say this if asked for a number):** +3.6
-percentage points, 8am→4pm, averaged over all 30 agents, positive for 29 of 30
-(showcase/index.html section 03). This is **smaller than an earlier reported
+**Current measured size of the effect (say this if asked for a number):** +3.3
+percentage points, 8am→4pm, averaged over all 30 agents, positive for 28 of 30
+(v3 run, showcase/index.html section 03; v2 was +3.6, 29/30). With drift K=3 it
+rises to +21 points, so the effect is mostly the threshold-drift constant K. This is **smaller than an earlier reported
 effect**; the earlier, larger effect traced to a roster bug (threshold/perceived-
 vulnerability values were inverted in one run) — see the honest framing already on
 the showcase and in `DEMO_NOTES.md`. If asked "why is the fatigue effect modest,"
@@ -211,10 +212,15 @@ earlier, larger, now-retracted effect size.
 Local Ollama (`gemma4:12b`) is tried first; if unreachable, a hosted fallback chain
 (Groq → Cerebras, `src/llm_providers.py`) runs instead — same prompt, same output
 contract. Every one of the 1,595 corpus emails has its cue list **cached** by content
-hash (`data/cue_cache_v2/gemma4-12b/cue_<md5 of "subject\nbody">.json`), so the
-239,250-decision headline run makes **zero live model calls** — it's deterministic
-replay of a committed, inspectable cache. The nine cue categories are fixed and
-listed in `server/scorer.py`'s `CUES` map and on the showcase.
+hash (`data/cue_cache_v3/gemma4-12b/cue_<md5>.json`, keyed on subject + sender + body +
+URLs + attachments + the prompt version, so a rule change can never silently reuse stale
+cues), so the 239,250-decision headline run makes **zero live model calls**: it's
+deterministic replay of an inspectable cache. The ten v3 cue rules (each with triggers,
+do-not-flag cases and boundary rulings, plus 19 link and 10 attachment sub-rules) are in
+`src/cue_rules_v3.py`. Two "absent field" rules are enforced in code, not left to the
+model: no sender means no `suspicious_sender`, no attachment means no
+`suspicious_attachment` (the model still flagged ~25% of sender-less emails when only
+told in the prompt).
 
 **Known, disclosed failure mode (don't let this be a "gotcha" — bring it up first
 if it's relevant):** `num_predict`/token-budget-too-small extraction truncation was
@@ -237,42 +243,61 @@ have been labeled phishing at all (see notebook `07_vtriad_validity_fix.ipynb`).
 
 ---
 
-## 6. "Why do the phishing links all point to example.com?"
+## 6. "Are those phishing links real? Why do they look so suspicious?"
 
-**A:** `example.com` is an IANA/RFC 2606-reserved domain, specifically carved out so
-it can appear in documentation and examples and never resolve to anything real. Every
-phishing email's link was rewritten to a realistic-looking but inert
-`https://<subdomain>.example.com/doc/<hash>` path, so link *realism* doesn't vary
-between corpus sources — this controls for "is the link itself a tell" as a
-confound, which matters because the model's `suspicious_link` cue partly depends on
-how the link looks. `.test` (also RFC 2606 reserved) was tried first and rejected:
-the cue extractor flagged `.test` TLDs as inherently suspicious, which would have
-biased every email's `suspicious_link` cue by construction. `example.com` doesn't
-trigger that false signal.
+**A:** They are synthetic and fictional, and built to look like real attack links. In
+v3, `scripts/rewrite_links_v3.py` replaced each phishing email's placeholder link with
+a look-alike URL using one of 11 documented techniques: typosquat, combosquat,
+brand-as-subdomain, abused TLD, `@` userinfo, `https-` decoy, padded URL, bare IP,
+look-alike shortener, hyphenated trust words, open redirect. Safety:
+- every brand is **invented** (corvane, halvorix, ...), never a real company or a typo of one;
+- `scripts/validate_dataset.py --dns` confirmed **none of the 773 hosts resolve**;
+- IP links use only RFC 5737 documentation ranges;
+- no real shortener is used, since a random bit.ly code could resolve.
 
-**If asked "does this inert-link choice change the ranking":** yes, it was checked
-directly — a decomposition run (`results/decomposition_v2.csv`) comparing the old
-(`.test`) and new (`example.com`) corpus under both the copula and scenario
-populations. The corpus fix, not the population choice, was what drove V-Triad's
-click rank between the two versions — say this if asked, it's the honest finding,
-not a convenient one.
+The technique is assigned by hash of the email id, **independent of source**
+(chi-square p = 0.03 > 0.01), so links don't differ systematically between sources.
+Benign emails keep their own original links.
+
+**The honest caveat (say it before they do):** only phishing emails got synthetic
+links, so `suspicious_link` fires on **100% of phishing** and 2–13% of benign emails.
+It separates phishing from benign by construction and **does not rank sources**:
+every phishing source gets it equally, so the ranking comes from the other nine cues.
+The same design choice existed in v2 (`example.com` placeholders on phishing only).
+
+**Attachments:** a new `attachments` column holds **metadata only**
+(`name|mime|size_kb`, no file exists). It is filled only where the email's own body
+says it carries a file:
+- 77 phishing emails get a weaponised, contextually named file, e.g.
+  `Revised_Compensation_Package.pdf.lnk`, `DRS_Parcel_8421.pdf.exe`;
+- 22 benign emails get an ordinary document, e.g. `HPLN1122.xls`, `SeminarFlyer5-18.doc`.
+
+`suspicious_attachment` fired on 100% of the phishing attachments and 0% of the benign ones.
+
+**If asked "did changing the links change the ranking":** no. V-Triad stayed 2nd of 7
+and CEAS-08 1st, in the main run and all 7 robustness configurations. CEAS-08 is top
+in 99.6% of email-level bootstrap resamples (`results/v3_comparison.md`). Earlier, the
+`.test` → `example.com` change was checked with a decomposition run
+(`results/decomposition_v2.csv`). That one found the corpus fix, not the population
+choice, drove V-Triad's rank between those two versions.
 
 **If asked "what IS the actual rule the model uses, with sources":** see
 `PHISHING_LINK_RULES.md` — a full, cited rule set (UCI Mohammad/Thabtah/McCluskey
 feature set, APWG Global Phishing Survey data, the `@`-symbol and IDN-homograph
 techniques, etc.), scoped explicitly to what a text-only LLM extractor with no
-live network calls can and can't apply. It also proposes a more specific
-replacement for the one-line `suspicious_link` prompt rule, not yet applied.
+live network calls can and can't apply. Its rules are applied in v3 as sub-rules
+9a–9s of `src/cue_rules_v3.py`.
 
 ---
 
 ## 7. "What's the actual headline number, and what can't you claim from it?"
 
 **A:** Persuasion-guided AI phishing (hybrid_vtriad) ranks **second of seven**
-sources by simulated click rate, behind the strongest real-phishing source (ceas08,
-94.5%) and ahead of naive/multi-model AI phishing (showcase/index.html section 01,
-08). **What this is not:** a claim that AI phishing beats ALL real phishing, or that
-the absolute click rates (18–95%) predict real-world click rates — Verizon's DBIR
+sources by simulated click rate (86.1%, 95% CI 80.3–91.5 by email-level bootstrap),
+behind the strongest real-phishing source (ceas08, 94.4%) and ahead of naive/multi-model
+AI phishing (v3 run; showcase/index.html section 01, 08; Spearman cues↔click −1.00).
+**What this is not:** a claim that AI phishing beats ALL real phishing, or that
+the absolute click rates (24–94%) predict real-world click rates — Verizon's DBIR
 reports a ~1.4% real-world median; these numbers are an artifact of this model's own
 parameterization, not a field prediction. Read the rank order, not the percentages
 — this caveat is stated directly on the showcase (section 08, "How to read these
@@ -282,7 +307,14 @@ numbers") specifically so it isn't a surprise when the panel pushes on it.
 
 ## 8. Known, disclosed limitations (bring these up before the panel finds them)
 
-- The workday/fatigue effect (+3.6 pts) is **smaller** than an earlier internal
+- `suspicious_link` (and mostly `suspicious_attachment`) appear only on phishing emails
+  by construction (see Q6), so they separate the classes but do not rank sources.
+- `suspicious_attachment`'s strength (0.7, same as `personal_info`) is an **assumed**
+  value with no literature anchor.
+- The V-Triad emails were not regenerated in v3; their generation prompt mislabels the
+  framework as visceral/tribal/danger (the real V-Triad is Vishwanath's
+  credibility/compatibility/customizability). Disclosed in DATA_PROVENANCE.md.
+- The workday/fatigue effect (+3.3 pts in v3, +3.6 in v2) is **smaller** than an earlier internal
   version of this result; the larger effect traced to a roster bug, not a genuine
   finding — already corrected, see Q2/Q4.
 - Cue extraction coverage on the highlighted-email showcase view is **partial**
@@ -323,7 +355,10 @@ numbers") specifically so it isn't a surprise when the panel pushes on it.
 | The per-cue decision loop | `src/decision_loop.py:5` |
 | Full run orchestration (239,250 decisions) | `src/agent_v2.py:567` `run_simulation_v2()` |
 | Cue extraction swapper | `server/scorer.py: extract_cues()` |
-| Cue cache | `data/cue_cache_v2/gemma4-12b/` |
+| Cue cache | `data/cue_cache_v3/gemma4-12b/` (v3) · `data/cue_cache_v2/gemma4-12b/` (v2) |
+| v3 cue rules (10 cues) | `src/cue_rules_v3.py` |
+| v3 corpus rewrite + validator | `scripts/rewrite_links_v3.py`, `scripts/validate_dataset.py` |
+| v3 tests (same as nb 06 + bootstrap) | `scripts/run_v3.py` → `results/v3_comparison.md` |
 | V-Triad labeling validator | `src/phishing_validator.py: has_attack_path()` |
-| Inert link corpus rewrite | `DATA_PROVENANCE.md`, notebook on corpus build |
+| Link / attachment corpus rewrites | `DATA_PROVENANCE.md` ("Corpus transforms") |
 | Demo-only team roster (separate from the above) | `src/demo_roster.py`, `DEMO_NOTES.md` |

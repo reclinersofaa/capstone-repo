@@ -53,6 +53,9 @@ _CUE_STRENGTH: dict = {
     "emotional_appeal":  0.5,
     "generic_greeting":  0.4,
     "spelling_grammar":  0.4,
+    # v3 only (src/cue_rules_v3.py). ASSUMED value, not from literature: set equal to
+    # personal_info/threats. Never emitted by the v2 extractors, so v2 runs are unchanged.
+    "suspicious_attachment": 0.7,
 }
 
 # ---------------------------------------------------------------------------
@@ -299,7 +302,7 @@ class AgentV2:
         cue_strength = _CUE_STRENGTH.get(cue, 0.5)
         adjusted = base * (1.0 - cue_strength)
 
-        if cue in ("suspicious_link", "suspicious_sender"):
+        if cue in ("suspicious_link", "suspicious_sender", "suspicious_attachment"):  # technical cues
             age01 = _clamp((self.age - 22.0) / 38.0, 0.0, 1.0)
             edu01 = _clamp((self.education_level - 1.0) / 4.0, 0.0, 1.0)
             adjusted += URL_AGE_PENALTY * age01 + URL_EDU_PENALTY * (1.0 - edu01)
@@ -590,7 +593,10 @@ def run_simulation_v2(
         workday_hours = [8.0, 10.0, 12.0, 14.0, 16.0]
 
     emails = pd.read_csv(emails_csv)
-    if extractor == "groq":
+    if extractor == "ollama_v3":
+        from .ollama_extractor import OllamaExtractorV3
+        _ext = OllamaExtractorV3(model=ollama_model, cache_dir=cache_dir)
+    elif extractor == "groq":
         from .groq_client import GroqExtractor
         _ext = GroqExtractor(cache_dir=cache_dir, model=groq_model)
     else:

@@ -290,3 +290,90 @@ class OllamaExtractor:
         except Exception as e:
             print(f"  [!] Ollama error: {e}")
             return []
+
+
+class OllamaExtractorV3(OllamaExtractor):
+    """v3 rules (src/cue_rules_v3.py): 10 cues incl. suspicious_attachment.
+
+    Differences from v2, each fixing a known trap:
+      * ONE email per call. The v3 rule block is ~5k tokens; batching would overflow the
+        context and Ollama silently drops the OLDEST tokens — the instructions. The rules
+        come first and the email last, so Ollama's prompt-prefix cache reuses the rule block.
+      * num_ctx is set explicitly (it was never set before -> server default ~4k).
+      * The cache key covers subject, sender, body, URLs, attachments AND the prompt version.
+      * A failed call is RAISED after retries, never cached as [] (a silent [] = "no cues" =
+        always clicked, which inverts the result).
+    """
+
+    NUM_CTX = 8192
+
+    def __init__(self, model: str = "gemma4:12b", cache_dir: str = "data/cue_cache_v3/gemma4-12b", **kw):
+        super().__init__(model=model, cache_dir=cache_dir, **kw)
+        self.timeout = max(self.timeout, 180)
+
+    def cache_file(self, subject, sender, body, urls, attachments) -> Path:
+        from .cue_rules_v3 import cache_key_v3
+        return self.cache_dir / f"cue_{cache_key_v3(subject, sender, body, urls, attachments)}.json"
+
+    @staticmethod
+    def _fields(row):
+        g = lambda k: row.get(k, "") if hasattr(row, "get") else getattr(row, k, "")
+        return g("subject"), g("sender"), g("body"), g("extracted_urls"), g("attachments")
+
+    def extract_batch(self, emails_df, batch_size: int = 1) -> dict:
+        results, todo = {}, []
+        for _, row in emails_df.iterrows():
+            cp = self.cache_file(*self._fields(row))
+            if cp.exists():
+                results[row["email_id"]] = json.loads(cp.read_text())
+            else:
+                todo.append(row)
+        total, t0 = len(todo), time.time()
+        print(f"  [ollama v3] {len(results)} cached, {total} to extract (model={self.model}, num_ctx={self.NUM_CTX})", flush=True)
+        for i, row in enumerate(todo, 1):
+            f = self._fields(row)
+            cues = self.call_v3(*f)
+            self.cache_file(*f).write_text(json.dumps(cues))
+            results[row["email_id"]] = cues
+            if i % 25 == 0 or i == total:
+                el = time.time() - t0
+                print(f"  [ollama v3] {i}/{total}  {el/60:.1f} min elapsed, ~{el/i*(total-i)/60:.1f} min left", flush=True)
+        return results
+
+    def call_v3(self, subject, sender, body, urls, attachments, retries: int = 3, raw: bool = False):
+        from .cue_rules_v3 import VALID_CUES_V3, format_prompt
+        prompt = format_prompt(subject, sender, body, urls, attachments)
+        payload = json.dumps({
+            "model": self.model, "prompt": prompt, "stream": False, "think": False,
+            "keep_alive": "30m",
+            "options": {"temperature": 0.1, "num_predict": 200, "num_ctx": self.NUM_CTX},
+        }).encode()
+        last = None
+        for attempt in range(retries):
+            self._rate_limit()
+            try:
+                req = urllib.request.Request(self.endpoint, data=payload,
+                                             headers={"Content-Type": "application/json"}, method="POST")
+                with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+                    data = json.loads(resp.read())
+                text = data.get("response", "").strip()
+                if not text and data.get("eval_count", 0) > 0:
+                    raise RuntimeError(f"empty response with eval_count={data['eval_count']} (reasoning swallowed output)")
+                if data.get("prompt_eval_count", 0) >= self.NUM_CTX - 50:
+                    raise RuntimeError(f"prompt filled the context ({data['prompt_eval_count']} tokens) — instructions may be truncated")
+                from .cue_rules_v3 import parse_cues, apply_absent_field_rules
+                cues = apply_absent_field_rules(parse_cues(text), sender, attachments)
+                return (cues, text, data) if raw else cues
+            except Exception as ex:  # retry, then fail LOUDLY
+                last = ex
+                time.sleep(2 * (attempt + 1))
+        raise RuntimeError(f"v3 extraction failed after {retries} attempts: {type(last).__name__}: {last}")
+
+    def extract_v3(self, subject, sender, body, urls, attachments) -> list:
+        """Single email, cache-first (the live scorer's path)."""
+        cp = self.cache_file(subject, sender, body, urls, attachments)
+        if cp.exists():
+            return json.loads(cp.read_text())
+        cues = self.call_v3(subject, sender, body, urls, attachments)
+        cp.write_text(json.dumps(cues))
+        return cues

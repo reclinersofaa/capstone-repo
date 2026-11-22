@@ -70,7 +70,7 @@ def check_notebook_deps():
 
 
 def check_corpus():
-    p = ROOT / "data" / "processed" / "master_emails_v2.csv"
+    p = ROOT / "data" / "processed" / "master_emails_v3.csv"  # v3 headline corpus (v2 kept alongside)
     if not p.exists():
         return FAIL, f"missing: {p.relative_to(ROOT)}"
     # Must use a real CSV parse, not a line count: email bodies contain raw newlines,
@@ -84,14 +84,14 @@ def check_corpus():
 
 
 def check_simulation_results():
-    p = ROOT / "data" / "simulation_results_v2.csv"
+    p = ROOT / "data" / "simulation_results_v3.csv"
     if not p.exists():
-        return WARN, "missing — notebook 06 needs to be (re-)run to produce it"
+        return WARN, "missing — run scripts/run_v3.py to produce it (cache-first)"
     return OK, f"{p.stat().st_size / 1e6:.1f} MB"
 
 
 def check_gemma_cache():
-    p = ROOT / "data" / "cue_cache_v2" / "gemma4-12b"
+    p = ROOT / "data" / "cue_cache_v3" / "gemma4-12b"
     if not p.exists():
         return FAIL, f"missing: {p.relative_to(ROOT)}"
     n = len(list(p.glob("cue_*.json")))
@@ -163,9 +163,9 @@ CHECKS = [
     ("Core deps (pandas/numpy)", check_core_deps),
     ("Web deps (fastapi/uvicorn)", check_web_deps),
     ("Notebook deps", check_notebook_deps),
-    ("Corpus (master_emails_v2.csv)", check_corpus),
+    ("Corpus (master_emails_v3.csv)", check_corpus),
     ("Simulation results", check_simulation_results),
-    ("Gemma cue cache (committed)", check_gemma_cache),
+    ("Gemma cue cache (v3)", check_gemma_cache),
     ("Server files", check_server_files),
     ("Showcase page", check_showcase),
     ("Ollama (local GPU path)", check_ollama),

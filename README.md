@@ -7,37 +7,57 @@ A simulated employee-based simulation of **how an employee's cognitive state —
 
 ---
 
-## The headline result
+## The headline result (v3 run)
 
-**1,595 emails · 10 segregated sources · 239,250 decisions**
-Cues extracted locally by `gemma4:12b` (Ollama) — one model across the whole corpus.
+**1,595 emails · 10 segregated sources · 239,250 decisions · 10 cue rules**
+Cues extracted locally by `gemma4:12b` (Ollama), one model across the whole corpus, using the
+v3 rules (`src/cue_rules_v3.py`). v3 = fictional suspicious phishing links (11 techniques),
+attachment **metadata** where an email says it carries a file, and a new `suspicious_attachment`
+cue. Full output: [`results/v3_comparison.md`](results/v3_comparison.md).
 
-| Source | avg detectable cues | click rate | |
-|---|---:|---:|---|
-| ceas08 (real phishing) | 2.21 | 94.5% | |
-| **hybrid_vtriad** (AI, V-Triad-guided) | **2.45** | **86.1%** | ← second of seven, behind ceas08 |
-| phishbowl (real phishing) | 3.10 | 73.2% | |
-| nazario (real phishing) | 3.57 | 53.3% | |
-| nigerian_fraud (real 419) | 4.66 | 30.3% | |
-| multi_llm (modern AI, 3 models) | 4.49 | 27.7% | |
-| plain_llm (naive AI) | 4.87 | 18.5% | most cues, fewest clicks |
+| Source | avg detectable cues | click rate | 95% CI (email bootstrap) | |
+|---|---:|---:|---:|---|
+| ceas08 (real phishing) | 2.15 | 94.4% | 90.7–97.6 | top in 99.6% of resamples |
+| **hybrid_vtriad** (AI, V-Triad-guided) | **2.75** | **86.1%** | 80.3–91.5 | ← second of seven, behind ceas08 |
+| phishbowl (real phishing) | 2.86 | 78.6% | 70.8–85.9 | |
+| nazario (real phishing) | 3.60 | 54.1% | 46.0–62.0 | |
+| multi_llm (modern AI, 3 models) | 3.83 | 42.5% | 36.2–49.6 | |
+| plain_llm (naive AI) | 4.64 | 26.4% | 19.4–34.2 | |
+| nigerian_fraud (real 419) | 5.03 | 23.7% | 16.3–31.7 | most cues, fewest clicks |
 
-- **Spearman(cues, click rate) = −0.96** — near-monotonic: every step up in detectability is a step down in clicks.
-- **hybrid_vtriad ranks 2nd of seven by click rate**, clearly behind ceas08 and clearly ahead of phishbowl (86.1% vs 73.2%, not a tie) — the two best-performing real, human-authored phishing sources. A September 2026 review found a labelling-validity defect in an earlier version of this corpus (documented in `notebooks/07_vtriad_validity_fix.ipynb`); the numbers above are post-fix. Cross-extractor replication (`llama-4-scout-17b`, hosted) was run pre-fix and is pending re-verification — treat it as stale until re-run.
-- **Benign false-positive rate: 0.0%** (no benign email was ever reported; cue sparsity across the 3 benign sources runs 0.03–0.12 avg cues/email, a separate figure, not an FPR)
-- **Workday fatigue effect: +3.6%** (same simulated employee, 4pm vs 8am, positive for 29/30 agents). This is the fixed six-department scenario population, where every simulated employee shares the same perceived-vulnerability and suspicion-threshold starting values by design (see `src/scenarios.py`) — the effect is intentionally measured with that confound removed, which is why it's modest rather than dramatic.
+- **Spearman(cues, click rate) = −1.00**: fully monotonic across the seven phishing sources.
+- **hybrid_vtriad ranks 2nd of seven**, behind ceas08 and ahead of phishbowl, in the main run and in all 7 robustness configurations (3 seeds, drift K 1/3, λ_PV 0.5/0.9). The ranking is unchanged from v2. A September 2026 review found a labelling-validity defect in an earlier version of this corpus (documented in `notebooks/07_vtriad_validity_fix.ipynb`); all numbers here are post-fix. Cross-extractor replication (`llama-4-scout-17b`, hosted) was run pre-fix and is pending re-verification; treat it as stale until re-run.
+- **Benign false-positive rate: 0.0%.** 14.6% of benign emails carry at least one cue, but none reaches the reporting threshold.
+- **Workday fatigue effect: +3.3 points** (same simulated employee, 4pm vs 8am, positive for 28/30 agents). This is the fixed six-department scenario population, where every simulated employee shares the same perceived-vulnerability and suspicion-threshold starting values by design (see `src/scenarios.py`), which is why it is modest. With drift K=3 it rises to +21 points, so it is mostly driven by K.
+- **Known construction caveat:** only phishing emails carry synthetic links (benign links are the corpora's own), so `suspicious_link` fires on 100% of phishing and 2–13% of benign emails. It separates the classes by construction and does not rank sources; the ranking comes from the other cues. Attachments are content-driven: 77 phishing and 22 benign emails reference one.
 
-![Fewer detectable cues means more clicks. V-Triad (AI, persuasion-guided) ranks second of seven, behind the strongest real phishing.](results/v2_demo_cues_vs_click.png)
+<details><summary>Previous v2 run (example.com placeholder links, 9 cues), kept for comparison</summary>
+
+| Source | avg cues | click rate |
+|---|---:|---:|
+| ceas08 | 2.21 | 94.5% |
+| hybrid_vtriad | 2.45 | 86.1% |
+| phishbowl | 3.10 | 73.2% |
+| nazario | 3.57 | 53.3% |
+| nigerian_fraud | 4.66 | 30.3% |
+| multi_llm | 4.49 | 27.7% |
+| plain_llm | 4.87 | 18.5% |
+
+Spearman −0.96 · benign FPR 0.0% · workday +3.6 points (29/30 agents). `data/simulation_results_v2.csv`, `data/cue_cache_v2/gemma4-12b/`. The paper draft (`paper/main.tex`) reports an older, Sept-17 run and is deliberately left on those values.
+</details>
+
+![Fewer detectable cues means more clicks. V-Triad (AI, persuasion-guided) ranks second of seven, behind the strongest real phishing.](results/v3_cues_vs_click.png)
 
 **Interpretation:** persuasion-guided AI phishing carries relatively few detectable red flags for its length — and it lands second of seven by click rate, behind the strongest real phishing (ceas08). It does not reach parity with the best real spear-phishing on this corpus. Sophistication is inversely related to detectability; V-Triad's win is closing that gap with skilled human attackers, not surpassing all real phishing outright.
 
 ![Dataset composition: 1,595 emails across 10 sources, kept segregated.](results/v2_dataset_composition.png)
 
-> **Reproducing:** cue counts are only comparable within one extractor, so the cache is scoped
-> per model (`data/cue_cache_v2/<model>/`). Numbers above are the `gemma4:12b` run; the scout
-> run is preserved under `groq-scout/`. Never mix the two in one corpus.
+> **Reproducing:** cue counts are only comparable within one extractor AND one rule set, so the
+> cache is scoped per model and per rule version (`data/cue_cache_v3/<model>/` for v3, keyed on
+> subject+sender+body+URLs+attachments+prompt version; `data/cue_cache_v2/<model>/` for v2).
+> Never mix caches in one corpus.
 
-See **[`notebooks/06_agent_simulation_v2.ipynb`](notebooks/06_agent_simulation_v2.ipynb)** for the full analysis.
+The v3 tests are run by **`scripts/run_v3.py`** (same tests as notebook 06, plus an email-level bootstrap). **[`notebooks/06_agent_simulation_v2.ipynb`](notebooks/06_agent_simulation_v2.ipynb)** is the full v2 analysis and still reads the v2 files.
 
 ---
 
@@ -60,7 +80,16 @@ jupyter notebook notebooks/06_agent_simulation_v2.ipynb
 
 `06` runs top-to-bottom with **no API key and no local model** — cue extractions are cached in `data/cue_cache_v2/`. Safe to run live in front of an audience.
 
-To rebuild the corpus / re-simulate:
+To rebuild and re-test the **v3** corpus (local GPU, ~30 min the first time, instant once cached):
+
+```bash
+.venv/Scripts/python.exe scripts/rewrite_links_v3.py          # v2 corpus -> master_emails_v3.csv (deterministic)
+.venv/Scripts/python.exe scripts/validate_dataset.py --dns    # schema, leftovers, label isolation, safety (DNS optional)
+.venv/Scripts/python.exe scripts/run_v3.py                    # extract (v3 rules) -> simulate -> compare
+.venv/Scripts/python.exe scripts/validate_dataset.py --results  # cache coverage, dynamic label test, 150/email
+```
+
+To rebuild the v2 corpus / re-simulate v2:
 
 ```bash
 python run_demo.py                 # build corpus → extract locally (cache-first) → simulate → report
@@ -102,10 +131,11 @@ Both live in the repo side by side — **v1 is untouched and still runs.**
 
 ```
 raw sources → normalise + clean + dedupe → master_emails_v2.csv (segregated by `source`)
-           → cue extraction (9 cues, cache-first) → data/cue_cache_v2/
+           → rewrite_links_v3.py (fictional links + attachment metadata) → master_emails_v3.csv
+           → cue extraction (10 cues, v3 rules, cache-first) → data/cue_cache_v3/
            → simulated employees (copula-correlated traits) × 5 workday hours × emails
            → per-cue stochastic decision loop → clicked | reported
-           → data/simulation_results_v2.csv → notebook 06
+           → data/simulation_results_v3.csv → scripts/run_v3.py (v2: notebook 06)
 ```
 
 **The v2 cognitive chain** (all quantities in `[0,1]`):

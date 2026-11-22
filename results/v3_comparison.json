@@ -1,0 +1,309 @@
+{
+ "summary": {
+  "top_source": "ceas08",
+  "vtriad_rank": 2,
+  "benign_FPR": 0.0,
+  "benign_emails_with_any_cue": 0.14554579673776663,
+  "within_agent_workday_delta": 0.03274853801169591,
+  "workday_positive_agents": "28/30",
+  "spearman_cues_click": -1.0,
+  "fatigue_tertiles": {
+   "Low": 0.5757,
+   "Medium": 0.5838,
+   "High": 0.6028
+  },
+  "bootstrap_top_source_share": {
+   "ceas08": 0.9955,
+   "hybrid_vtriad": 0.0045
+  },
+  "decisions": 239250,
+  "emails": 1595,
+  "minutes": 27.5
+ },
+ "per_source": [
+  {
+   "source": "ceas08",
+   "avg_cues": 2.146153846153846,
+   "click_rate": 0.9442051282051283,
+   "rank": 1,
+   "ci_lo": 0.9069192307692308,
+   "ci_hi": 0.9763102564102564,
+   "p_rank1": 0.9955,
+   "v2_click": 0.9451794871794872,
+   "v2_rank": 1.0,
+   "v2_cues": 2.207692307692308
+  },
+  {
+   "source": "hybrid_vtriad",
+   "avg_cues": 2.75,
+   "click_rate": 0.8605555555555555,
+   "rank": 2,
+   "ci_lo": 0.802825,
+   "ci_hi": 0.9150611111111111,
+   "p_rank1": 0.0045,
+   "v2_click": 0.8610555555555556,
+   "v2_rank": 2.0,
+   "v2_cues": 2.45
+  },
+  {
+   "source": "phishbowl",
+   "avg_cues": 2.8636363636363638,
+   "click_rate": 0.7863636363636364,
+   "rank": 3,
+   "ci_lo": 0.7076515151515153,
+   "ci_hi": 0.8591723484848487,
+   "p_rank1": 0.0,
+   "v2_click": 0.7323484848484848,
+   "v2_rank": 3.0,
+   "v2_cues": 3.102272727272727
+  },
+  {
+   "source": "nazario",
+   "avg_cues": 3.6,
+   "click_rate": 0.5405454545454546,
+   "rank": 4,
+   "ci_lo": 0.45950151515151505,
+   "ci_hi": 0.6195787878787877,
+   "p_rank1": 0.0,
+   "v2_click": 0.5326060606060606,
+   "v2_rank": 4.0,
+   "v2_cues": 3.5727272727272728
+  },
+  {
+   "source": "multi_llm",
+   "avg_cues": 3.8266666666666667,
+   "click_rate": 0.42546666666666666,
+   "rank": 5,
+   "ci_lo": 0.36221777777777786,
+   "ci_hi": 0.4960988888888889,
+   "p_rank1": 0.0,
+   "v2_click": 0.2768888888888889,
+   "v2_rank": 6.0,
+   "v2_cues": 4.493333333333333
+  },
+  {
+   "source": "plain_llm",
+   "avg_cues": 4.636363636363637,
+   "click_rate": 0.26351515151515154,
+   "rank": 6,
+   "ci_lo": 0.19369090909090914,
+   "ci_hi": 0.3416984848484848,
+   "p_rank1": 0.0,
+   "v2_click": 0.18484848484848485,
+   "v2_rank": 7.0,
+   "v2_cues": 4.872727272727273
+  },
+  {
+   "source": "nigerian_fraud",
+   "avg_cues": 5.033333333333333,
+   "click_rate": 0.2365925925925926,
+   "rank": 7,
+   "ci_lo": 0.16281296296296294,
+   "ci_hi": 0.31674259259259263,
+   "p_rank1": 0.0,
+   "v2_click": 0.3025185185185185,
+   "v2_rank": 5.0,
+   "v2_cues": 4.655555555555556
+  }
+ ],
+ "cue_prevalence_by_source": [
+  {
+   "source": "ceas08",
+   "urgency": 0.115,
+   "threats": 0.023,
+   "generic_greeting": 0.038,
+   "spelling_grammar": 0.215,
+   "emotional_appeal": 0.008,
+   "too_good_true": 0.177,
+   "personal_info": 0.0,
+   "suspicious_sender": 0.569,
+   "suspicious_link": 1.0,
+   "suspicious_attachment": 0.0
+  },
+  {
+   "source": "enron_clean",
+   "urgency": 0.015,
+   "threats": 0.0,
+   "generic_greeting": 0.0,
+   "spelling_grammar": 0.025,
+   "emotional_appeal": 0.01,
+   "too_good_true": 0.025,
+   "personal_info": 0.01,
+   "suspicious_sender": 0.01,
+   "suspicious_link": 0.015,
+   "suspicious_attachment": 0.0
+  },
+  {
+   "source": "hybrid_vtriad",
+   "urgency": 0.633,
+   "threats": 0.367,
+   "generic_greeting": 0.025,
+   "spelling_grammar": 0.0,
+   "emotional_appeal": 0.0,
+   "too_good_true": 0.0,
+   "personal_info": 0.092,
+   "suspicious_sender": 0.417,
+   "suspicious_link": 1.0,
+   "suspicious_attachment": 0.217
+  },
+  {
+   "source": "multi_llm",
+   "urgency": 0.813,
+   "threats": 0.607,
+   "generic_greeting": 0.8,
+   "spelling_grammar": 0.0,
+   "emotional_appeal": 0.0,
+   "too_good_true": 0.06,
+   "personal_info": 0.28,
+   "suspicious_sender": 0.0,
+   "suspicious_link": 1.0,
+   "suspicious_attachment": 0.267
+  },
+  {
+   "source": "nazario",
+   "urgency": 0.564,
+   "threats": 0.591,
+   "generic_greeting": 0.282,
+   "spelling_grammar": 0.327,
+   "emotional_appeal": 0.0,
+   "too_good_true": 0.0,
+   "personal_info": 0.055,
+   "suspicious_sender": 0.727,
+   "suspicious_link": 1.0,
+   "suspicious_attachment": 0.055
+  },
+  {
+   "source": "nigerian_fraud",
+   "urgency": 0.533,
+   "threats": 0.044,
+   "generic_greeting": 0.344,
+   "spelling_grammar": 0.3,
+   "emotional_appeal": 0.733,
+   "too_good_true": 0.967,
+   "personal_info": 0.256,
+   "suspicious_sender": 0.856,
+   "suspicious_link": 1.0,
+   "suspicious_attachment": 0.0
+  },
+  {
+   "source": "phishbowl",
+   "urgency": 0.443,
+   "threats": 0.08,
+   "generic_greeting": 0.102,
+   "spelling_grammar": 0.068,
+   "emotional_appeal": 0.023,
+   "too_good_true": 0.307,
+   "personal_info": 0.17,
+   "suspicious_sender": 0.636,
+   "suspicious_link": 1.0,
+   "suspicious_attachment": 0.034
+  },
+  {
+   "source": "plain_llm",
+   "urgency": 0.827,
+   "threats": 0.718,
+   "generic_greeting": 0.718,
+   "spelling_grammar": 0.4,
+   "emotional_appeal": 0.018,
+   "too_good_true": 0.009,
+   "personal_info": 0.2,
+   "suspicious_sender": 0.727,
+   "suspicious_link": 1.0,
+   "suspicious_attachment": 0.018
+  },
+  {
+   "source": "spamassassin_ham",
+   "urgency": 0.0,
+   "threats": 0.0,
+   "generic_greeting": 0.0,
+   "spelling_grammar": 0.018,
+   "emotional_appeal": 0.002,
+   "too_good_true": 0.018,
+   "personal_info": 0.0,
+   "suspicious_sender": 0.043,
+   "suspicious_link": 0.128,
+   "suspicious_attachment": 0.0
+  },
+  {
+   "source": "trec07_ham",
+   "urgency": 0.007,
+   "threats": 0.0,
+   "generic_greeting": 0.0,
+   "spelling_grammar": 0.013,
+   "emotional_appeal": 0.0,
+   "too_good_true": 0.0,
+   "personal_info": 0.0,
+   "suspicious_sender": 0.067,
+   "suspicious_link": 0.027,
+   "suspicious_attachment": 0.0
+  }
+ ],
+ "attachment_detection_by_source": {
+  "enron_clean": 0.0,
+  "hybrid_vtriad": 1.0,
+  "multi_llm": 1.0,
+  "nazario": 1.0,
+  "phishbowl": 1.0,
+  "plain_llm": 1.0,
+  "spamassassin_ham": 0.0,
+  "trec07_ham": 0.0
+ },
+ "robustness": [
+  {
+   "test": "seed=42",
+   "top_source": "ceas08",
+   "vtriad_click": 0.851,
+   "vtriad_rank": 2,
+   "within_delta": 0.033690476190476173,
+   "FPR": 0.0
+  },
+  {
+   "test": "seed=1",
+   "top_source": "ceas08",
+   "vtriad_click": 0.8485,
+   "vtriad_rank": 2,
+   "within_delta": 0.032142857142857126,
+   "FPR": 0.0
+  },
+  {
+   "test": "seed=7",
+   "top_source": "ceas08",
+   "vtriad_click": 0.8523333333333334,
+   "vtriad_rank": 2,
+   "within_delta": 0.033809523809523824,
+   "FPR": 0.0
+  },
+  {
+   "test": "drift K=1.0",
+   "top_source": "ceas08",
+   "vtriad_click": 0.8495,
+   "vtriad_rank": 2,
+   "within_delta": 0.021071428571428553,
+   "FPR": 0.0
+  },
+  {
+   "test": "drift K=3.0",
+   "top_source": "ceas08",
+   "vtriad_click": 0.8783333333333333,
+   "vtriad_rank": 2,
+   "within_delta": 0.21142857142857138,
+   "FPR": 0.0
+  },
+  {
+   "test": "lambda_PV=0.5",
+   "top_source": "ceas08",
+   "vtriad_click": 0.853,
+   "vtriad_rank": 2,
+   "within_delta": 0.037857142857142846,
+   "FPR": 0.0
+  },
+  {
+   "test": "lambda_PV=0.9",
+   "top_source": "ceas08",
+   "vtriad_click": 0.8491666666666666,
+   "vtriad_rank": 2,
+   "within_delta": 0.02940476190476191,
+   "FPR": 0.0
+  }
+ ]
+}

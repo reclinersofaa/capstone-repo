@@ -65,7 +65,7 @@ Raw sources live in `data/raw/` (the synthetic ones were generated with GPT/Clau
 
 ## 4. Phishing cues
 
-Before any agent reads an email we detect which of **9 cues** are present. Cues are the red flags an alert human would notice.
+Before any agent reads an email we detect which of **9 cues** (v1/v2) are present. Cues are the red flags an alert human would notice. **v3 adds a 10th, `suspicious_attachment`** (judged only from attachment metadata: double extensions, executables/scripts, macro-enabled Office files, disk images, HTML attachments, archives where a document is expected), and gives every cue detailed trigger / do-not-flag / boundary rules: see `src/cue_rules_v3.py`.
 
 | Cue | Meaning |
 |---|---|
@@ -77,7 +77,8 @@ Before any agent reads an email we detect which of **9 cues** are present. Cues 
 | `too_good_true` | "you won", "free gift", lottery language |
 | `personal_info` | asks for password / SSN / card number |
 | `suspicious_sender` | spoofed or typosquatted sender domain |
-| `suspicious_link` | URL shorteners, odd TLDs, brand-mismatch domains |
+| `suspicious_link` | URL shorteners, odd TLDs, brand-mismatch domains (v3: 19 sub-rules) |
+| `suspicious_attachment` | v3 only: dangerous file types / double extensions in attachment metadata |
 
 Cues are extracted **once** and cached to `data/cue_cache/email_{id}.json` (a JSON array of cue names). Cache-first: an existing file is reused; extraction only runs on a miss.
 

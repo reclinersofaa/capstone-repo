@@ -1,0 +1,2 @@
+# Keep the v3 corpus byte-stable across clones (validate_dataset.py checks determinism).
+data/processed/master_emails_v3.csv -text

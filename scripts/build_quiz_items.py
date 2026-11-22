@@ -4,7 +4,6 @@ extractor assigned, so the post-answer reveal matches what the simulation saw.
 
 Run from the repo root:  .venv/Scripts/python.exe scripts/build_quiz_items.py
 """
-import hashlib
 import json
 import re
 import sys
@@ -15,19 +14,22 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-CACHE = ROOT / "data" / "cue_cache_v2" / "gemma4-12b"
+from src.ollama_extractor import OllamaExtractorV3  # noqa: E402
+from src import synthetic_iocs as ioc  # noqa: E402
+
+CACHE = ROOT / "data" / "cue_cache_v3" / "gemma4-12b"
 OUT = ROOT / "showcase" / "quiz_items.json"
 SEED = 2026
+_X = OllamaExtractorV3(cache_dir=str(CACHE))
 
 
-def cues_for(subject, body):
-    blob = re.sub(r"\s+", " ", f"{subject}\n{body}".lower()).strip()
-    p = CACHE / f"cue_{hashlib.md5(blob.encode('utf-8', 'ignore')).hexdigest()}.json"
+def cues_for(row):
+    p = _X.cache_file(*_X._fields(row))
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 
 
 def main():
-    m = pd.read_csv(ROOT / "data" / "processed" / "master_emails_v2.csv")
+    m = pd.read_csv(ROOT / "data" / "processed" / "master_emails_v3.csv", keep_default_na=False)
     phish_sources = ["hybrid_vtriad", "ceas08", "nazario", "plain_llm", "multi_llm"]
 
     # One item per phishing source (hybrid_vtriad included, it is the headline condition),
@@ -44,17 +46,22 @@ def main():
 
     items = []
     for r in picks:
-        cues = cues_for(str(r.subject), str(r.body))
+        cues = cues_for(r)
         # [] is a real result (a clean legitimate email); None means the cache entry is missing.
         assert cues is not None, f"no cached cue list for email_id {r.email_id}; run extraction first"
         if int(r.actual_class) == 1:
-            hosts = re.findall(r"https?://([^/\s]+)", str(r.body))
-            assert all(h == "example.com" or h.endswith(".example.com") for h in hosts), f"non-example.com link in phishing email_id {r.email_id}"
+            # v3 links are synthetic and fictional: no placeholder left, no real brand in any host.
+            for u in re.findall(r"https?://[^\s<>\"')]+", str(r.body)):
+                hosts = ioc.all_hosts(u) + [ioc.host_of(u)]
+                assert "example.com" not in u, f"placeholder link left in phishing email_id {r.email_id}"
+                assert not any(b in re.split(r"[.\-]", h) for h in hosts for b in ioc.REAL_BRAND_DENYLIST), \
+                    f"real brand in link host, email_id {r.email_id}: {u}"
         items.append({
             "email_id": int(r.email_id),
             "sender": str(r.sender),
             "subject": str(r.subject),
             "body": str(r.body),
+            "attachments": str(r.attachments),
             "is_phishing": int(r.actual_class),
             "source": str(r.source),
             "model_cues": cues,

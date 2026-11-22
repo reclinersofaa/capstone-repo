@@ -89,7 +89,7 @@
     <h3>What we record</h3>
     <p>For each question we record: your answer, whether it was right, and how many milliseconds you took. If you choose, you also tell us your department. We assign a random anonymous ID that is stored in this browser. We do not record your name, your email address, or anything you type in other fields.</p>
     <h3>Things to know</h3>
-    <p>Every link in these emails is inert. The domains are the reserved <span class="linkish">example.com</span> domain, which is never registered to anyone and cannot be reached, and the links are not clickable here. Please do not type real passwords or personal details anywhere in this quiz. Taking part is voluntary, and you can stop at any time by closing the tab. Responses already submitted can be withdrawn by sending the anonymous ID shown on the final screen to the team.</p>
+    <p>Every link and attachment in these emails is fictional and inert. The phishing links use invented company names on domains that were checked and do not resolve to any website (IP-style links use addresses reserved for documentation), and no link is clickable here. Attachments are shown as file names only: no file is attached or downloadable. Please do not type real passwords or personal details anywhere in this quiz. Taking part is voluntary, and you can stop at any time by closing the tab. Responses already submitted can be withdrawn by sending the anonymous ID shown on the final screen to the team.</p>
     <label for="dept">Your department (optional)</label>
     <select id="dept">
       <option value="">Prefer not to say</option>
@@ -113,6 +113,7 @@
     <div class="email">
       <div class="meta" id="qFrom"></div>
       <div class="subj" id="qSubj"></div>
+      <div class="meta" id="qAtt"></div>
       <div class="body" id="qBody"></div>
     </div>
     <p class="prompt">Is this email phishing or legitimate?</p>
@@ -194,6 +195,12 @@
     $('qTitle').textContent = 'Question ' + (idx + 1) + ' of ' + items.length;
     $('qFrom').textContent = 'From: ' + it.sender;
     $('qSubj').textContent = it.subject;
+    // Attachment metadata is shown exactly as the model saw it (file name + size), never as a file.
+    var att = String(it.attachments || '').split(';').filter(Boolean).map(function(x){
+      var p = x.split('|'); return p[0] + (p[2] ? ' (' + p[2] + ' KB)' : '');
+    });
+    $('qAtt').textContent = att.length ? 'Attachment: ' + att.join(', ') : '';
+    $('qAtt').classList.toggle('hidden', !att.length);
     $('qBody').innerHTML = renderBody(it.body);
     show('question');
     activeMs = 0; showing = true; resumeClock();
@@ -250,7 +257,8 @@
       too_good_true: 'unrealistic reward',
       personal_info: 'asks for sensitive details',
       suspicious_sender: 'sender looks spoofed or mismatched',
-      suspicious_link: 'link looks odd, shortened, or off-brand'
+      suspicious_link: 'link looks odd, shortened, or off-brand',
+      suspicious_attachment: 'attachment is a program, macro file, disk image, archive or web page dressed up as a document'
     };
     return help[c] || '';
   }
