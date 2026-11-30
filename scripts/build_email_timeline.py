@@ -26,6 +26,19 @@ PHISHING_SOURCES = ["ceas08", "phishbowl", "hybrid_vtriad", "nazario",
 # DEPARTMENTS is an insertion-ordered dict, so index 1..6 matches dept_idx+1 there exactly.
 DEPT_NAMES = list(DEPARTMENTS.keys())
 
+# Not shown on a public page: adult/pharmacy spam (CEAS-08 is mostly this).
+EXPLICIT = re.compile(r"f\W*u\W*c\W*k|\bsex|penis|viagra|cialis|erect|manhood|enlarg|love (?:muscle|wand)|"
+                      r"porn|nude|horny|bedroom|intimate|\bmeds?\b|medication|pharmac|pills", re.I)
+
+
+# Not shown either: the link names a second (fictional) company that conflicts with the sender's
+# domain while suspicious_sender did not fire -- a glaring mismatch the cue list never mentions.
+BRAND_CONFLICT = {1553, 1538, 1476, 1017, 814}
+
+
+def _text(ev) -> str:
+    return "" if ev is None else f"{ev.get('subject', '')} {ev.get('body', '')}"
+
 
 def department_of(agent_id: str) -> str:
     digits = agent_id.split("_", 1)[1]  # "11" -> dept 1, within-dept 1
@@ -52,7 +65,13 @@ def main():
         rows = per_email[per_email["source"] == src].sort_values("clicked").reset_index(drop=True)
         if rows.empty:
             sys.exit(f"no phishing rows for source {src}")
-        mid = rows.iloc[len(rows) // 2]
+        # The median click rate decides; among emails at (or nearest) that rate, take the first
+        # (by id) that is not sexually explicit spam -- many CEAS-08 rows tie at the median.
+        med = rows["clicked"].iloc[len(rows) // 2]
+        rows = rows.assign(gap=(rows["clicked"] - med).abs()).sort_values(["gap", "email_id"])
+        mid = next((r for _, r in rows.iterrows()
+                    if int(r["email_id"]) not in BRAND_CONFLICT
+                    and not EXPLICIT.search(_text(evidence.get(str(r["email_id"]))))), rows.iloc[0])
         eid = mid["email_id"]
         sub = df[(df["source"] == src) & (df["email_id"] == eid)]
         ev = evidence.get(str(eid))

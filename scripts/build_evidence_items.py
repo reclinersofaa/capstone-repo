@@ -14,9 +14,19 @@ CACHE = ROOT / "data" / "cue_cache_v3" / "gemma4-12b"
 OUT = ROOT / "showcase" / "evidence_items.json"
 _X = OllamaExtractorV3(cache_dir=str(CACHE))
 
-# Shown first on emails.html: hand-picked strong examples, at least one per phishing source
-# (two V-Triad), chosen for clean formatting and clear cues. The rest follow in corpus order.
-FEATURED = [1553, 1571, 1177, 1037, 1328, 1263, 1116, 905]
+# Shown first on emails.html: hand-picked examples, two or three per phishing source, chosen
+# for clean, believable text (no template placeholders, no doubled bodies, no adult spam).
+# None has an unflagged brand conflict between the From domain and the link (dropped 1553, 1538,
+# 1017, 814 for that). The page says they are hand-picked. The rest follow in corpus order.
+FEATURED = [
+    1524, 1578, 1569,   # hybrid_vtriad (.html / .pdf.exe / .js attachments)
+    1328, 1451, 1465,   # multi_llm (1328: body says .pdf, file is .docm)
+    1293, 1217, 1240,   # plain_llm
+    964, 940, 957,      # nazario
+    1145, 1170, 1147,   # phishbowl
+    849, 924,           # ceas08 (only two readable, non-duplicate phishing emails)
+    1126, 1052, 1113,   # nigerian_fraud
+]
 
 
 def cues_for(row):
@@ -33,6 +43,7 @@ def main():
     for _, r in m[m.actual_class == 1].iterrows():
         items.append({"email_id": int(r.email_id), "source": str(r.source), "sender": str(r.sender),
                       "subject": str(r.subject), "body": str(r.body), "attachments": str(r.attachments),
+                      "link_technique": str(r.link_technique),
                       "is_phishing": 1, "cues": cues_for(r),
                       "featured": int(r.email_id) in FEATURED})
     rank = {e: i for i, e in enumerate(FEATURED)}

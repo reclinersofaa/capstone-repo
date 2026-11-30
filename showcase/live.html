@@ -104,6 +104,8 @@
   .err{color:var(--accent-ink); font-size:.88rem}
   footer{margin-top:40px; color:var(--faint); font-size:.82rem}
 </style>
+<link rel="stylesheet" href="mail_attachments.css">
+<script src="mail_attachments.js"></script>
 </head>
 <body>
 <nav class="demo-nav">
@@ -123,7 +125,7 @@
   <div class="badge"><span class="led" id="engine-led"></span><span id="engine-text">checking extractor...</span></div>
 
   <section>
-    <div class="sec-head"><span class="sec-num">01</span><div><h2>Try an example</h2><p class="sec-note">Each button cycles through real corpus emails, already extracted and simulated, so results show instantly with no model call. The examples are hand-picked as the clearest of each type, not a random sample. Cues are highlighted the same way as the full corpus view.</p></div></div>
+    <div class="sec-head"><span class="sec-num">01</span><div><h2>Try an example</h2><p class="sec-note">Each button cycles through real corpus emails, already extracted and simulated, so results show instantly with no model call. The examples are hand-picked as the clearest of each type, not a random sample. Cues are highlighted the same way as the full corpus view. These are academic research samples: every URL is an inert, non-clickable research artifact shown as plain text, and attachments are file names only. See the Phishing Emails page for where each email comes from.</p></div></div>
     <div class="chips" id="cat-chips"></div>
     <p class="counter" id="ex-counter">Loading...</p>
     <div class="card">
@@ -196,7 +198,7 @@
   var SHORTENERS = ['bit.ly','tinyurl.com','t.co','goo.gl','ow.ly','buff.ly','is.gd','rb.gy'];
   var ODD_TLDS = ['tk','ml','ga','cf','gq','xyz','top','click','link','online','site','info','biz','work','icu','cam','loan','win'];
   var TRUST = ['secure','login','verify','account','update','portal','auth','service','center','support','online','access','review','verification'];
-  function linkReason(rawUrl){
+  function linkReason(rawUrl, tech){
     var host = '';
     try { host = new URL(rawUrl).hostname.toLowerCase(); }
     catch(e){ var m = /^https?:\/\/(?:[^\/\s@]*@)?([^\/\s?]+)/i.exec(rawUrl); host = m ? m[1].toLowerCase() : ''; }
@@ -212,12 +214,14 @@
     var q = /[?&](url|redirect|return_to|next|continue)=([^&]+)/i.exec(rawUrl);
     if (q) { var dest = decodeURIComponent(q[2]); var dh = (/^https?:\/\/([^\/]+)/i.exec(dest) || [,dest])[1];
       return 'a redirect: the link starts at ' + host + ' but forwards you to ' + dh; }
-    if (/^(https?|secure)-/.test(labels[labels.length-2] || ''))
+    if (/^https?-/.test(labels[labels.length-2] || ''))
       return '"' + labels[labels.length-2].split('-')[0] + '" is part of the domain name itself (' + reg + '), not the secure protocol it imitates';
     var dotcom = labels.indexOf('com');
     if (dotcom >= 0 && dotcom < labels.length - 2)
       return 'a brand name used as decoration: "' + labels.slice(0, dotcom+1).join('.') + '" sits in front of the real domain, ' + reg;
     if (rawUrl.length > 75) return 'a padded, ' + rawUrl.length + '-character address that pushes the real domain out of view';
+    if (tech === 'typosquat') return 'look-alike spelling: "' + (labels[labels.length-2] || '').split('-')[0] + '" is a misspelling of a company name';
+    if (tld === 'co' && labels.length === 2) return 'ends in .co, a look-alike of .com: ' + reg + ' is not the real company site';
     if (ODD_TLDS.indexOf(tld) >= 0) return 'uses a cheap, frequently-abused top-level domain (.' + tld + ')';
     var words = (labels[labels.length-2] || '').split('-');
     if (/[a-z][0-9][a-z]|[0-9][a-z]{2}|[a-z]{2}[0-9]\b/.test(words[0])) return 'look-alike spelling: "' + words[0] + '" swaps a letter for a digit';
@@ -243,11 +247,7 @@
     return 'file type does not fit what the email says it is';
   }
   function attHtml(s, flagged){
-    return attParse(s).map(function(a){
-      var r = flagged ? attReason(a) : '';
-      return '<span class="mw-file' + (flagged ? ' hl c-suspicious_attachment' : '') + '"' + (r ? ' title="' + esc(r) + '"' : '') +
-             '>&#128206; ' + esc(a.name) + (a.kb ? ' <span class="sz">' + esc(a.kb) + ' KB</span>' : '') + '</span>';
-    }).join('');
+    return window.MailAtt.html(s, {flagged: flagged, reason: attReason});
   }
   // Purely visual: breaks a wall-of-text body into paragraphs at sentence boundaries
   // (every 2nd sentence). Safe on already-escaped/highlighted HTML -- no cue label
@@ -260,12 +260,12 @@
     }) + '</p>';
   }
 
-  function bodyHtml(text, cues){
+  function bodyHtml(text, cues, tech){
     text = String(text || ''); var spans = [];
     (cues || []).forEach(function(c){
       if (c === 'suspicious_link'){
         var re = /https?:\/\/[^\s<>"']+/gi, u;
-        while ((u = re.exec(text))) spans.push({s:u.index, e:u.index + u[0].length, c:c, r: linkReason(u[0])});
+        while ((u = re.exec(text))) spans.push({s:u.index, e:u.index + u[0].length, c:c, r: linkReason(u[0], tech)});
         return;
       }
       var m = PAT[c] && PAT[c].exec(text);
@@ -285,8 +285,8 @@
     return {html: paragraphize(out), used: used, linkReasons: linkReasons};
   }
 
-  function renderMail(prefix, sender, subject, body, cues, attachments){
-    var b = bodyHtml(body, cues);
+  function renderMail(prefix, sender, subject, body, cues, attachments, tech){
+    var b = bodyHtml(body, cues, tech);
     var attFlag = (cues || []).indexOf('suspicious_attachment') >= 0;
     if ($(prefix + '-att')) $(prefix + '-att').innerHTML = attHtml(attachments, attFlag);
     var addr = String(sender || '');
@@ -370,7 +370,7 @@
     if (!group || !group.examples.length) return;
     var i = catIndex[curCat] = (catIndex[curCat] || 0) % group.examples.length;
     var ex = group.examples[i];
-    renderMail('ex', ex.sender, ex.subject, ex.body, ex.cues, ex.attachments);
+    renderMail('ex', ex.sender, ex.subject, ex.body, ex.cues, ex.attachments, ex.link_technique);
     renderScore('ex', ex);
     $('ex-counter').textContent = 'Showing ' + group.label + ' example ' + (i+1) + ' of ' + group.examples.length + ' (source: ' + ex.source + ')';
   }

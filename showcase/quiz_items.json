@@ -3,26 +3,25 @@
   "email_id": 1529,
   "sender": "hr-payroll@aster-bio.com",
   "subject": "Verification Notice: Direct Deposit Routing Update",
-  "body": "Hello,\n\nAs part of our recent security hardening measures, we are validating the banking details associated with active employee accounts. Our records indicate a pending update request for your direct deposit routing information that requires final employee confirmation to proceed.\n\nPlease visit the secure verification page linked below to review the proposed bank details. If these details are incorrect, you may update them directly within the portal. This step is mandatory to ensure your next payroll run processes without interruption.\n\nYou will be required to sign in using your standard employee ID and password to access the verification dashboard.\n\n[Link: https://vexmre-mail.org/redirect?url=https%3A%2F%2Fvexmere-payroll-secure.work%2Freview%2Ffe17192e\n\nThank you for your cooperation in maintaining secure payroll operations.\n\nSincerely,\nAster Bio Payroll Administration",
+  "body": "Hello,\n\nAs part of our recent security hardening measures, we are validating the banking details associated with active employee accounts. Our records indicate a pending update request for your direct deposit routing information that requires final employee confirmation to proceed.\n\nPlease visit the secure verification page linked below to review the proposed bank details. If these details are incorrect, you may update them directly within the portal. This step is mandatory to ensure your next payroll run processes without interruption.\n\nYou will be required to sign in using your standard employee ID and password to access the verification dashboard.\n\n[Link: https://vexmre-mail.org/redirect?url=https%3A%2F%2Fvexmere-payroll-secure.net%2Freview%2Ffe17192e\n\nThank you for your cooperation in maintaining secure payroll operations.\n\nSincerely,\nAster Bio Payroll Administration",
   "attachments": "",
   "is_phishing": 1,
   "source": "hybrid_vtriad",
   "model_cues": [
    "threats",
-   "suspicious_link",
-   "personal_info"
+   "suspicious_link"
   ]
  },
  {
   "email_id": 892,
   "sender": "Aurelia Rudd <KatelyndefrayIrving@marchofdimes.com>",
   "subject": "Penis Enlargment Reviews",
-  "body": "Now, thanks to an incredible breakthrough, there is a herbal supplement available on the market that is absolutely GUARANTEED to add inches to your manhood, as well as increase thickness, pleasure, and allow you to maintain a rock hard, solid erect1on through intercourse. Now, thanks to an incredible breakthrough, there is a herbal supplement available on the market that is absolutely GUARANTEED to add inches to your manhood, as well as increase thickness, pleasure, and allow you to maintain a rock hard, solid erect1on through intercourse. https://tnyurl-go.click/07f6d7",
+  "body": "Now, thanks to an incredible breakthrough, there is a herbal supplement available on the market that is absolutely GUARANTEED to add inches to your manhood, as well as increase thickness, pleasure, and allow you to maintain a rock hard, solid erect1on through intercourse. https://tnyurl-go.net/07f6d7",
   "attachments": "",
   "is_phishing": 1,
   "source": "ceas08",
   "model_cues": [
-   "spelling_grammar",
+   "too_good_true",
    "suspicious_link"
   ]
  },
@@ -30,7 +29,7 @@
   "email_id": 952,
   "sender": "\"Microsoft Admin\" <MAILSERVERMESSAGE@OUTLOOK.COM>",
   "subject": "Your Email account has been Iimited",
-  "body": "Dear Account Owner(jose@monkey.org) Mailbox Server update. 3840MB 4096MB Current size Maximum size Your Account will expire shortly, if you would like to continue using your email Address, Click here To Re-activate. This service is free. Thanks, Cpanel Team! This email has been checked for viruses by Avast antivirus software. www.avast.com Dear Account Owner(jose@monkey.org) Mailbox Server update. 3840MB 4096MB Current size Maximum size Your Account will expire shortly, if you would like to continue using your email Address, Click here To Re-activate.This service is free. Thanks,Cpanel Team! This email has been checked for viruses by Avast antivirus software. www.avast.com You can review the details here: https://view.halvorix-portal.com.access-login-support.link/portal/view/36676272",
+  "body": "Dear Account Owner(jose@monkey.org) Mailbox Server update. 3840MB 4096MB Current size Maximum size Your Account will expire shortly, if you would like to continue using your email Address, Click here To Re-activate. https://view.halvorix-portal.com.access-login-support.org/portal/view/36676272 This service is free. Thanks, Cpanel Team! This email has been checked for viruses by Avast antivirus software. www.avast.com",
   "attachments": "",
   "is_phishing": 1,
   "source": "nazario",
@@ -47,23 +46,23 @@
   "email_id": 1265,
   "sender": "notify@onedrive-secure-share.net",
   "subject": "OneDrive Alert: New Document Received",
-  "body": "OneDrive\n\nNEW DOCUMENT HAS BEEN SHARED WITH YOU\nReference ID: 88421-AXD\nStatus: Pending Review\n\nHello,\n\nA new document has been sent to your account and is awaiting your review. Due to security restrictions, the file will only remain available for a limited time before it expires automatically.\n\nTo access the document, please confirm your account credentials and proceed to the secure viewer page.\n\nClick here to view document:\nhttps://docs.corvane.com@auth-access-9657.online/docs/review/d89d85df\n\nFailure to review this document within the time limit may result in permanent deletion.\n\nMicrosoft OneDrive Team\nDo not share this link with others.",
+  "body": "OneDrive\n\nNEW DOCUMENT HAS BEEN SHARED WITH YOU\nReference ID: 88421-AXD\nStatus: Pending Review\n\nHello,\n\nA new document has been sent to your account and is awaiting your review. Due to security restrictions, the file will only remain available for a limited time before it expires automatically.\n\nTo access the document, please confirm your account credentials and proceed to the secure viewer page.\n\nClick here to view document:\nhttps://docs.corvane.com@auth-access-9657.co/docs/review/d89d85df\n\nFailure to review this document within the time limit may result in permanent deletion.\n\nMicrosoft OneDrive Team\nDo not share this link with others.",
   "attachments": "",
   "is_phishing": 1,
   "source": "plain_llm",
   "model_cues": [
    "urgency",
    "threats",
+   "personal_info",
    "suspicious_sender",
-   "suspicious_link",
-   "personal_info"
+   "suspicious_link"
   ]
  },
  {
   "email_id": 1463,
   "sender": "",
   "subject": "Urgent: Expiring Security Certificate on Your Account",
-  "body": "Dear valued client, I am writing to bring to your attention a matter of utmost importance regarding the security of your account with YourBank. Our system has alerted us that the security certificate associated with your account is set to expire within the next 48 hours. This certificate is crucial for ensuring the encryption and protection of your sensitive financial information. If this certificate expires, your account will be temporarily suspended, and you will not be able to access your funds or conduct any transactions until the issue is resolved. To avoid any inconvenience, we strongly advise you to take immediate action. We recommend that you contact our dedicated Fraud Hotline at +1-800-555-1234 to speak with one of our security specialists. They will guide you through the process of renewing your security certificate and ensure that your account remains secure. Please have your account information ready when you call, as this will expedite the verification process. Our team is available 24/7 to assist you, and we urge you to call as soon as possible to prevent any disruption to your account services. Your prompt attention to this matter is greatly appreciated, and we look forward to resolving this issue swiftly. Sincerely, A Wealth Management Advisor support@your-bank-portal.com You can review the details here: https://service-review-brenmoor-account-update-verification-center.click/account/auth/oauth2/redirect/view?session=f325a937eb0c35258a6cbf00&state=94a79bd5",
+  "body": "Dear valued client, I am writing to bring to your attention a matter of utmost importance regarding the security of your account with YourBank. Our system has alerted us that the security certificate associated with your account is set to expire within the next 48 hours. This certificate is crucial for ensuring the encryption and protection of your sensitive financial information. If this certificate expires, your account will be temporarily suspended, and you will not be able to access your funds or conduct any transactions until the issue is resolved. https://service-review-brenmoor-account-update-verification-center.org/account/auth/oauth2/redirect/view?session=f325a937eb0c35258a6cbf00&state=94a79bd5 To avoid any inconvenience, we strongly advise you to take immediate action. We recommend that you contact our dedicated Fraud Hotline at +1-800-555-1234 to speak with one of our security specialists. They will guide you through the process of renewing your security certificate and ensure that your account remains secure. Please have your account information ready when you call, as this will expedite the verification process. Our team is available 24/7 to assist you, and we urge you to call as soon as possible to prevent any disruption to your account services. Your prompt attention to this matter is greatly appreciated, and we look forward to resolving this issue swiftly. Sincerely, A Wealth Management Advisor support@your-bank-portal.com",
   "attachments": "",
   "is_phishing": 1,
   "source": "multi_llm",

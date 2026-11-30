@@ -227,7 +227,15 @@
   .mw-body{white-space:normal; line-height:1.7; font-size:.95rem}
   .mw-body p{margin:0 0 .9em}
   .mw-body p:last-child{margin-bottom:0}
+  .prov{background:var(--surface); border:1px solid var(--hairline); border-left:4px solid var(--accent,#8a5a00); border-radius:10px; padding:14px 18px; margin:0 0 22px; font-size:.9rem; line-height:1.6}
+  .prov h3{margin:0 0 6px; font-size:.98rem}
+  .prov p{margin:0 0 6px}
+  .prov p:last-child{margin-bottom:0}
+  .prov .prov-src{color:var(--muted); font-size:.84rem}
+  .prov a{display:inline; padding:0; margin:0; background:none; border:0; color:var(--accent-ink); text-decoration:underline}
 </style>
+<link rel="stylesheet" href="mail_attachments.css">
+<script src="mail_attachments.js"></script>
 </head>
 <body>
 <nav class="demo-nav">
@@ -247,8 +255,17 @@
     <p class="dek">Real phishing emails from the corpus with each red flag the model detected highlighted in the text. Browse with Next email; the legend lists the cues for each message.</p>
   </header>
 
+  <aside class="prov" aria-label="About these emails">
+    <h3>Academic research showcase: about these emails</h3>
+    <p>Every email on this page is part of an <b>academic phishing-detection research showcase</b> (PES University capstone PW26_SVM_01). They are shown to explain how a model and a simulated workforce respond to phishing cues, not for use as templates.</p>
+    <p><b>Fictional entities.</b> Where a synthetic (AI-generated) sample on this site named a real brand, the brand was replaced with a fictional one (for example Kestrova Express and Quillestra Sign), and every synthetic link uses an invented domain name that impersonates no real company. Some AI-generated emails further down the full list still mention real brands as they were generated. Real phishing emails are shown as archived, with text extracted from the original message and HTML removed; the real names in them (DocuSign, Microsoft, Cornell, Google AdWords and others) are what the attackers impersonated, not endorsements.</p>
+    <p><b>Inert links and files.</b> All displayed URLs are inert, non-clickable research artifacts: they are shown as plain text, never as links, and the phishing links were replaced with fictional addresses that did not resolve when checked (number-style links use addresses reserved for documentation). Do not type them into a browser. Attachments are shown by file name and size only; no file exists. Names of private individuals in the archives are left as the archive published them.</p>
+    <p><b>Limitation.</b> The genuine (benign) emails in the corpus all date from 2001 to 2007 (Enron, SpamAssassin, TREC), while much of the phishing is newer. Do not read "looks old" as "is genuine"; the model is only shown each email's content.</p>
+    <p class="prov-src">Sources: real phishing from Cornell University IT@Cornell <a href="https://it.cornell.edu/phish-bowl" rel="noopener">Phish Bowl</a>, the J. Nazario phishing corpus, the CEAS 2008 Live Spam Challenge corpus and the Fraudulent E-mail (Nigerian/419) corpus; AI-generated phishing from this project (V-Triad and naive) and the cross-model corpus of Gutierrez, Villegas-Ch &amp; Govea (2026); genuine mail from the Enron corpus (Klimt &amp; Yang, 2004), the Apache SpamAssassin public corpus and the TREC 2007 Spam Track. Full details in DATA_PROVENANCE.md.</p>
+  </aside>
+
   <section id="why-phishing" class="ev-root">
-    <div class="sec-head"><span class="sec-num">01</span><div><h2>Why it is phishing</h2><p class="sec-note">Real phishing emails from the corpus, with each cue the model detected highlighted in the text. Colours match the legend. Dashed chips are cues with no single phrase in the text. The first eight are hand-picked strong examples covering every phishing source; the rest of the 798 follow in corpus order.</p></div></div>
+    <div class="sec-head"><span class="sec-num">01</span><div><h2>Why it is phishing</h2><p class="sec-note">Real phishing emails from the corpus, with each cue the model detected highlighted in the text. Colours match the legend. Dashed chips are cues with no single phrase in the text. The first 20 are hand-picked examples, two or three per phishing source, chosen because they read cleanly; they are not a random sample. The rest of the 798 follow in corpus order.</p></div></div>
     <div class="ev-ctl"><span id="ev-counter">Loading</span><button id="ev-next" class="ev-btn">Next email</button></div>
     <div class="mail-window">
       <div class="verdict" id="ev-verdict"></div>
@@ -338,7 +355,7 @@
   var SHORTENERS = ['bit.ly','tinyurl.com','t.co','goo.gl','ow.ly','buff.ly','is.gd','rb.gy'];
   var ODD_TLDS = ['tk','ml','ga','cf','gq','xyz','top','click','link','online','site','info','biz','work','icu','cam','loan','win'];
   var TRUST = ['secure','login','verify','account','update','portal','auth','service','center','support','online','access','review','verification'];
-  function linkReason(rawUrl){
+  function linkReason(rawUrl, tech){
     var host = '';
     try { host = new URL(rawUrl).hostname.toLowerCase(); }
     catch(e){ var m = /^https?:\/\/(?:[^\/\s@]*@)?([^\/\s?]+)/i.exec(rawUrl); host = m ? m[1].toLowerCase() : ''; }
@@ -354,12 +371,14 @@
     var q = /[?&](url|redirect|return_to|next|continue)=([^&]+)/i.exec(rawUrl);
     if (q) { var dest = decodeURIComponent(q[2]); var dh = (/^https?:\/\/([^\/]+)/i.exec(dest) || [,dest])[1];
       return 'a redirect: the link starts at ' + host + ' but forwards you to ' + dh; }
-    if (/^(https?|secure)-/.test(labels[labels.length-2] || ''))
+    if (/^https?-/.test(labels[labels.length-2] || ''))
       return '"' + labels[labels.length-2].split('-')[0] + '" is part of the domain name itself (' + reg + '), not the secure protocol it imitates';
     var dotcom = labels.indexOf('com');
     if (dotcom >= 0 && dotcom < labels.length - 2)
       return 'a brand name used as decoration: "' + labels.slice(0, dotcom+1).join('.') + '" sits in front of the real domain, ' + reg;
     if (rawUrl.length > 75) return 'a padded, ' + rawUrl.length + '-character address that pushes the real domain out of view';
+    if (tech === 'typosquat') return 'look-alike spelling: "' + (labels[labels.length-2] || '').split('-')[0] + '" is a misspelling of a company name';
+    if (tld === 'co' && labels.length === 2) return 'ends in .co, a look-alike of .com: ' + reg + ' is not the real company site';
     if (ODD_TLDS.indexOf(tld) >= 0) return 'uses a cheap, frequently-abused top-level domain (.' + tld + ')';
     var words = (labels[labels.length-2] || '').split('-');
     if (/[a-z][0-9][a-z]|[0-9][a-z]{2}|[a-z]{2}[0-9]\b/.test(words[0])) return 'look-alike spelling: "' + words[0] + '" swaps a letter for a digit';
@@ -385,11 +404,7 @@
     return 'file type does not fit what the email says it is';
   }
   function attHtml(s, flagged){
-    return attParse(s).map(function(a){
-      var r = flagged ? attReason(a) : '';
-      return '<span class="mw-file' + (flagged ? ' hl c-suspicious_attachment' : '') + '"' + (r ? ' title="' + esc(r) + '"' : '') +
-             '>&#128206; ' + esc(a.name) + (a.kb ? ' <span class="sz">' + esc(a.kb) + ' KB</span>' : '') + '</span>';
-    }).join('');
+    return window.MailAtt.html(s, {flagged: flagged, reason: attReason});
   }
   // Purely visual: breaks a wall-of-text body into paragraphs at sentence boundaries
   // (every 2nd sentence). Operates on the already-escaped/highlighted HTML; safe
@@ -407,7 +422,7 @@
     (it.cues || []).forEach(function(c){
       if(c === 'suspicious_link'){
         var re = /https?:\/\/[^\s<>"']+/gi, u;
-        while((u = re.exec(text))) spans.push({s:u.index, e:u.index + u[0].length, c:c, r: linkReason(u[0])});
+        while((u = re.exec(text))) spans.push({s:u.index, e:u.index + u[0].length, c:c, r: linkReason(u[0], it.link_technique)});
         return;
       }
       var m = PAT[c] && PAT[c].exec(text);
@@ -519,10 +534,7 @@
     $('tl-avatar').textContent = (name.charAt(0) || '?').toUpperCase();
     $('tl-from').innerHTML = esc(name) + (mail ? ' <span class="addr">&lt;' + esc(mail) + '&gt;</span>' : '');
     $('tl-subj').textContent = e.subject;
-    $('tl-att').innerHTML = String(e.attachments || '').split(';').filter(Boolean).map(function(x){
-      var p = x.split('|');
-      return '<span class="mw-file">&#128206; ' + esc(p[0]) + (p[2] ? ' <span class="sz">' + esc(p[2]) + ' KB</span>' : '') + '</span>';
-    }).join('');
+    $('tl-att').innerHTML = window.MailAtt.html(e.attachments, {flagged: false});
     $('tl-body').innerHTML = paragraphize(esc(e.body));
   }
 

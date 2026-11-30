@@ -8,8 +8,11 @@ Two things are generated here, both as plain text/metadata only:
      carries an attachment. No file is ever written; nothing here is executable.
 
 Safety rules (enforced again by scripts/validate_dataset.py):
-  * Every domain is built on an INVENTED brand (FICTIONAL_BRANDS) — never a real company,
-    never a typo of a real company. REAL_BRAND_DENYLIST is checked against every host.
+  * No host names a real company or a typo of one (REAL_BRAND_DENYLIST is checked against every
+    host). Nine techniques use an INVENTED brand (FICTIONAL_BRANDS) or a misspelling of one;
+    hyphen_trust and fake_shortener use generic words only and carry no brand.
+  * "Did not resolve in DNS when checked" is NOT "unregistered": anyone could register one of
+    these names later, so links are shown as inert text and never fetched.
   * IP-host URLs use only RFC 5737 documentation ranges (non-routable by definition).
   * No real URL shortener (bit.ly etc.) — a random code on a real shortener can resolve.
   * Determinism: every choice is a pure function of (email_id, index, text), so the
@@ -44,12 +47,15 @@ REAL_BRAND_DENYLIST = [
 REAL_SHORTENERS = ["bit.ly", "tinyurl.com", "goo.gl", "t.co", "ow.ly", "is.gd", "buff.ly",
                    "rebrand.ly", "short.io", "cutt.ly"]
 
-SUSPICIOUS_TLDS = ["xyz", "top", "click", "online", "site", "info", "biz", "work", "link"]
+# Standard TLDs only (Nov 2026 decision): synthetic links must look like ordinary domains so the
+# extractor judges domain STRUCTURE (look-alikes, subdomains, hyphenation, paths), not an exotic TLD.
+# ".co" doubles as the look-alike of ".com" for the cctld_lookalike technique.
+SUSPICIOUS_TLDS = ["co", "net", "org"]
 COMMON_TLDS = ["com", "net", "org"]
 RFC5737_NETS = ["192.0.2", "198.51.100", "203.0.113"]
 
 URL_TECHNIQUES = [
-    "typosquat", "combosquat", "brand_subdomain", "suspicious_tld", "at_userinfo",
+    "typosquat", "combosquat", "brand_subdomain", "cctld_lookalike", "at_userinfo",
     "https_decoy", "padded", "ip_host", "fake_shortener", "hyphen_trust", "open_redirect",
 ]
 
@@ -150,10 +156,11 @@ def _typo(brand: str, *parts) -> str:
     return brand[:i] + brand[i] + brand[i:] if k % 2 else brand[:i] + brand[i + 1:]
 
 
-def make_url(email_id, idx: int, subject: str, body: str, technique: str, action: str | None = None) -> str:
-    """One fictional, suspicious URL for the email. `technique` is chosen per email by the caller."""
+def make_url(email_id, idx: int, subject: str, body: str, technique: str, action: str | None = None,
+             brand: str | None = None) -> str:
+    """One fictional, suspicious-looking URL for the email, on a standard TLD."""
     _, _, words, _, _ = detect_topic(subject, body)
-    brand = _pick(FICTIONAL_BRANDS, "brand", email_id)
+    brand = brand or _pick(FICTIONAL_BRANDS, "brand", email_id)
     w = _pick(words, "w", email_id, idx)
     act = action or _pick(_ACTIONS, "act", email_id, idx)
     tok = _hex(8, email_id, idx)
@@ -170,8 +177,8 @@ def make_url(email_id, idx: int, subject: str, body: str, technique: str, action
         return f"https://{brand}-{w}-{tw[0]}-{tw[1]}.{tld}{path}"
     if technique == "brand_subdomain":
         return f"https://{act}.{brand}-{w}.com.{tw[0]}-{tw[1]}-{tw[2]}.{stld}{path}"
-    if technique == "suspicious_tld":
-        return f"https://{brand}-{w}-{tw[0]}.{stld}{path}"
+    if technique == "cctld_lookalike":  # brand on .co where the real site would be .com
+        return f"https://{brand}-{w}.co{path}"
     if technique == "at_userinfo":
         return f"https://{w}.{brand}.com@{tw[0]}-{tw[1]}-{_hex(4, 'at', email_id, idx)}.{stld}{path}"
     if technique == "https_decoy":
@@ -183,8 +190,8 @@ def make_url(email_id, idx: int, subject: str, body: str, technique: str, action
         net = _pick(RFC5737_NETS, "net", email_id, idx)
         return f"http://{net}.{2 + _h('ip', email_id, idx) % 250}/{brand}/{w}/{act}?id={tok}"
     if technique == "fake_shortener":
-        sh = _pick(["lnkshrt", "qwklnk", "shrtfwd", "tnyurl-go", "bitlnk-to"], "sh", email_id)
-        return f"https://{sh}.{_pick(['click', 'link', 'top'], 'shtld', email_id)}/{_hex(6, 'sh', email_id, idx)}"
+        sh = _pick(["zyntlnk", "qrvlnk", "shrtfwd", "tnyurl-go", "bitlnk-to"], "sh", email_id)
+        return f"https://{sh}.{_pick(['co', 'net'], 'shtld', email_id)}/{_hex(6, 'sh', email_id, idx)}"
     if technique == "hyphen_trust":
         return f"https://{tw[0]}-{tw[1]}-{tw[2]}-{w}.{tld}{path}"
     if technique == "open_redirect":
@@ -195,6 +202,7 @@ def make_url(email_id, idx: int, subject: str, body: str, technique: str, action
 
 def url_technique(email_id) -> str:
     return _pick(URL_TECHNIQUES, "tech", email_id)
+
 
 
 def host_of(url: str) -> str:

@@ -2,7 +2,7 @@
 live-scorer demo page, drawn from the CURRENT (post-fix) corpus and the committed
 cue cache, cache-first so this never makes a network or GPU call.
 
-Mirrors the old server/static/examples.json (3 categories x 5 real emails), but the
+Mirrors the old server/static/examples.json (3 categories of real emails), but the
 old file was generated before the V-Triad labeling-defect fix and the v3 synthetic-link
 + attachment-metadata rewrite, so its bodies are stale. This rebuilds the same shape from
 data/processed/master_emails_v3.csv + the v3 cue cache instead of reusing it.
@@ -17,17 +17,20 @@ ROOT = Path(__file__).resolve().parent.parent
 EMAILS = ROOT / "data" / "processed" / "master_emails_v3.csv"
 CACHE_DIR = ROOT / "data" / "cue_cache_v3" / "gemma4-12b"
 OUT = ROOT / "showcase" / "live_examples.json"
-N_PER_CATEGORY = 5
 
-# Hand-picked showcase examples (Nov 2026, v3 corpus): the clearest, best-formatted
-# email of each kind, chosen by reading them -- NOT a random sample, and the page says so.
-# V-Triad: fictional senders (no real-brand look-alikes), each with a weaponised attachment.
-# Naive: one per classic lure (overdue invoice, prize, parcel fee, account limit, mailbox).
-# Benign: real business mail that superficially resembles a phish (invoices, attachments).
+# Hand-picked showcase examples (Nov 2026, v3.1 corpus): chosen by reading them for clean,
+# believable text -- NOT a random sample, and the page says so. Checked in a blind read
+# (an AI reviewer, not a human study); picks with template leftovers were dropped.
+# V-Triad: fictional senders and companies, no real-brand look-alikes, and no second company
+#   name in the link that conflicts with the sender (1553/1538 were dropped for that).
+# Naive: the most polished plain_llm lures (signature request, payroll hold, parcel notice);
+#   1240 and 1293 had their real brand names replaced by fictional ones (rewrite_links_v3.BRAND_FIXES).
+# Benign: genuine mail that superficially resembles a phish (invoices, attachments, an
+#   "upgrade now for $60" notice with a link). All benign mail in the corpus is 2001-2007.
 CURATED = {
-    "vtriad": [1553, 1524, 1571, 1504, 1552],
-    "naive":  [1263, 1291, 1229, 1277, 1278],
-    "benign": [534, 632, 513, 238, 166],
+    "vtriad": [1524, 1578, 1569],
+    "naive":  [1293, 1217, 1240],
+    "benign": [534, 632, 513, 248],
 }
 
 CATEGORIES = [
@@ -78,6 +81,7 @@ def main():
                 "subject": r["subject"],
                 "body": r["body"],
                 "attachments": r["attachments"],
+                "link_technique": r["link_technique"],  # display only; never reaches extraction or scoring
                 "cues": cues,
                 "n_cues": len(cues),
                 "engine": "gemma4:12b",

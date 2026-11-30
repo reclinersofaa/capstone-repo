@@ -65,6 +65,8 @@
   .navtabs a{font-size:.85rem; color:var(--muted); text-decoration:none; padding:5px 12px; border-radius:16px; border:1px solid var(--line)}
   .navtabs a.active{background:var(--blue); color:#fff; border-color:var(--blue)}
 </style>
+<link rel="stylesheet" href="mail_attachments.css">
+<script src="mail_attachments.js"></script>
 </head>
 <body>
 <header class="top">
@@ -89,7 +91,7 @@
     <h3>What we record</h3>
     <p>For each question we record: your answer, whether it was right, and how many milliseconds you took. If you choose, you also tell us your department. We assign a random anonymous ID that is stored in this browser. We do not record your name, your email address, or anything you type in other fields.</p>
     <h3>Things to know</h3>
-    <p>Every link and attachment in these emails is fictional and inert. The phishing links use invented company names on domains that were checked and do not resolve to any website (IP-style links use addresses reserved for documentation), and no link is clickable here. Attachments are shown as file names only: no file is attached or downloadable. Please do not type real passwords or personal details anywhere in this quiz. Taking part is voluntary, and you can stop at any time by closing the tab. Responses already submitted can be withdrawn by sending the anonymous ID shown on the final screen to the team.</p>
+    <p>Every link and attachment in these emails is fictional and inert. These emails are part of an academic phishing-detection research showcase. The phishing links use invented names on domains that did not resolve to any website when we checked (IP-style links use addresses reserved for documentation); every URL is an inert, non-clickable research artifact shown as plain text. Do not type any of them into a browser. Attachments are shown as file names only: no file is attached or downloadable. Please do not type real passwords or personal details anywhere in this quiz. Taking part is voluntary, and you can stop at any time by closing the tab. Responses already submitted can be withdrawn by sending the anonymous ID shown on the final screen to the team.</p>
     <label for="dept">Your department (optional)</label>
     <select id="dept">
       <option value="">Prefer not to say</option>
@@ -196,11 +198,9 @@
     $('qFrom').textContent = 'From: ' + it.sender;
     $('qSubj').textContent = it.subject;
     // Attachment metadata is shown exactly as the model saw it (file name + size), never as a file.
-    var att = String(it.attachments || '').split(';').filter(Boolean).map(function(x){
-      var p = x.split('|'); return p[0] + (p[2] ? ' (' + p[2] + ' KB)' : '');
-    });
-    $('qAtt').textContent = att.length ? 'Attachment: ' + att.join(', ') : '';
-    $('qAtt').classList.toggle('hidden', !att.length);
+    // Neutral styling before the answer so the card gives nothing away.
+    $('qAtt').innerHTML = window.MailAtt.html(it.attachments, {flagged: false});
+    $('qAtt').classList.toggle('hidden', !window.MailAtt.parse(it.attachments).length);
     $('qBody').innerHTML = renderBody(it.body);
     show('question');
     activeMs = 0; showing = true; resumeClock();
@@ -233,6 +233,8 @@
       (it.is_phishing ? 'phishing.' : 'legitimate.');
     var html = '';
     var cues = it.model_cues || [];
+    if (cues.indexOf('suspicious_attachment') >= 0)  // after the answer: show the flag on the card
+      $('qAtt').innerHTML = window.MailAtt.html(it.attachments, {flagged: true, reason: function(){ return cueHelp('suspicious_attachment'); }});
     if(cues.length){
       cues.forEach(function(c){
         html += '<div class="cue"><span class="tag">' + c.replace(/_/g,' ') + '</span>' + cueHelp(c) + '</div>';

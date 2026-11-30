@@ -7,29 +7,34 @@ A simulated employee-based simulation of **how an employee's cognitive state —
 
 ---
 
-## The headline result (v3 run)
+## The headline result (v3.1 run)
 
 **1,595 emails · 10 segregated sources · 239,250 decisions · 10 cue rules**
 Cues extracted locally by `gemma4:12b` (Ollama), one model across the whole corpus, using the
 v3 rules (`src/cue_rules_v3.py`). v3 = fictional suspicious phishing links (11 techniques),
 attachment **metadata** where an email says it carries a file, and a new `suspicious_attachment`
-cue. Full output: [`results/v3_comparison.md`](results/v3_comparison.md).
+cue. v3.1 (Nov 2026) removed presentation artefacts and re-ran everything: a link sentence an
+earlier step had appended to 391 emails now sits where the email asks for the click (61
+reply-only scams, mostly 419, have no link), 43 doubled bodies were collapsed, synthetic links
+use ordinary .com/.net/.org/.co domains (none resolved when checked), and two AI emails' real
+brands (DHL, DocuSign) became fictional. Full output: [`results/v3_comparison.md`](results/v3_comparison.md).
 
 | Source | avg detectable cues | click rate | 95% CI (email bootstrap) | |
 |---|---:|---:|---:|---|
-| ceas08 (real phishing) | 2.15 | 94.4% | 90.7–97.6 | top in 99.6% of resamples |
-| **hybrid_vtriad** (AI, V-Triad-guided) | **2.75** | **86.1%** | 80.3–91.5 | ← second of seven, behind ceas08 |
-| phishbowl (real phishing) | 2.86 | 78.6% | 70.8–85.9 | |
-| nazario (real phishing) | 3.60 | 54.1% | 46.0–62.0 | |
-| multi_llm (modern AI, 3 models) | 3.83 | 42.5% | 36.2–49.6 | |
-| plain_llm (naive AI) | 4.64 | 26.4% | 19.4–34.2 | |
-| nigerian_fraud (real 419) | 5.03 | 23.7% | 16.3–31.7 | most cues, fewest clicks |
+| ceas08 (real phishing) | 2.10 | 95.8% | 92.5–98.6 | top in 99.8% of resamples |
+| **hybrid_vtriad** (AI, V-Triad-guided) | **2.73** | **87.6%** | 82.4–92.6 | ← second of seven, behind ceas08 |
+| phishbowl (real phishing) | 2.63 | 83.7% | 76.8–90.3 | CI overlaps V-Triad's |
+| nazario (real phishing) | 3.51 | 56.7% | 48.7–64.6 | |
+| multi_llm (modern AI, 3 models) | 3.77 | 44.7% | 38.1–51.8 | |
+| nigerian_fraud (real 419) | 4.54 | 33.4% | 24.5–42.3 | |
+| plain_llm (naive AI) | 4.65 | 27.1% | 20.1–34.8 | most cues, fewest clicks |
 
-- **Spearman(cues, click rate) = −1.00**: fully monotonic across the seven phishing sources.
-- **hybrid_vtriad ranks 2nd of seven**, behind ceas08 and ahead of phishbowl, in the main run and in all 7 robustness configurations (3 seeds, drift K 1/3, λ_PV 0.5/0.9). The ranking is unchanged from v2. A September 2026 review found a labelling-validity defect in an earlier version of this corpus (documented in `notebooks/07_vtriad_validity_fix.ipynb`); all numbers here are post-fix. Cross-extractor replication (`llama-4-scout-17b`, hosted) was run pre-fix and is pending re-verification; treat it as stale until re-run.
-- **Benign false-positive rate: 0.0%.** 14.6% of benign emails carry at least one cue, but none reaches the reporting threshold.
-- **Workday fatigue effect: +3.3 points** (same simulated employee, 4pm vs 8am, positive for 28/30 agents). This is the fixed six-department scenario population, where every simulated employee shares the same perceived-vulnerability and suspicion-threshold starting values by design (see `src/scenarios.py`), which is why it is modest. With drift K=3 it rises to +21 points, so it is mostly driven by K.
-- **Known construction caveat:** only phishing emails carry synthetic links (benign links are the corpora's own), so `suspicious_link` fires on 100% of phishing and 2–13% of benign emails. It separates the classes by construction and does not rank sources; the ranking comes from the other cues. Attachments are content-driven: 77 phishing and 22 benign emails reference one.
+- **Spearman(cues, click rate) = −0.96** across the seven phishing sources (phishbowl has slightly fewer cues than hybrid_vtriad but a lower click rate).
+- **hybrid_vtriad ranks 2nd of seven**, behind ceas08 and ahead of phishbowl (their confidence intervals overlap), in the main run and in all 7 robustness configurations (3 seeds, drift K 1/3, λ_PV 0.5/0.9). The top five places match v3.0; `nigerian_fraud` and `plain_llm` swapped 6th and 7th because 39 reply-only 419 emails lost the link that had only been appended. Against v2: `multi_llm` 6→5, `nigerian_fraud` 5→6. CEAS-08 also contains spam-like mail (pharmacy and designer-goods adverts labelled phishing), so "strongest real phishing" needs that caveat. A September 2026 review found a labelling-validity defect in an earlier version of this corpus (documented in `notebooks/07_vtriad_validity_fix.ipynb`); all numbers here are post-fix. Cross-extractor replication (`llama-4-scout-17b`, hosted) was run pre-fix and is pending re-verification; treat it as stale until re-run.
+- **How the result arises (state this first):** every employee's threshold starts at 3.25, so a report needs four noticed cues. Emails with 0–3 cues are clicked 100% of the time, with 4 cues 24.0%, with 5 cues 3.6%. A source's click rate is therefore close to its share of emails with fewer than four cues (CEAS-08 94.6%, V-Triad 84.2%). No benign email has more than 3 cues, so the 0.0% false-positive rate is guaranteed by construction.
+- **Benign false-positive rate: 0.0%.** 13.7% of benign emails carry at least one cue (at most 3), but none reaches the reporting threshold.
+- **Workday fatigue effect: +3.4 points** (same simulated employee, 4pm vs 8am, 60.7% → 64.1%, positive for 30/30 agents). This is the fixed six-department scenario population, where every simulated employee shares the same perceived-vulnerability and suspicion-threshold starting values by design (see `src/scenarios.py`), which is why it is modest. With drift K=3 it rises to +21 points on the robustness subsample. The reporting bar moves in whole cues: at K=2 only 2 of 30 employees pass a threshold of 4 by 4pm, and a larger K pushes more of them past it.
+- **Known construction caveat:** only phishing emails carry synthetic links (benign links are the corpora's own), so `suspicious_link` fires on 57–100% of phishing per source (sources with reply-only scams lowest) and 2–13% of benign emails. It separates the classes by construction and does not rank sources; the ranking comes from the other cues. Attachments are content-driven: 77 phishing and 22 benign emails reference one.
 
 <details><summary>Previous v2 run (example.com placeholder links, 9 cues), kept for comparison</summary>
 
@@ -43,7 +48,7 @@ cue. Full output: [`results/v3_comparison.md`](results/v3_comparison.md).
 | multi_llm | 4.49 | 27.7% |
 | plain_llm | 4.87 | 18.5% |
 
-Spearman −0.96 · benign FPR 0.0% · workday +3.6 points (29/30 agents). `data/simulation_results_v2.csv`, `data/cue_cache_v2/gemma4-12b/`. The paper draft (`paper/main.tex`) reports an older, Sept-17 run and is deliberately left on those values.
+Spearman −0.96 · benign FPR 0.0% · workday +3.6 points (30/30 agents). `data/simulation_results_v2.csv`, `data/cue_cache_v2/gemma4-12b/`. The paper draft (`paper/main.tex`) reports an older, Sept-17 run and is deliberately left on those values.
 </details>
 
 ![Fewer detectable cues means more clicks. V-Triad (AI, persuasion-guided) ranks second of seven, behind the strongest real phishing.](results/v3_cues_vs_click.png)

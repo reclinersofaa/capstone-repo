@@ -26,6 +26,9 @@ os.chdir(ROOT)
 import pandas as pd
 from src import synthetic_iocs as ioc
 
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import rewrite_links_v3 as rw  # noqa: E402  (BRAND_FIXES, APPENDED, dedup_doubled)
+
 V2 = "data/processed/master_emails_v2.csv"
 V3 = "data/processed/master_emails_v3.csv"
 MANIFEST = "data/processed/sources_manifest.json"
@@ -40,11 +43,27 @@ AUDIT_COLS = ["link_technique", "attachment_technique"]
 FORBIDDEN_IN_DECISION = ["actual_class", "source", "link_technique", "attachment_technique", "is_phishing"]
 
 checks = []
+infos = []
 
 
 def check(name, ok, detail=""):
     checks.append({"check": name, "ok": bool(ok), "detail": detail})
     print(f"  [{'PASS' if ok else 'FAIL'}] {name}" + (f" — {detail}" if detail else ""))
+
+
+def info(name, detail=""):
+    """Reported, never counted as a pass: nothing is being asserted."""
+    infos.append({"info": name, "detail": detail})
+    print(f"  [INFO] {name} — {detail}")
+
+
+def edit_distance(a, b):
+    row = list(range(len(b) + 1))
+    for i, x in enumerate(a, 1):
+        prev, row[0] = row[0], i
+        for j, y in enumerate(b, 1):
+            prev, row[j] = row[j], min(row[j] + 1, row[j - 1] + 1, prev + (x != y))
+    return row[-1]
 
 
 def chi2_independence(tab: pd.DataFrame):
@@ -86,36 +105,70 @@ def corpus_checks(dns: bool):
     m = v2.set_index("email_id").join(v3.set_index("email_id"), rsuffix="_3")
     check("segregation: source unchanged per id", (m.source == m.source_3).all())
     check("segregation: label unchanged per id", (m.actual_class == m.actual_class_3).all())
-    check("untouched: subject & sender unchanged (all rows)", (m.subject == m.subject_3).all() and (m.sender == m.sender_3).all())
+    fixed = set(rw.BRAND_FIXES)
+    same_meta = m[~m.index.isin(fixed)]
+    check("untouched: subject & sender unchanged (all rows except BRAND_FIXES)",
+          (same_meta.subject == same_meta.subject_3).all() and (same_meta.sender == same_meta.sender_3).all(), f"fixed ids {sorted(fixed)}")
+    bf = m.loc[sorted(fixed)]
+    still = [e for e, r in bf.iterrows() for a, _ in rw.BRAND_FIXES[e] if a in (r.subject_3 + r.sender_3 + r.body_3)]
+    check("brand fixes: replaced names gone from subject, sender and body", not still, f"{still}")
     b = m[m.actual_class == 0]
     check("untouched: benign body + urls byte-identical", (b.body == b.body_3).all() and (b.extracted_urls == b.extracted_urls_3).all())
     check("untouched: benign link_technique empty", (b.link_technique == "").all())
     p = m[m.actual_class == 1]
-    bad = []
-    for eid, r in p.iterrows():
-        segs = PLACEHOLDER.split(r.body)
-        new = r.extracted_urls_3.split(";") if r.extracted_urls_3 else []
-        rebuilt = "".join(s + (new[i] if i < len(new) else "") for i, s in enumerate(segs))
-        if rebuilt != r.body_3 or len(new) != len(segs) - 1:
-            bad.append(eid)
-    check("untouched: phishing body differs from v2 ONLY at URL positions", not bad, f"{len(bad)} rows differ elsewhere: {bad[:5]}")
 
-    # 4. leftovers (URLs only — benign anonymised text is out of scope and untouched)
+    def skel(x):  # text with every URL, the appended sentence and all whitespace removed
+        x = PLACEHOLDER.sub("", URL_RE.sub("", x))
+        return re.sub(r"\s+", "", x.replace("You can review the details here:", ""))
+
+    def v2_expected(eid, body):
+        for a, z in rw.BRAND_FIXES.get(eid, []):
+            body = body.replace(a, z)
+        mm = rw.APPENDED.search(body)
+        return rw.dedup_doubled(body[: mm.start()] if mm else body)
+    bad = [e for e, r in p.iterrows() if skel(v2_expected(e, r.body)) != skel(r.body_3)]
+    check("untouched: phishing text differs from v2 ONLY at URLs, the appended sentence, doubled copies, brand fixes",
+          not bad, f"{len(bad)} rows differ elsewhere: {bad[:5]}")
+    check("presentation: no appended 'You can review the details here' sentence", not v3.body.str.contains("You can review the details here").any())
+    dbl = [e for e, bd in zip(p.index, p.body_3) if rw.dedup_doubled(bd) != bd]
+    check("presentation: no phishing body is the same text twice", not dbl, f"{dbl[:5]}")
+    info("presentation: benign bodies that are doubled (left verbatim)", str(sum(rw.dedup_doubled(x) != x for x in b.body_3)))
+
+    # 4. leftovers + TLDs
     ph = v3[v3.actual_class == 1]
+    PH_LEFT = re.compile(r"example\.(?:com|net|org)\b|\.example\b|\.test\b|\.localhost\b", re.I)
     lo = [e for e, bd, u in zip(ph.email_id, ph.body, ph.extracted_urls)
-          if any(LEFTOVER.search(x) for x in URL_RE.findall(bd)) or LEFTOVER.search(u) or PLACEHOLDER.search(bd)]
-    check("leftovers: zero example/.test/.invalid placeholders in phishing URLs", not lo, f"{len(lo)} rows: {lo[:5]}")
+          if any(PH_LEFT.search(x) for x in URL_RE.findall(bd)) or PH_LEFT.search(u) or PLACEHOLDER.search(bd)]
+    check("leftovers: zero example/.test placeholders in phishing URLs", not lo, f"{len(lo)} rows: {lo[:5]}")
+    inv = [e for e, x in zip(v3.email_id, v3.body + " " + v3.extracted_urls) if ".invalid" in x.lower()]
+    check("leftovers: no '.invalid' anywhere in the corpus", not inv, f"{inv[:5]}")
+    syn = [u for x in ph.extracted_urls for u in x.split(";") if u]
+    bad_tld = sorted({h for u in syn for h in [ioc.host_of(u)] + ioc.all_hosts(u)
+                      if not ioc.re.fullmatch(r"[\d.]+", h) and h.rsplit(".", 1)[-1] not in ("com", "net", "org", "co")})
+    check("urls: synthetic hosts use standard TLDs only (.com .net .org .co)", not bad_tld, f"{bad_tld[:5]}")
     ben = v3[v3.actual_class == 0]
-    info = int(ben.body.str.contains(LEFTOVER).sum() + ben.sender.str.contains(LEFTOVER).sum())
-    check("leftovers (info): benign anonymised placeholders left as-is", True, f"{info} benign body/sender hits (original corpus text, not touched)")
+    n_anon = int(ben.body.str.contains(PH_LEFT).sum() + ben.sender.str.contains(PH_LEFT).sum())
+    info("leftovers: benign anonymised placeholders left as-is", f"{n_anon} benign body/sender hits (original corpus text, not touched)")
 
     # 5. URL consistency + technique balance
     mism = [e for e, bd, u in zip(ph.email_id, ph.body, ph.extracted_urls) if URL_RE.findall(bd) != (u.split(";") if u else [])]
     check("urls: body URLs == extracted_urls (order-exact)", not mism, f"{len(mism)} mismatches: {mism[:5]}")
-    check("urls: every phishing row has >=1 URL", (ph.extracted_urls != "").all())
-    check("urls: link_technique valid on every phishing row", ph.link_technique.isin(ioc.URL_TECHNIQUES).all())
-    stat, dof, pval = chi2_independence(pd.crosstab(ph.source, ph.link_technique))
-    check("urls: technique independent of source (chi-square p > 0.01)", pval > 0.01, f"chi2={stat:.1f} dof={dof} p={pval:.3f}")
+    v2i = v2.set_index("email_id")
+    linkless = ph[ph.extracted_urls == ""]
+    unexplained = [e for e in linkless.email_id
+                   if not rw.APPENDED.search(v2i.body[e]) and PLACEHOLDER.search(v2i.body[e])]
+    check("urls: a phishing row is link-less only if its v2 link was the appended sentence (or it had none)",
+          not unexplained, f"{len(linkless)} link-less; unexplained: {unexplained[:5]}")
+    info("urls: link-less phishing rows by source (reply-based scams, attachment/phone lures)",
+         str(linkless.source.value_counts().to_dict()))
+    wl = ph[ph.extracted_urls != ""]
+    check("urls: link_technique valid on every linked phishing row, empty otherwise",
+          wl.link_technique.isin(ioc.URL_TECHNIQUES).all() and (linkless.link_technique == "").all())
+    stat, dof, pval = chi2_independence(pd.crosstab(wl.source, wl.link_technique))
+    # The assignment rule reads only email_id; that is what can be asserted. The realised mix is
+    # reported, not passed or failed: it is one hash draw.
+    check("urls: technique is a pure function of email_id", all(t == ioc.url_technique(e) for e, t in zip(wl.email_id, wl.link_technique)))
+    info("urls: realised technique x source mix", f"chi2={stat:.1f} dof={dof} p={pval:.3f}")
 
     # 6. safety
     urls = [u for x in ph.extracted_urls for u in x.split(";") if u]
@@ -127,7 +180,16 @@ def corpus_checks(dns: bool):
     ips = [h for h in hosts if re.fullmatch(r"[\d.]+", h)]
     check("safety: IP hosts only in RFC 5737 ranges", all(any(h.startswith(n + ".") for n in ioc.RFC5737_NETS) for h in ips), f"{len(ips)} IP hosts")
     fict = [h for h in hosts if not re.fullmatch(r"[\d.]+", h)]
-    check("safety: every non-IP host is fictional (brand or invented shortener/trust words)", True, f"{len(fict)} unique hosts")
+    # Hosts may contain only invented brands (or a near-misspelling of one), generic words from
+    # the generator's own lists, invented shortener names, short hex tokens and a TLD.
+    vocab = (set(ioc.FICTIONAL_BRANDS) | set(ioc._TRUST_WORDS) | set(ioc._ACTIONS) | {w for t in ioc._TOPICS for w in t[2]}
+             | set(ioc._GENERIC[2]) | set(ioc.SUSPICIOUS_TLDS) | set(ioc.COMMON_TLDS)
+             | {"https", "mail", "verification", "zyntlnk", "qrvlnk", "shrtfwd", "tnyurl", "go", "bitlnk", "to", "co"})
+    odd = [(h, tok) for h in fict for tok in labels(h)
+           if tok not in vocab and not re.fullmatch(r"[0-9a-f]{4}", tok)
+           and min(edit_distance(tok, b) for b in ioc.FICTIONAL_BRANDS) > 2]
+    check("safety: hosts use only invented brands and the generator's generic words", not odd, f"{len(fict)} hosts, {len(odd)} unexpected: {odd[:5]}")
+    info("safety: links with no brand name (hyphen_trust, fake_shortener)", f"{int(ph.link_technique.isin(['hyphen_trust', 'fake_shortener']).sum())} emails")
     if dns:
         import socket
         from concurrent.futures import ThreadPoolExecutor
@@ -163,7 +225,7 @@ def corpus_checks(dns: bool):
     risky = lambda a: a.split("|")[0].rsplit(".", 1)[-1].lower() in ioc.RISKY_EXTS
     check("attachments: every phishing attachment uses a risky type", pa.attachments.map(risky).all())
     ba = att[att.actual_class == 0]
-    check("attachments (info): benign attachments", True,
+    info("attachments: benign attachments",
           f"{len(ba)} benign / {len(pa)} phishing; benign risky-type (verbatim from body): {int(ba.attachments.map(risky).sum())}")
     names = {a.split("|")[0] for x in att.attachments for a in x.split(";")}
     on_disk = [n for n in names for d, _, fs in os.walk("data") if n in fs]
@@ -215,7 +277,7 @@ def post_extract_checks():
     check("cache: only valid cue names", all(c is not None and set(c) <= set(VALID_CUES_V3) for c in cues))
     v3["cues"] = cues
     empty = v3[(v3.actual_class == 1) & (v3.cues.map(lambda c: c == []))]
-    check("cache (audit): phishing rows with [] listed for review", True, f"{len(empty)}: {empty.email_id.tolist()[:20]}")
+    info("cache: phishing rows with [] listed for review", f"{len(empty)}: {empty.email_id.tolist()[:20]}")
     check("cache: no suspicious_sender on sender-less rows", not any("suspicious_sender" in c for c, s in zip(v3.cues, v3.sender) if not s.strip()))
     check("cache: no suspicious_attachment without attachment", not any("suspicious_attachment" in c for c, a in zip(v3.cues, v3.attachments) if not a))
 
@@ -262,7 +324,7 @@ if __name__ == "__main__":
     if a.results:
         results_checks()
     os.makedirs("results", exist_ok=True)
-    json.dump(checks, open("results/validate_v3_report.json", "w"), indent=1)
+    json.dump({"checks": checks, "info": infos}, open("results/validate_v3_report.json", "w"), indent=1)
     fails = [c for c in checks if not c["ok"]]
     print(f"\n{len(checks) - len(fails)}/{len(checks)} passed" + (f" — {len(fails)} FAIL" if fails else ""))
     sys.exit(1 if fails else 0)

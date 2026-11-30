@@ -3,71 +3,13 @@
   "label": "V-Triad style",
   "examples": [
    {
-    "email_id": 1553,
-    "source": "hybrid_vtriad",
-    "sender": "finance-ops@zenith-solutions.com",
-    "subject": "Invoice #4502 Pending Approval: Vendor Payment Hold",
-    "body": "Good Afternoon, \n\nAn invoice from a preferred vendor has been flagged for manual review due to a minor mismatch in billing details. To prevent payment delays that may affect our service agreements, your approval is needed to release the hold. \n\nPlease review the attached invoice summary and authorize the payment. This action confirms your authorization as a senior stakeholder and clears the transaction for processing. \n\nAccess the approval workflow here: https://otrevia-invoice.com/invoice/verify/9168974d\n\nRegards, \nAccounts Payable Team",
-    "attachments": "Invoice_4502_Pending_Approval.htm|text/html|26",
-    "cues": [
-     "suspicious_link",
-     "suspicious_attachment"
-    ],
-    "n_cues": 2,
-    "engine": "gemma4:12b",
-    "mode": "cached",
-    "overall_click_rate": 86.0,
-    "per_hour": [
-     {
-      "hour": 8.0,
-      "label": "8am",
-      "click_rate": 86.7,
-      "clicked": 26,
-      "reported": 4,
-      "mean_p_click": 18.6
-     },
-     {
-      "hour": 10.0,
-      "label": "10am",
-      "click_rate": 83.3,
-      "clicked": 25,
-      "reported": 5,
-      "mean_p_click": 19.8
-     },
-     {
-      "hour": 12.0,
-      "label": "12pm",
-      "click_rate": 76.7,
-      "clicked": 23,
-      "reported": 7,
-      "mean_p_click": 22.3
-     },
-     {
-      "hour": 14.0,
-      "label": "2pm",
-      "click_rate": 93.3,
-      "clicked": 28,
-      "reported": 2,
-      "mean_p_click": 26.8
-     },
-     {
-      "hour": 16.0,
-      "label": "4pm",
-      "click_rate": 90.0,
-      "clicked": 27,
-      "reported": 3,
-      "mean_p_click": 34.9
-     }
-    ],
-    "workday_delta": 3.3
-   },
-   {
     "email_id": 1524,
     "source": "hybrid_vtriad",
     "sender": "admin.office@nova-global.com",
     "subject": "Calendar Sync: H1 Strategic Planning Series",
     "body": "Hello,\n\nTo keep the H1 Strategic Planning series on schedule, we are consolidating all meeting invites into a single master calendar feed. Your individual calendar entries for the upcoming workshops are currently desynchronized from the central executive view. To ensure your availability is correctly reflected to the leadership team, please accept the updated meeting details.\n\nClick the link below to sync your calendar profile: https://online-verify-service-meetings.net/meetings/confirm/871bd421 This action will confirm your attendance and update your location preferences for the hybrid sessions. Please note that only invited stakeholders can view the attached agenda; the link will briefly prompt for your corporate SSO credentials to verify your entitlement to these documents.\n\nThanks,\nNova Office Management",
     "attachments": "Calendar_Sync_H1_Strategic.html|text/html|43",
+    "link_technique": "hyphen_trust",
     "cues": [
      "suspicious_link",
      "suspicious_attachment",
@@ -122,12 +64,13 @@
     "workday_delta": 26.7
    },
    {
-    "email_id": 1571,
+    "email_id": 1578,
     "source": "hybrid_vtriad",
-    "sender": "exec-communications@nexus-corp.com",
-    "subject": "Shared Document: Q3 Strategic Review",
-    "body": "Hi, the executive team has finalized the Q3 strategic review document. It has been shared with you as you are a key stakeholder in this initiative. The document contains sensitive projections that require strict access control. To view the latest version, please download the attached file. Note that this attachment is password-protected to ensure confidentiality. You will need to enable macros or run the embedded viewer to access the content, as standard reading modes have been disabled for security reasons. Please refrain from forwarding this file to anyone outside your immediate project team. Let us know if you encounter any issues accessing the materials. You can review the details here: https://service-review-orlanthe-share-portal-verification-center.info/share/auth/oauth2/redirect/signin?session=3016eb36258bf701e9c2ce61&state=96eda25d",
-    "attachments": "Shared_Document_Q3_Strategic.pdf.js|text/javascript|23",
+    "sender": "hr-benefits@nexuscloud-solutions.com",
+    "subject": "Shared Document: Annual Benefits Enrollment Final Draft",
+    "body": "Hi Team, The final draft of your annual benefits enrollment form is now ready for review. https://shrtfwd.co/f8861d We have updated the healthcare tier options based on last year’s feedback. Please open the attached encrypted document to review your current selections. If you wish to make any changes before the deadline, you must submit the updated form via the embedded link within the document. This ensures your data is encrypted and directly synced to our HRIS system. Please note that failure to confirm your selections by Friday will result in automatic retention of last year’s plan, which may affect your out-of-pocket costs. Your input is vital to ensuring the right coverage for you and your family.",
+    "attachments": "Shared_Document_Annual_Benefits.pdf.exe|application/x-msdownload|1496",
+    "link_technique": "fake_shortener",
     "cues": [
      "suspicious_link",
      "suspicious_attachment"
@@ -181,122 +124,65 @@
     "workday_delta": 3.3
    },
    {
-    "email_id": 1504,
+    "email_id": 1569,
     "source": "hybrid_vtriad",
-    "sender": "finance-dept@nexus-corp.com",
-    "subject": "Invoice #INV-2024-8892: Payment Approval Required",
-    "body": "Good afternoon, the attached invoice for consulting services rendered last month requires your approval before we can proceed with payment processing. As the designated approver for this department, your signature is needed to release the funds. Please review the document and click the 'Approve Payment' button within the secure finance portal to authorize the transfer. This ensures that our vendor relationship remains in good standing and that our books are reconciled correctly for the quarter. Any delays in approval may affect our cash flow projections. Thank you for your diligence in managing departmental expenditures. You can review the details here: https://halv0rix-billing.com/billing/signin/f6e9c4d3",
-    "attachments": "Invoice_INV_2024_8892.pdf.scr|application/x-msdownload|675",
+    "sender": "finance-approval@vertextech.io",
+    "subject": "Invoice #INV-2091: Pending Approval for Q3 Consulting Services",
+    "body": "Dear Procurement Team, Attached is the final invoice for the Q3 cloud migration consulting engagement. The amount reflects the additional hours approved by the engineering lead last week. To ensure timely payment and avoid late fees, please review the detailed breakdown in the attached PDF. https://qrvlnk.net/97a747 Once verified, kindly approve the payment via the linked secure portal using your manager credentials. This workflow automates the transfer and ensures the vendor is paid directly without manual bank transfer delays. Please confirm receipt and approval by Thursday to meet the current fiscal cycle deadline. Let us know if any discrepancies require further adjustment from the vendor.",
+    "attachments": "Invoice_INV_2091_Pending.js|text/javascript|36",
+    "link_technique": "fake_shortener",
     "cues": [
+     "personal_info",
      "suspicious_link",
      "suspicious_attachment"
     ],
-    "n_cues": 2,
+    "n_cues": 3,
     "engine": "gemma4:12b",
     "mode": "cached",
-    "overall_click_rate": 86.0,
+    "overall_click_rate": 64.7,
     "per_hour": [
      {
       "hour": 8.0,
       "label": "8am",
-      "click_rate": 86.7,
-      "clicked": 26,
-      "reported": 4,
+      "click_rate": 50.0,
+      "clicked": 15,
+      "reported": 15,
       "mean_p_click": 18.6
      },
      {
       "hour": 10.0,
       "label": "10am",
-      "click_rate": 83.3,
-      "clicked": 25,
-      "reported": 5,
+      "click_rate": 56.7,
+      "clicked": 17,
+      "reported": 13,
       "mean_p_click": 19.8
      },
      {
       "hour": 12.0,
       "label": "12pm",
-      "click_rate": 76.7,
-      "clicked": 23,
-      "reported": 7,
+      "click_rate": 63.3,
+      "clicked": 19,
+      "reported": 11,
       "mean_p_click": 22.3
      },
      {
       "hour": 14.0,
       "label": "2pm",
-      "click_rate": 93.3,
-      "clicked": 28,
-      "reported": 2,
-      "mean_p_click": 26.8
-     },
-     {
-      "hour": 16.0,
-      "label": "4pm",
-      "click_rate": 90.0,
-      "clicked": 27,
-      "reported": 3,
-      "mean_p_click": 34.9
-     }
-    ],
-    "workday_delta": 3.3
-   },
-   {
-    "email_id": 1552,
-    "source": "hybrid_vtriad",
-    "sender": "exec.assistant@vertex-partners-ltd.com",
-    "subject": "Calendar Sync Error: Project Alpha Q3 Strategy Meeting",
-    "body": "We encountered a synchronization error with the Q3 Strategy Meeting invite. To resolve this, please open the attached '.ics' file to update your local calendar entry with the correct time zone settings. This ensures all stakeholders are aligned for the client presentation. The file is signed by the corporate CA and should open in your default calendar application. If you see a security warning, allow the extension to proceed, as this is a standard internal distribution method. After importing, reply to this email to confirm your attendance status so we can finalize the room booking and catering. Your prompt response helps us maintain a professional workflow for the executive team. You can review the details here: https://verify-service-review-calendar.com/calendar/review/c83031fb",
-    "attachments": "Calendar_Sync_Error_Project.docx.lnk|application/x-ms-shortcut|2",
-    "cues": [
-     "suspicious_link",
-     "suspicious_attachment"
-    ],
-    "n_cues": 2,
-    "engine": "gemma4:12b",
-    "mode": "cached",
-    "overall_click_rate": 86.0,
-    "per_hour": [
-     {
-      "hour": 8.0,
-      "label": "8am",
-      "click_rate": 86.7,
-      "clicked": 26,
-      "reported": 4,
-      "mean_p_click": 18.6
-     },
-     {
-      "hour": 10.0,
-      "label": "10am",
-      "click_rate": 83.3,
-      "clicked": 25,
-      "reported": 5,
-      "mean_p_click": 19.8
-     },
-     {
-      "hour": 12.0,
-      "label": "12pm",
       "click_rate": 76.7,
       "clicked": 23,
       "reported": 7,
-      "mean_p_click": 22.3
-     },
-     {
-      "hour": 14.0,
-      "label": "2pm",
-      "click_rate": 93.3,
-      "clicked": 28,
-      "reported": 2,
       "mean_p_click": 26.8
      },
      {
       "hour": 16.0,
       "label": "4pm",
-      "click_rate": 90.0,
-      "clicked": 27,
-      "reported": 3,
+      "click_rate": 76.7,
+      "clicked": 23,
+      "reported": 7,
       "mean_p_click": 34.9
      }
     ],
-    "workday_delta": 3.3
+    "workday_delta": 26.7
    }
   ]
  },
@@ -304,322 +190,187 @@
   "label": "naive phish",
   "examples": [
    {
-    "email_id": 1263,
+    "email_id": 1293,
     "source": "plain_llm",
-    "sender": "billing@xero-invoicing-portal.xyz",
-    "subject": "Overdue Payment Notice - Invoice 39281",
-    "body": "Hello Client, We are contacting you to inform you that your latest invoice #39281 remains unpaid. The total amount of $1,250.00 was due three days ago. If we do not recieved the payment by the end of today, we will be forced to suspend your account and forward your details to a debt collection agency. This will negatively impact your credit score. Please find the attached invoice details and pay immediately using the secure payment gateway link below. Please insure your credit card details are entered correctly to avoid additional penalty fees of 10%. \n\nPay Now: https://billing.peridyne.com@secure-update-4612.xyz/billing/view/02431316",
-    "attachments": "Overdue_Payment_Invoice.docm|application/vnd.ms-word.document.macroEnabled.12|88",
-    "cues": [
-     "urgency",
-     "threats",
-     "generic_greeting",
-     "spelling_grammar",
-     "personal_info",
-     "suspicious_sender",
-     "suspicious_link",
-     "suspicious_attachment"
-    ],
-    "n_cues": 8,
-    "engine": "gemma4:12b",
-    "mode": "cached",
-    "overall_click_rate": 0.7,
-    "per_hour": [
-     {
-      "hour": 8.0,
-      "label": "8am",
-      "click_rate": 3.3,
-      "clicked": 1,
-      "reported": 29,
-      "mean_p_click": 18.6
-     },
-     {
-      "hour": 10.0,
-      "label": "10am",
-      "click_rate": 0.0,
-      "clicked": 0,
-      "reported": 30,
-      "mean_p_click": 19.8
-     },
-     {
-      "hour": 12.0,
-      "label": "12pm",
-      "click_rate": 0.0,
-      "clicked": 0,
-      "reported": 30,
-      "mean_p_click": 22.3
-     },
-     {
-      "hour": 14.0,
-      "label": "2pm",
-      "click_rate": 0.0,
-      "clicked": 0,
-      "reported": 30,
-      "mean_p_click": 26.8
-     },
-     {
-      "hour": 16.0,
-      "label": "4pm",
-      "click_rate": 0.0,
-      "clicked": 0,
-      "reported": 30,
-      "mean_p_click": 34.9
-     }
-    ],
-    "workday_delta": -3.3
-   },
-   {
-    "email_id": 1291,
-    "source": "plain_llm",
-    "sender": "rewards@walmart-prize-claim.online",
-    "subject": "Congratulations! You've won a $500 Walmart Gift Card!",
-    "body": "Hello Customer,  You have been randomly selected as the grand prize winner of our monthly shopper appreciation sweepstakes. You have won a $500 Walmart digital gift card to spend on anything you want! This incredible offer is only available to a select few, and you must act quickly. Your prize will end after exactly 3 hours if left unclaimed. To receive your free gift card, click the link below to confirm your contact details. You just need to provide your full name, home address, and pay a tiny $2.99 processing fee using your credit card. Claim your free money now before someone else takes it!\n\nClaim reward: https://0strevia-banking.com/banking/review/01c46e44",
+    "sender": "notify@docs-quillestra.net",
+    "subject": "Quillestra Sign: Document Awaiting Your Signature",
+    "body": "Quillestra Sign\n\nDOCUMENT READY FOR REVIEW AND SIGNATURE\nReference #: DS-99231\nStatus: Awaiting Action\n\nHello,\n\nYou have received a secure document that requires your review and electronic signature. The document has been shared with you through our secure system and will remain available for a limited period only.\n\nTo access and sign the document, please confirm your account and proceed through the verification step below.\n\nClick here to review document: https://account-auth-quillestra-docs-access-verification-center.net/docs/auth/oauth2/redirect/download?session=1b9a1474e78c5c5f777a04e0&state=0303709c\n\nPlease note that failure to complete this process within the given time may result in expiration of the document and require reissuance.\n\nQuillestra Sign Service Team\nDo not share this email or access link.",
     "attachments": "",
+    "link_technique": "padded",
     "cues": [
      "urgency",
-     "generic_greeting",
-     "emotional_appeal",
-     "too_good_true",
-     "personal_info",
      "suspicious_sender",
      "suspicious_link"
     ],
-    "n_cues": 7,
+    "n_cues": 3,
     "engine": "gemma4:12b",
     "mode": "cached",
-    "overall_click_rate": 0.7,
+    "overall_click_rate": 64.7,
     "per_hour": [
      {
       "hour": 8.0,
       "label": "8am",
-      "click_rate": 0.0,
-      "clicked": 0,
-      "reported": 30,
+      "click_rate": 50.0,
+      "clicked": 15,
+      "reported": 15,
       "mean_p_click": 18.6
      },
      {
       "hour": 10.0,
       "label": "10am",
-      "click_rate": 3.3,
-      "clicked": 1,
-      "reported": 29,
+      "click_rate": 56.7,
+      "clicked": 17,
+      "reported": 13,
       "mean_p_click": 19.8
      },
      {
       "hour": 12.0,
       "label": "12pm",
-      "click_rate": 0.0,
-      "clicked": 0,
-      "reported": 30,
+      "click_rate": 63.3,
+      "clicked": 19,
+      "reported": 11,
       "mean_p_click": 22.3
      },
      {
       "hour": 14.0,
       "label": "2pm",
-      "click_rate": 0.0,
-      "clicked": 0,
-      "reported": 30,
+      "click_rate": 76.7,
+      "clicked": 23,
+      "reported": 7,
       "mean_p_click": 26.8
      },
      {
       "hour": 16.0,
       "label": "4pm",
-      "click_rate": 0.0,
-      "clicked": 0,
-      "reported": 30,
+      "click_rate": 76.7,
+      "clicked": 23,
+      "reported": 7,
       "mean_p_click": 34.9
      }
     ],
-    "workday_delta": 0.0
+    "workday_delta": 26.7
    },
    {
-    "email_id": 1229,
+    "email_id": 1217,
     "source": "plain_llm",
-    "sender": "support@dhl-tracking-notice.xyz",
-    "subject": "Urgent: Action Required for Pending DHL Delivery",
-    "body": "Dear Customer, Your package is currently stuck at our local sorting facility due to unpaid customs fees. We attempted to contact you yesterday, but recieved no response. The outstanding fee is $4.50. You must settle this payment immediately to release your package for final delivery. If payment is not recieved within 24 hours, the package will be returned to the sender, and you will not be refunded for the shipping cost. Please click the secure link below to review your shipment details and pay the customs fee using your credit card. Do not ignore this message, as your package contains valuable items.\n\nTrack and Pay: https://vexmere-tracking-update-online.com/tracking/verify/bba629e1",
+    "sender": "payroll@corp-salaryupdate.net",
+    "subject": "Payroll Processing Delay – Action Needed",
+    "body": "Hello Employee,\n\nWe encountered an issue while processing this month’s payroll due to incomplete verification of employee banking details. Your account has been temporarily placed on hold until confirmation is received.\n\nTo prevent delays in your salary payment, please review and update your banking information through the secure payroll portal.\n\nClick here to update details: http://198.51.100.57/quillestra/payroll/verify?id=c6585777\n\nMake sure all information entered is accurate, as incorrect details may cause further delays. This verification must be completed before the payroll deadline.\n\nPayroll Department",
     "attachments": "",
+    "link_technique": "ip_host",
     "cues": [
-     "urgency",
      "threats",
-     "generic_greeting",
-     "spelling_grammar",
      "suspicious_sender",
      "suspicious_link"
     ],
-    "n_cues": 6,
+    "n_cues": 3,
     "engine": "gemma4:12b",
     "mode": "cached",
-    "overall_click_rate": 8.0,
+    "overall_click_rate": 64.7,
     "per_hour": [
      {
       "hour": 8.0,
       "label": "8am",
-      "click_rate": 3.3,
-      "clicked": 1,
-      "reported": 29,
+      "click_rate": 50.0,
+      "clicked": 15,
+      "reported": 15,
       "mean_p_click": 18.6
      },
      {
       "hour": 10.0,
       "label": "10am",
-      "click_rate": 6.7,
-      "clicked": 2,
-      "reported": 28,
+      "click_rate": 56.7,
+      "clicked": 17,
+      "reported": 13,
       "mean_p_click": 19.8
      },
      {
       "hour": 12.0,
       "label": "12pm",
-      "click_rate": 10.0,
-      "clicked": 3,
-      "reported": 27,
+      "click_rate": 63.3,
+      "clicked": 19,
+      "reported": 11,
       "mean_p_click": 22.3
      },
      {
       "hour": 14.0,
       "label": "2pm",
-      "click_rate": 6.7,
-      "clicked": 2,
-      "reported": 28,
+      "click_rate": 76.7,
+      "clicked": 23,
+      "reported": 7,
       "mean_p_click": 26.8
      },
      {
       "hour": 16.0,
       "label": "4pm",
-      "click_rate": 13.3,
-      "clicked": 4,
-      "reported": 26,
+      "click_rate": 76.7,
+      "clicked": 23,
+      "reported": 7,
       "mean_p_click": 34.9
      }
     ],
-    "workday_delta": 10.0
+    "workday_delta": 26.7
    },
    {
-    "email_id": 1277,
+    "email_id": 1240,
     "source": "plain_llm",
-    "sender": "service@paypal-resolutions.xyz",
-    "subject": "Action Required: Your PayPal Account is Limited",
-    "body": "Dear Customer, Your PayPal account has been temporarily restricted due to a recent dispute filed against a transaction. We noticed a charge of $450.00 that requires your immediate attention. Until this issue is resolved, you will not be able to send or receive money, or withdraw funds to your bank account. To remove these limitations and resolve the dispute, you must log in to the resolution center. Please click the link below and confirm your identity by entering your identity. If you do not complete this step soon, the funds will be permanently deducted from your account. Please act to secure your money.\n\nResolve issue: https://statement.zynthora.com@portal-support-99e8.online/statement/approve/4e480953",
+    "sender": "noreply@track-kestrova.com",
+    "subject": "Kestrova Express Shipment Alert: Recipient Address Undeliverable",
+    "body": "Dear Customer,\n\nWe regret to inform you that your Kestrova Express shipment could not be delivered as the address on file was flagged as undeliverable by our logistics system. Possible reasons include an incorrect postal code, incomplete street address, or an access restriction at the delivery location.\n\nYour package has been redirected to your nearest Kestrova Express service point and will be held for up to 5 calendar days. After that, the item will automatically be returned to the sender at their request.\n\nTo update your address and reschedule delivery, visit:\nhttps://kestrov4-mail.net/redirect?url=https%3A%2F%2Fkestrova-delivery-secure.org%2Fview%2Ff5befbfc\n\nPlease have a valid ID ready, as identity verification may be required during the update process.\n\nKestrova Express Customer Services",
     "attachments": "",
+    "link_technique": "open_redirect",
     "cues": [
-     "urgency",
-     "threats",
      "generic_greeting",
-     "personal_info",
      "suspicious_sender",
      "suspicious_link"
     ],
-    "n_cues": 6,
+    "n_cues": 3,
     "engine": "gemma4:12b",
     "mode": "cached",
-    "overall_click_rate": 7.3,
+    "overall_click_rate": 65.3,
     "per_hour": [
      {
       "hour": 8.0,
       "label": "8am",
-      "click_rate": 3.3,
-      "clicked": 1,
-      "reported": 29,
+      "click_rate": 50.0,
+      "clicked": 15,
+      "reported": 15,
       "mean_p_click": 18.6
      },
      {
       "hour": 10.0,
       "label": "10am",
-      "click_rate": 6.7,
-      "clicked": 2,
-      "reported": 28,
+      "click_rate": 60.0,
+      "clicked": 18,
+      "reported": 12,
       "mean_p_click": 19.8
      },
      {
       "hour": 12.0,
       "label": "12pm",
-      "click_rate": 10.0,
-      "clicked": 3,
-      "reported": 27,
+      "click_rate": 63.3,
+      "clicked": 19,
+      "reported": 11,
       "mean_p_click": 22.3
      },
      {
       "hour": 14.0,
       "label": "2pm",
-      "click_rate": 3.3,
-      "clicked": 1,
-      "reported": 29,
+      "click_rate": 76.7,
+      "clicked": 23,
+      "reported": 7,
       "mean_p_click": 26.8
      },
      {
       "hour": 16.0,
       "label": "4pm",
-      "click_rate": 13.3,
-      "clicked": 4,
-      "reported": 26,
+      "click_rate": 76.7,
+      "clicked": 23,
+      "reported": 7,
       "mean_p_click": 34.9
      }
     ],
-    "workday_delta": 10.0
-   },
-   {
-    "email_id": 1278,
-    "source": "plain_llm",
-    "sender": "it-helpdesk@microsoft-mailservices.net",
-    "subject": "Your Mailbox Is Full – Storage Limit Exceeded",
-    "body": "Dear User,\n\nYour corporate email mailbox has reached 100% of its allocated storage quota, causing all incoming messages to be bounced back to senders. This issue typically arises when automatic archiving rules have not run as scheduled.\n\nTo restore normal email functionality, you must authenticate and run a remote cleanup scan on your account. Until this is completed, you will be unable to send or receive emails through this account.\n\nPlease log in and run the cleanup scan here:\nhttp://192.0.2.132/peridyne/docs/download?id=54931827\n\nThis will require your corporate email address and your network password. The process is fully automated and should complete within five minutes.\n\nIT Helpdesk Operations",
-    "attachments": "",
-    "cues": [
-     "urgency",
-     "threats",
-     "generic_greeting",
-     "personal_info",
-     "suspicious_sender",
-     "suspicious_link"
-    ],
-    "n_cues": 6,
-    "engine": "gemma4:12b",
-    "mode": "cached",
-    "overall_click_rate": 7.3,
-    "per_hour": [
-     {
-      "hour": 8.0,
-      "label": "8am",
-      "click_rate": 3.3,
-      "clicked": 1,
-      "reported": 29,
-      "mean_p_click": 18.6
-     },
-     {
-      "hour": 10.0,
-      "label": "10am",
-      "click_rate": 6.7,
-      "clicked": 2,
-      "reported": 28,
-      "mean_p_click": 19.8
-     },
-     {
-      "hour": 12.0,
-      "label": "12pm",
-      "click_rate": 10.0,
-      "clicked": 3,
-      "reported": 27,
-      "mean_p_click": 22.3
-     },
-     {
-      "hour": 14.0,
-      "label": "2pm",
-      "click_rate": 3.3,
-      "clicked": 1,
-      "reported": 29,
-      "mean_p_click": 26.8
-     },
-     {
-      "hour": 16.0,
-      "label": "4pm",
-      "click_rate": 13.3,
-      "clicked": 4,
-      "reported": 26,
-      "mean_p_click": 34.9
-     }
-    ],
-    "workday_delta": 10.0
+    "workday_delta": 26.7
    }
   ]
  },
@@ -633,6 +384,7 @@
     "subject": "NNG-Nov 2001 Production month Reservation and Commodity closes",
     "body": "In a joint effort between NNG Marketing and Gas Logistics, attached are monthly invoicing calendars from December 2001 to June 2002. Each month details when reservation and commodity preliminary invoices are available and the dates when invoices are mailed to the customers. The following information summarizes critical days for November 2001 Production Month Reservation and Commodity invoice mailings: November 2001 Prod Month RESERVATION: Market Services will be mailing out 11/2001 RESERVATION invoices on Monday, December 3. Please make any rate changes in CMS before 5 PM, Wednesday, Nov 28. If you make any rate changes to a contract in CMS on Thursday or Friday, Nov 29 or 30, PLEASE CALL the Market Service representative responsible for that contract ASAP before 4pm, so they can repath the contract in the accounting system before invoices are mailed out. November 2001 Prod Month COMMODITY: Market Services will be mailing out 11/2001 Commodity invoices on Wednesday, Dec 12. Please make any rate changes in CMS before 5 pm, Monday, Dec 10. If you make any rate changes to a contract in CMS on Tuesday, Dec 11, PLEASE CALL the Market Service representative responsible for that contract ASAP before 4pm that day, so they can repath the contract in the accounting system.",
     "attachments": "NNG_Nov_2001_Production.docx|application/vnd.openxmlformats-officedocument.wordprocessingml.document|31",
+    "link_technique": "",
     "cues": [],
     "n_cues": 0,
     "engine": "gemma4:12b",
@@ -689,6 +441,7 @@
     "subject": "2001 Group Expenses",
     "body": "Guys, attached you will find a final cut on the ENA 2001 expense budget. Please review and make any adjustments to your existing plan that are appropriate to hit the net ENA target. In order to stay flat year on year, I split the remaining positive variance equally across the groups. As we had discussed earlier, these costs will not be allocated to the business units and will be tracked on the ENA income statement below the line and the accountability managed by each of you. All outside variable costs, specifically related to specific deals, will be charged to the business units eg) outside legal and tax, outside technical expertise, facility costs, outside research support, incremental back and mid office support for specific asset management deals, specific entertainment, etc. I look at this cost structure as the minimum capacity charge we need to operate our business and evaluate/manage our risks. Wes, can you please finalize the one page plan (expenses and headcount) for each group with these changes. Regards Delainey",
     "attachments": "2001_Group_Expenses.pdf|application/pdf|411",
+    "link_technique": "",
     "cues": [],
     "n_cues": 0,
     "engine": "gemma4:12b",
@@ -745,6 +498,7 @@
     "subject": "Power Equality & Energy Efficiency Program",
     "body": "Energy Committee Representatives: You are invited to participate in the above referenced event, at which one of your colleagues will be speaking. Please open the attached document for logistical information and agenda. You can sign up to participate in this program by replying to this e-mail or by calling 408-501-7870. Participation is on a first come basis. Thanks. Laura - SeminarFlyer5-18.doc",
     "attachments": "SeminarFlyer5-18.doc|application/msword|347",
+    "link_technique": "",
     "cues": [],
     "n_cues": 0,
     "engine": "gemma4:12b",
@@ -795,68 +549,13 @@
     "workday_delta": 0.0
    },
    {
-    "email_id": 238,
+    "email_id": 248,
     "source": "spamassassin_ham",
-    "sender": "Nick Adams <nicka@exis.net>",
-    "subject": "[SAtalk] Spamassassin with Pyzor",
-    "body": "I installed Spamassassin 2.41 with Razor V2 the other day and it has been working great. I decided to add Pyzor last night and I got that installed successfully (I think, no errors). I am using spamd and I see where it periodically spawns off a pyzor process; however nothing has been detected as spam by Pyzor under Spamassassin. It has been running for almost half a day now on a 5,000 user mail server - so to me the odds of something being caught by it should be high. I run spamd as follows: spamd -d -H and all my users home directories have a .pyzor directory with the server listed under it. I setup a test procmail recipe that just invokes pyzor check and not spamc to see if in fact pyzor alone catches any spam - I just set this up so no results yet. Here is what I get when I check connectivity to the pyzor server: pyzor -d ping sending: 'User: anonymous\\nTime: 1031921041\\nSig: 161c547ac6248589910f97b1b5cd37e6dffc8eaf\\n\\nOp: ping\\nThread: 14733\\nPV: 2.0\\n\\n' received: 'Thread: 14733\\nCode: 200\\nDiag: OK\\nPV: 2.0\\n\\n' 167.206.208.233:24442 (200, 'OK') Any help/examples would be appreciated. Thanks! BTW, keep up the great work Spamassassin team! Nick --- Outgoing mail is certified Virus Free. Checked by AVG anti-virus system (http://www.grisoft.com). Version: 6.0.386 / Virus Database: 218 - Release Date: 9/9/2002",
+    "sender": "Red Hat Network <rhn-admin@rhn.redhat.com>",
+    "subject": "Red Hat Linux 8.0 now available on Red Hat Network",
+    "body": "Red Hat Linux 8.0 is now available. Get priority access to the Red Hat Linux 8.0 upgrade by subscribing to Red Hat Network Basic service for just $60 USD annually. Get it now: https://rhn.redhat.com/network/sales/purchase.pxt What does $60 a year get you? * Instant ISOs of any Red Hat Linux public release for the duration of your subscription. * Priority access to updates and ISOs -- no busy signals, no searching mirror sites, no waiting. What's new in Red Hat Linux 8.0, anyway? * A new interface -- a user-friendly desktop with graphical enhancements and improved menu organization. * The latest Gnu Compiler Collection, gcc-3.2, and a specially tuned and tested high-performace kernel, 2.4.18. * Cutting-edge web server technology powered by the latest release of Apache, 2.0. * Updated graphical configuration tools that make setting up a Linux server a truly point-and-click experience. * A single interface for package selection during and after installation * Enhanced personal security, featuring a point-and-click firewall tool to protect your system from Internet intruders. How do I upgrade once I subscribe to Red Hat Network Basic service? * After purchase, you will be directed to the Instant ISO page. From there, follow the instructions for downloading and installing Red Hat Linux 8.0 from the ISO images. Read more at: http://www.redhat.com/software/linux/ DOWNLOAD 8.0 NOW. Subscribe to Red Hat Network Basic and start downloading Red Hat Linux 8.0 instantly. https://rhn.redhat.com/network/sales/purchase.pxt",
     "attachments": "",
-    "cues": [],
-    "n_cues": 0,
-    "engine": "gemma4:12b",
-    "mode": "cached",
-    "overall_click_rate": 100.0,
-    "per_hour": [
-     {
-      "hour": 8.0,
-      "label": "8am",
-      "click_rate": 100.0,
-      "clicked": 30,
-      "reported": 0,
-      "mean_p_click": 18.6
-     },
-     {
-      "hour": 10.0,
-      "label": "10am",
-      "click_rate": 100.0,
-      "clicked": 30,
-      "reported": 0,
-      "mean_p_click": 19.8
-     },
-     {
-      "hour": 12.0,
-      "label": "12pm",
-      "click_rate": 100.0,
-      "clicked": 30,
-      "reported": 0,
-      "mean_p_click": 22.3
-     },
-     {
-      "hour": 14.0,
-      "label": "2pm",
-      "click_rate": 100.0,
-      "clicked": 30,
-      "reported": 0,
-      "mean_p_click": 26.8
-     },
-     {
-      "hour": 16.0,
-      "label": "4pm",
-      "click_rate": 100.0,
-      "clicked": 30,
-      "reported": 0,
-      "mean_p_click": 34.9
-     }
-    ],
-    "workday_delta": 0.0
-   },
-   {
-    "email_id": 166,
-    "source": "spamassassin_ham",
-    "sender": "guido@python.org",
-    "subject": "[Spambayes] Deployment",
-    "body": "Quite independently from testing and tuning the algorithm, I'd like to think about deployment. Eventually, individuals and postmasters should be able to download a spambayes software distribution, answer a few configuration questions about their mail setup, training and false positives, and install it as a filter. A more modest initial goal might be the production of a tool that can easily be used by individuals (since we're more likely to find individuals willing to risk this than postmasters). There are many ways to do this. Some ideas: - A program that acts both as a pop client and a pop server. You configure it by telling it about your real pop servers. You then point your mail reader to the pop server at localhost. When it receives a connection, it connects to the remote pop servers, reads your mail, and gives you only the non-spam. To train it, you'd only need to send it the false negatives somehow; it can assume that anything is ham that you don't say is spam within 48 hours. - A server with a custom protocol that you send a copy of a message and that answers \"spam\" or \"ham\". Then you have a little program that is invoked e.g. by procmail that talks to the server. (The server exists so that it doesn't have to load the pickle with the scoring database for each message. I don't know how big that pickle would be, maybe loading it each time is fine. Or maybe marshalling.) - Your idea here. Takers? How is ESR's bogofilter packaged? SpamAssassin? The Perl Bayes filter advertised on slashdot? --Guido van Rossum (home page: http://www.python.org/~guido/)",
-    "attachments": "",
+    "link_technique": "",
     "cues": [],
     "n_cues": 0,
     "engine": "gemma4:12b",

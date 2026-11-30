@@ -115,9 +115,9 @@ around it — stated directly in the code comments, not hidden.
    morning-dip artifact that total fatigue (which includes the static sleep term)
    would introduce.
 
-**Current measured size of the effect (say this if asked for a number):** +3.3
-percentage points, 8am→4pm, averaged over all 30 agents, positive for 28 of 30
-(v3 run, showcase/index.html section 03; v2 was +3.6, 29/30). With drift K=3 it
+**Current measured size of the effect (say this if asked for a number):** +3.4
+percentage points, 8am→4pm (60.7% → 64.1%), averaged over all 30 agents, positive for 30 of 30
+(v3.1 run, showcase/index.html section 03; v3.0 was +3.3, 28/30; v2 was +3.6, 30/30). With drift K=3 it
 rises to +21 points, so the effect is mostly the threshold-drift constant K. This is **smaller than an earlier reported
 effect**; the earlier, larger effect traced to a roster bug (threshold/perceived-
 vulnerability values were inverted in one run) — see the honest framing already on
@@ -249,20 +249,23 @@ have been labeled phishing at all (see notebook `07_vtriad_validity_fix.ipynb`).
 v3, `scripts/rewrite_links_v3.py` replaced each phishing email's placeholder link with
 a look-alike URL using one of 11 documented techniques: typosquat, combosquat,
 brand-as-subdomain, abused TLD, `@` userinfo, `https-` decoy, padded URL, bare IP,
-look-alike shortener, hyphenated trust words, open redirect. Safety:
-- every brand is **invented** (corvane, halvorix, ...), never a real company or a typo of one;
-- `scripts/validate_dataset.py --dns` confirmed **none of the 773 hosts resolve**;
+look-alike shortener, hyphenated trust words, open redirect. In v3.1 every synthetic host
+uses an ordinary .com/.net/.org/.co domain (the abused-TLD technique became a `.co`
+look-alike of `.com`), so the extractor judges domain structure, not an exotic TLD. Safety:
+- no host names a real company or a typo of one; nine techniques use **invented** brands (corvane, halvorix, ...) or misspellings of them, and two (144 emails) use generic words only;
+- `scripts/validate_dataset.py --dns` found that **none of the 697 hosts resolved when checked** (Nov 2026; not the same as unregistered: three invented short-link names that did resolve were replaced, and anyone could register one later, which is why the showcase shows every link as plain text);
 - IP links use only RFC 5737 documentation ranges;
 - no real shortener is used, since a random bit.ly code could resolve.
 
-The technique is assigned by hash of the email id, **independent of source**
-(chi-square p = 0.03 > 0.01), so links don't differ systematically between sources.
+The technique is assigned by a hash of the email id that never reads the source. The
+realised mix is not perfectly balanced (chi-square 75.3, dof 60, p = 0.087).
 Benign emails keep their own original links.
 
 **The honest caveat (say it before they do):** only phishing emails got synthetic
-links, so `suspicious_link` fires on **100% of phishing** and 2–13% of benign emails.
-It separates phishing from benign by construction and **does not rank sources**:
-every phishing source gets it equally, so the ranking comes from the other nine cues.
+links, so `suspicious_link` fires on **57–100% of phishing per source** and 2–13% of benign
+emails. It separates phishing from benign largely by construction. It does affect the ranking
+where sources differ in how many emails carry a link at all: in v3.1, 61 reply-only scams (39
+of them 419) have none, which is why nigerian_fraud moved from 7th to 6th.
 The same design choice existed in v2 (`example.com` placeholders on phishing only).
 
 **Attachments:** a new `attachments` column holds **metadata only**
@@ -274,9 +277,12 @@ says it carries a file:
 
 `suspicious_attachment` fired on 100% of the phishing attachments and 0% of the benign ones.
 
-**If asked "did changing the links change the ranking":** no. V-Triad stayed 2nd of 7
-and CEAS-08 1st, in the main run and all 7 robustness configurations. CEAS-08 is top
-in 99.6% of email-level bootstrap resamples (`results/v3_comparison.md`). Earlier, the
+**If asked "did changing the links change the ranking":** partly. Against v2 the top four
+held and multi_llm and nigerian_fraud swapped 5th and 6th. The v3.1 clean-up (links placed
+where the email asks for the click instead of an appended sentence, doubled bodies collapsed,
+ordinary-TLD domains) kept the top five and swapped nigerian_fraud and plain_llm (6th/7th).
+V-Triad stayed 2nd of 7 and CEAS-08 1st, in the main run and all 7 robustness configurations.
+CEAS-08 is top in 99.8% of email-level bootstrap resamples (`results/v3_comparison.md`). Earlier, the
 `.test` → `example.com` change was checked with a decomposition run
 (`results/decomposition_v2.csv`). That one found the corpus fix, not the population
 choice, drove V-Triad's rank between those two versions.
@@ -293,11 +299,12 @@ live network calls can and can't apply. Its rules are applied in v3 as sub-rules
 ## 7. "What's the actual headline number, and what can't you claim from it?"
 
 **A:** Persuasion-guided AI phishing (hybrid_vtriad) ranks **second of seven**
-sources by simulated click rate (86.1%, 95% CI 80.3–91.5 by email-level bootstrap),
-behind the strongest real-phishing source (ceas08, 94.4%) and ahead of naive/multi-model
-AI phishing (v3 run; showcase/index.html section 01, 08; Spearman cues↔click −1.00).
+sources by simulated click rate (87.6%, 95% CI 82.4–92.6 by email-level bootstrap),
+behind the strongest real-phishing source (ceas08, 95.8%) and ahead of naive/multi-model
+AI phishing (v3.1 run; showcase/index.html section 01, 08; Spearman cues↔click −0.96).
+Phish Bowl (83.7%, CI 76.8–90.3) overlaps V-Triad, so say "second in this run", not a clear gap.
 **What this is not:** a claim that AI phishing beats ALL real phishing, or that
-the absolute click rates (24–94%) predict real-world click rates — Verizon's DBIR
+the absolute click rates (27–96%) predict real-world click rates — Verizon's DBIR
 reports a ~1.4% real-world median; these numbers are an artifact of this model's own
 parameterization, not a field prediction. Read the rank order, not the percentages
 — this caveat is stated directly on the showcase (section 08, "How to read these
@@ -314,7 +321,7 @@ numbers") specifically so it isn't a surprise when the panel pushes on it.
 - The V-Triad emails were not regenerated in v3; their generation prompt mislabels the
   framework as visceral/tribal/danger (the real V-Triad is Vishwanath's
   credibility/compatibility/customizability). Disclosed in DATA_PROVENANCE.md.
-- The workday/fatigue effect (+3.3 pts in v3, +3.6 in v2) is **smaller** than an earlier internal
+- The workday/fatigue effect (+3.4 pts in v3.1, +3.3 in v3.0, +3.6 in v2) is **smaller** than an earlier internal
   version of this result; the larger effect traced to a roster bug, not a genuine
   finding — already corrected, see Q2/Q4.
 - Cue extraction coverage on the highlighted-email showcase view is **partial**

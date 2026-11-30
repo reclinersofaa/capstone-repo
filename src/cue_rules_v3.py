@@ -15,7 +15,7 @@ only. No label, source, or technique column is ever formatted into it.
 import hashlib
 import re
 
-PROMPT_VERSION = "v3.0"
+PROMPT_VERSION = "v3.1"  # v3.1: ".invalid" dropped from the neutral placeholder-domain list (rule 8)
 
 VALID_CUES_V3 = [
     "urgency", "threats", "generic_greeting", "spelling_grammar", "emotional_appeal",
@@ -73,7 +73,7 @@ Return ONLY a valid JSON array using cue names from this exact list:
    g) HOMOGLYPH / PUNYCODE: mixed-script characters or an "xn--" domain.
    h) RANDOM / HIGH-ENTROPY domain: no recognisable word, digit-letter noise (xk7f9z.com, qwxrty82nf.org), or an unrelated throwaway domain sending institutional mail.
    i) SIGNATURE MISMATCH: the signature/footer claims a different organisation than the sender domain.
-   DO NOT FLAG: a fictional company domain that impersonates nobody (dataflow.io, acme-corp.com); a legitimate organisation's own domain or subdomain; a personal free-mail address with no institutional claim; reserved or anonymised placeholder domains (.test, .example, example.com, .invalid) on their own; a missing sender.
+   DO NOT FLAG: a fictional company domain that impersonates nobody (dataflow.io, acme-corp.com); a legitimate organisation's own domain or subdomain; a personal free-mail address with no institutional claim; reserved or anonymised placeholder domains (.test, .example, example.com) on their own; a missing sender.
    MISSING SENDER: if From is "(sender not recorded)", the address was not captured by the dataset — it is NOT a blank or hidden sender. suspicious_sender MUST NOT be flagged for such an email, by any sub-rule (there is no address to compare against).
 
 9. suspicious_link: any URL (in the URLs list or the body) matches one of these. Any one sub-rule is enough.

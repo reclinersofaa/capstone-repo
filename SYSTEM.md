@@ -58,6 +58,9 @@ data/processed/master_emails_v2.csv
       │
       ▼  scripts/rewrite_links_v3.py  + src/synthetic_iocs.py   (deterministic)
   PHISHING rows: example.com placeholder -> fictional suspicious URL (11 techniques, by hash(email_id))
+  PHISHING rows (v3.1): appended "You can review the details here" link moved to where the email asks
+    for the click (or dropped for reply-only scams); doubled bodies collapsed; BRAND_FIXES (1240, 1293)
+  Synthetic links (v3.1): standard TLDs only (.com/.net/.org/.co), invented names; validate --dns checks none resolve
   ALL rows: `attachments` metadata (name|mime|size_kb) only where the body says it carries a file
   audit cols link_technique / attachment_technique (never read by extractor or decision loop)
       → data/processed/master_emails_v3.csv
