@@ -1,5 +1,12 @@
 # Project Report — AI Phishing Simulation via Hybrid Agent-Based Modelling
 
+> **SUPERSEDED — this is the Phase-1 report, found stale during an audit on
+> 2026-10-09.** It describes the 250-email v1 corpus and the pre-redesign cognitive
+> model. For the current 1,595-email corpus, the v2 cognitive model, and the current
+> headline numbers, see `README.md`, `SYSTEM.md`, and
+> `notebooks/06_agent_simulation_v2.ipynb` instead. Kept here as the historical
+> Phase-1 record, same treatment `ARCHITECTURE.md` gives its own v1 section.
+
 **Team:** Adithya Kallaje, B. Thanav Reddy, Dattatreya K A, Krishna Venkatesh
 **Guide:** Dr. Sapna V M | **Project ID:** PW26_SVM_01
 

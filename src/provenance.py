@@ -24,7 +24,7 @@ from pathlib import Path
 
 import pandas as pd
 
-MASTER = Path("data/processed/master_emails_v2.csv")
+MASTER = Path("data/processed/master_emails_v3.csv")  # v3: synthetic links + attachment metadata
 OUT_MD = Path("DATA_PROVENANCE.md")
 OUT_JSON = Path("data/processed/sources_manifest.json")
 OUT_PNG = Path("results/v2_dataset_composition.png")
@@ -73,13 +73,13 @@ SOURCE_REGISTRY = {
         "url": "n/a (generated in-project)",
         "license": "Own work — CC-BY or project license", "license_status": "verified",
         "retrieved": "2026-07-16",
-        "cleaning": "V-Triad-guided prompts (visceral/tribal/danger); corporate tone, minimal overt cues; fictional entities only",
+        "cleaning": "V-Triad-guided prompts; corporate tone, minimal overt cues; fictional entities only. NOTE: the V-Triad is Vishwanath's credibility/compatibility/customizability framework (MIT Press 2022); the generation prompt text mislabels it as visceral/tribal/danger. These emails were NOT regenerated in v3 (links only), so that wording is a documented limitation of this source.",
         "citation": "This project — synthetic V-Triad phishing (no public V-Triad corpus exists).",
     },
-    # ---- planned additions (from the dataset-expansion research) ----
+    # ---- expanded in the dataset-expansion pass (all now ingested; see DATA_PROVENANCE.md "transforms" section) ----
     "nazario": {
         "display_name": "Nazario Phishing Corpus", "kind": "real_phishing", "actual_class": 1,
-        "status": "planned", "origin": "J. Nazario in-the-wild phishing collection",
+        "status": "in_dataset", "origin": "J. Nazario in-the-wild phishing collection",
         "access": "kaggle_csv", "url": "https://monkey.org/~jose/phishing/",
         "mirror": "kaggle:naserabdullahalam/phishing-email-dataset (Nazario.csv)",
         "license": "Academic-use collection — cite original, verify redistribution",
@@ -89,7 +89,7 @@ SOURCE_REGISTRY = {
     },
     "ceas08": {
         "display_name": "CEAS 2008 Live Spam Challenge (phishing subset)", "kind": "real_phishing",
-        "actual_class": 1, "status": "planned", "origin": "CEAS 2008 conference corpus",
+        "actual_class": 1, "status": "in_dataset", "origin": "CEAS 2008 conference corpus",
         "access": "kaggle_csv", "url": "https://www.kaggle.com/datasets/naserabdullahalam/phishing-email-dataset",
         "mirror": "kaggle:naserabdullahalam/phishing-email-dataset (CEAS_08.csv)",
         "license": "Merged Kaggle listing unclear — cite original CEAS-08 source",
@@ -99,7 +99,7 @@ SOURCE_REGISTRY = {
     },
     "nigerian_fraud": {
         "display_name": "Nigerian / 419 Fraudulent Email Corpus", "kind": "real_phishing",
-        "actual_class": 1, "status": "planned", "origin": "Advance-fee (419) fraud email collection",
+        "actual_class": 1, "status": "in_dataset", "origin": "Advance-fee (419) fraud email collection",
         "access": "kaggle_csv", "url": "https://www.kaggle.com/datasets/rtatman/fraudulent-email-corpus",
         "mirror": "kaggle:naserabdullahalam/phishing-email-dataset (Nigerian_Fraud.csv)",
         "license": "Public-domain-style academic corpus — verify", "license_status": "verify",
@@ -108,7 +108,7 @@ SOURCE_REGISTRY = {
     },
     "enron_clean": {
         "display_name": "Enron emails (pre-cleaned)", "kind": "benign", "actual_class": 0,
-        "status": "planned", "origin": "CMU/FERC Enron corpus, parsed",
+        "status": "in_dataset", "origin": "CMU/FERC Enron corpus, parsed",
         "access": "huggingface", "url": "https://huggingface.co/datasets/corbt/enron-emails",
         "license": "Enron corpus is public (CMU/FERC); HF card omits explicit license — cite, do not re-host",
         "license_status": "verify", "retrieved": "2026-07-16",
@@ -179,26 +179,37 @@ _CLASS_NAME = {0: "benign", 1: "phishing"}
 PIPELINE_MODELS = {
     "cue_extraction": {
         "model": "gemma4:12b (Ollama, local — RTX 4060 Ti 16GB)",
-        "why": "reproducible (open weights, runs offline), no rate limits, ~0.55s/email; "
-               "the whole 1,595-email corpus is extracted by ONE model in ~13 min",
-        "note": "REPLICATION: llama-4-scout-17b (Groq) independently produces the same "
-                "source ranking — V-Triad lowest cues / highest clicks — so the headline "
-                "result is not an artifact of one extractor. Scout's cues are retained in "
+        "why": "reproducible (open weights, runs offline), no rate limits. v3: one email per call "
+               "with the 10-cue rules (src/cue_rules_v3.py), num_ctx=8192, ~1s/email via Ollama's "
+               "prompt-prefix cache; the whole 1,595-email corpus in ~27 min. Cache: "
+               "data/cue_cache_v3/gemma4-12b/, keyed on subject+sender+body+URLs+attachments+prompt version",
+        "note": "REPLICATION (pending re-verification): llama-4-scout-17b (Groq) independently "
+                "produced the same source ranking on the PRE-FIX corpus. That check has not "
+                "been re-run since the Sept 2026 hybrid_vtriad validity fix (see "
+                "notebooks/07_vtriad_validity_fix.ipynb) — treat cross-extractor replication "
+                "as stale, not confirmed, until it is. Scout's cues are retained in "
                 "data/cue_cache_v2/groq-scout/ for comparison. Cache is scoped per model: "
                 "cue counts from different extractors are NOT comparable and must never be "
-                "mixed within one corpus. Rejected: llama-3.1-8b (over-flags benign, ~1.7 "
-                "cues vs ~0.0); llama-3.3-70b (free daily cap 429s mid-corpus); "
-                "gpt-oss-120b / zai-glm-4.7 (reasoning-only, return no content field).",
-        "batching": "8 emails/call, per-email fallback on malformed batch response "
-                    "(fell back on 13 batches of ~200 — model returned 7 arrays for 8 emails)",
+                "mixed within one corpus. Rejected for extraction: llama-3.1-8b (over-flags "
+                "benign, ~1.7 cues vs ~0.0); llama-3.3-70b (free daily cap 429s mid-corpus, "
+                "since retired by Groq entirely); gpt-oss-120b / zai-glm-4.7 / qwen3 base "
+                "(reasoning-only, return no content field).",
+        "batching": "v2: 8 emails/call with per-email fallback. v3: NO batching — the ~3.5k-token "
+                    "rule block would overflow the context and Ollama silently drops the oldest "
+                    "tokens (the instructions)",
         "gotcha": "Reasoning models REQUIRE 'think': False. Without it Ollama spends the whole "
                   "num_predict budget on hidden reasoning, strips it from 'response', and "
                   "returns an empty string — indistinguishable from 'no cues found'.",
     },
     "synthetic_generation": {
-        "model": "llama-3.3-70b-versatile (Groq)",
-        "why": "best writing quality; only ~24 calls needed, so the small daily cap is not binding",
-        "note": "used ONLY for plain_llm / hybrid_vtriad generation. Fictional entities only.",
+        "model": "qwen/qwen3.8-27b (Groq)",
+        "why": "best writing quality; only ~24 calls needed at batch_size=4, well under the "
+               "model's 1000 output-tokens-per-minute cap",
+        "note": "used ONLY for plain_llm / hybrid_vtriad generation. Fictional entities only. "
+                "Prior model llama-3.3-70b-versatile was retired by Groq (Sept 2026, confirmed "
+                "via a live 404) and replaced; groq/compound-mini and gpt-oss-120b were tried "
+                "first and refuse the phishing-generation prompt outright, even under an "
+                "academic-research framing.",
     },
 }
 
@@ -281,6 +292,50 @@ def write_datasheet(manifest: dict, out: Path = OUT_MD):
         if mm.get("batching"):
             L.append(f"- Batching: {mm['batching']}")
         L.append(f"- Note: {mm['note']}\n")
+
+    L.append("\n## Corpus transforms applied after ingestion\n")
+    L.append("- **Inert links on every phishing item (Oct 2026).** Each phishing body's URLs were replaced "
+             "with a subdomain of the reserved `example.com` domain (RFC 2606) as a portal-style address, and phishing bodies without a URL "
+             "received one. The original source links were usually obviously suspicious or shortened, so "
+             "link quality varied by source. Normalizing it removes that as a confound between sources; "
+             "the cue counts reflect wording, not link quality. Benign rows are unchanged. The pre-transform "
+             "corpus is kept as `master_emails_v2.csv.bak_pre_links`.")
+    L.append("- **v3: fictional suspicious links + attachment metadata (Nov 2026).** "
+             "`scripts/rewrite_links_v3.py` (deterministic, byte-identical on re-run) replaces each "
+             "`example.com` placeholder in PHISHING bodies with a fictional suspicious URL using one of "
+             "11 techniques (typosquat, combosquat, brand-as-subdomain, abused TLD, `@` userinfo, "
+             "https-decoy, padded, bare RFC 5737 IP, look-alike shortener, hyphenated trust words, open "
+             "redirect), assigned by a hash of email_id that never reads source. The realised mix is not perfectly "
+             "balanced across sources (chi-square 75.3, dof 60, p = 0.087, v3.1). "
+             "No host names a real company; nine techniques use invented brands or misspellings of them and two "
+             "(hyphen_trust, fake_shortener; 144 emails) use generic words only. A new `attachments` column holds "
+             "METADATA ONLY (`name|mime|size_kb`; no file exists) for emails whose body says it carries an "
+             "attachment: 77 phishing rows get a weaponised, contextually-named file (double extension, "
+             "macro-enabled, archive, disk image, HTML, shortcut/script) and 22 BENIGN rows get an "
+             "ordinary document named from the body or subject (benign body text unchanged). Subjects, "
+             "senders, ids, sources and labels are unchanged; `scripts/validate_dataset.py` enforces all "
+             "of this. Audit columns `link_technique` / `attachment_technique` never reach the extractor "
+             "or the decision loop. CAVEAT: only phishing rows carry synthetic look-alike links, so "
+             "`suspicious_link` separates the classes largely by construction.")
+    L.append("- **v3.1: presentation and safety fixes (Nov 2026).** Each removes a non-content difference "
+             "between sources. (1) The Oct 2026 step had given 391 link-less phishing emails a trailing "
+             "\"You can review the details here: <url>\" sentence, a visible pipeline artefact. The link now "
+             "goes where the email asks for the click (after button or anchor text, else after the first "
+             "action sentence, else on its own line); 61 reply-based scams (mostly 419) that ask for no "
+             "click lose the link and read as archived. (2) 43 phishing bodies that were the same text twice "
+             "(HTML and plain-text parts flattened together; 42 Nazario) keep one copy. (3) Synthetic links use "
+             "standard TLDs only (.com/.net/.org/.co) so the extractor judges domain structure rather than an "
+             "exotic TLD; the abused-TLD technique became `cctld_lookalike` (brand on .co). Every synthetic host "
+             "was checked not to resolve (validate_dataset.py --dns); three short-link names that did resolve "
+             "were replaced. Benign rows remain byte-identical to v2. (4) Two AI-generated emails that "
+             "impersonated real brands (1240 DHL, 1293 DocuSign) use fictional names (Kestrova Express, "
+             "Quillestra Sign) in subject, sender, body and link; 61 other AI-generated emails still name real "
+             "brands as generated. The extractor prompt dropped `.invalid` from its neutral-placeholder list "
+             "(PROMPT_VERSION v3.1), and the whole corpus was re-extracted and re-simulated.")
+    L.append("- **Simulated workforce.** The 30 simulated employees are six departments of five each, with fixed "
+             "scenario baselines (`src/scenarios.py`). These are modelling assumptions, not measured data. "
+             "Randomness is confined to the per-cue decision loop and is varied across seeds in the robustness "
+             "analysis.\n")
 
     L.append("\n## Publication policy\n")
     L.append("- **Ship loader code + DOIs/URLs, not re-hosted corpora.** This repo's `src/dataset_v2.py` "

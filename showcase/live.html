@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Phishing Scorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,wght@0,500;0,700;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff; --surface:#f6f5f2; --ink:#161513; --muted:#5b5750; --faint:#8a857c;
+    --line:#e4e1da; --accent:#c8553d; --accent-ink:#8c3a28; --accent-wash:#fbeae6;
+    --good:#2f6f4e; --good-wash:#e8f3ec;
+    --font-display:'Newsreader', Georgia, serif; --font-body:'Inter', system-ui, sans-serif; --font-mono:'JetBrains Mono', monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#15140f; --surface:#1d1c17; --ink:#efece4; --muted:#a39d92; --faint:#79736a;
+      --line:#34322a; --accent:#e8806a; --accent-ink:#f3a894; --accent-wash:#2e201b;
+      --good:#6cc99a; --good-wash:#16261e;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#15140f; --surface:#1d1c17; --ink:#efece4; --muted:#a39d92; --faint:#79736a;
+    --line:#34322a; --accent:#e8806a; --accent-ink:#f3a894; --accent-wash:#2e201b;
+    --good:#6cc99a; --good-wash:#16261e;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font-body); line-height:1.5}
+  .wrap{max-width:1040px; margin:0 auto; padding:28px 20px 64px}
+  .demo-nav{display:flex; gap:4px; flex-wrap:wrap; padding:14px 20px; border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--bg); z-index:5}
+  .demo-nav a{font-family:var(--font-mono); font-size:12px; text-decoration:none; color:var(--muted); padding:7px 12px; border-radius:999px}
+  .demo-nav a.active, .demo-nav a:hover{background:var(--accent-wash); color:var(--accent-ink)}
+  .eyebrow{font-family:var(--font-mono); font-size:12px; color:var(--muted); display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:10px}
+  .dot{width:4px; height:4px; border-radius:50%; background:var(--faint)}
+  h1{font-family:var(--font-display); font-weight:700; font-size:2.3rem; margin:0 0 10px; letter-spacing:-0.01em}
+  .dek{color:var(--muted); font-size:1.02rem; max-width:62ch; margin:0 0 22px}
+  .badge{display:inline-flex; align-items:center; gap:7px; font-family:var(--font-mono); font-size:11.5px; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:5px 11px; margin-bottom:22px}
+  .led{width:7px; height:7px; border-radius:50%; background:var(--faint)}
+  .led.ok{background:var(--good)}
+  .led.bad{background:var(--accent)}
+  hr{border:none; border-top:1px solid var(--line); margin:30px 0}
+  .sec-head{display:flex; gap:14px; align-items:baseline; margin-bottom:16px}
+  .sec-num{font-family:var(--font-mono); font-size:12px; color:var(--faint); padding-top:4px}
+  h2{font-family:var(--font-display); font-size:1.5rem; margin:0 0 4px}
+  .sec-note{color:var(--muted); font-size:.92rem; max-width:70ch; margin:0}
+  .card{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:20px}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px}
+  .chip-btn{font-family:var(--font-mono); font-size:12px; padding:7px 14px; border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:999px; cursor:pointer}
+  .chip-btn.on{background:var(--accent); border-color:var(--accent); color:#fff}
+  .counter{font-family:var(--font-mono); font-size:12px; color:var(--faint); margin:0 0 14px}
+  .mail-window{background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:14px}
+  .mw-subject{font-family:var(--font-display); font-size:1.15rem; font-weight:700; margin:0 0 12px; line-height:1.3}
+  .mw-headrow{display:flex; align-items:center; gap:10px; padding-bottom:10px; margin-bottom:12px; border-bottom:1px solid var(--line)}
+  .mw-avatar{width:34px; height:34px; border-radius:50%; background:var(--accent-wash); color:var(--accent-ink); display:flex; align-items:center; justify-content:center; font-weight:700; font-family:var(--font-mono); flex:none}
+  .mw-fromto{min-width:0; flex:1 1 auto}
+  .mw-from{font-weight:600; word-break:break-word}
+  .addr{color:var(--faint); font-weight:400; font-family:var(--font-mono); font-size:.85rem}
+  .mw-to{font-size:.78rem; color:var(--faint); margin-top:2px}
+  .mw-body{white-space:normal; font-size:.95rem; line-height:1.65}
+  .mw-body p{margin:0 0 .9em}
+  .mw-body p:last-child{margin-bottom:0}
+  .hl{border-radius:4px; padding:0 3px; cursor:help}
+  .c-urgency{background:#f6d7ae; color:#5a3c05}
+  .c-threats{background:#f3bcb6; color:#6e170a}
+  .c-generic_greeting{background:#d8d2c4; color:#39321c}
+  .c-spelling_grammar{background:#cfe0d6; color:#163926}
+  .c-emotional_appeal{background:#e6c9ea; color:#431a4b}
+  .c-too_good_true{background:#fbe39a; color:#5c4100}
+  .c-personal_info{background:#f6c0d4; color:#5e0f2e}
+  .c-suspicious_sender{background:#c3d9f0; color:#0d2c52}
+  .c-suspicious_link{background:#f2b8a8; color:#5c1a08}
+  .c-suspicious_attachment{background:#cfd8dc; color:#1c2a31}
+  .mw-att{display:flex; flex-wrap:wrap; gap:8px; margin:-4px 0 14px}
+  .mw-att:empty{display:none}
+  .mw-file{display:inline-flex; align-items:center; gap:6px; font-size:.84rem; padding:5px 10px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--ink); word-break:break-all}
+  .mw-file .sz{color:var(--faint); font-size:.78rem}
+  .mw-file.hl, .mw-file.hl.c-suspicious_attachment{background:#cfd8dc; border-color:#37474f; color:#1c2a31}
+  .mw-file.hl .sz{color:#37474f}
+  .legend{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px}
+  .chip{font-family:var(--font-mono); font-size:11.5px; padding:4px 10px; border-radius:999px}
+  .chip.nf{background:var(--line); color:var(--muted); border:1px dashed var(--faint)}
+  .verdict{font-weight:600; color:var(--accent-ink); margin-bottom:10px}
+  .two-col{display:flex; gap:18px; flex-wrap:wrap; margin-top:16px}
+  .two-col > *{flex:1 1 320px; min-width:0}
+  .scorebox{display:flex; align-items:baseline; gap:10px; margin-bottom:10px}
+  .big{font-family:var(--font-display); font-size:2.4rem; font-weight:700}
+  .kv{display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--line); font-size:.9rem}
+  .kv:last-child{border-bottom:none}
+  .kv .k{color:var(--muted)}
+  .note{font-size:.84rem; color:var(--muted); margin-top:12px}
+  svg{width:100%; height:auto; display:block}
+  .gridline{stroke:var(--line); stroke-width:1}
+  .tick{font-family:var(--font-mono); font-size:10px; fill:var(--faint)}
+  .pt-label{font-family:var(--font-mono); font-size:11px; fill:var(--ink)}
+  .axis-label{font-family:var(--font-mono); font-size:10px; fill:var(--faint); letter-spacing:.04em}
+  .f-accent{fill:var(--accent)}
+  textarea, input[type=text]{width:100%; font-family:var(--font-body); font-size:.92rem; background:var(--bg); color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:10px; margin-bottom:10px}
+  textarea{min-height:140px; resize:vertical}
+  label{font-family:var(--font-mono); font-size:11px; color:var(--muted); display:block; margin-bottom:4px}
+  .field{margin-bottom:12px}
+  .go-btn{font-family:var(--font-mono); font-size:12.5px; padding:9px 18px; border-radius:8px; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer}
+  .go-btn:disabled{opacity:.5; cursor:default}
+  .err{color:var(--accent-ink); font-size:.88rem}
+  footer{margin-top:40px; color:var(--faint); font-size:.82rem}
+</style>
+<link rel="stylesheet" href="mail_attachments.css">
+<script src="mail_attachments.js"></script>
+</head>
+<body>
+<nav class="demo-nav">
+  <a href="index.html">Results Summary</a>
+  <a href="report.html">Full Report</a>
+  <a href="quiz.html">Phishing Quiz</a>
+  <a href="emails.html">Phishing Emails</a>
+  <a href="live.html" class="active">Live Scorer</a>
+</nav>
+<div class="wrap">
+  <div class="eyebrow">
+    <span>PES UNIVERSITY</span><span class="dot"></span>
+    <span>CAPSTONE PW26_SVM_01</span>
+  </div>
+  <h1>Live phishing scorer.</h1>
+  <p class="dek">Cue extraction and the simulated workforce, running for real. Cycle a preloaded example for an instant result, or paste your own text to trigger a fresh extraction.</p>
+  <div class="badge"><span class="led" id="engine-led"></span><span id="engine-text">checking extractor...</span></div>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><div><h2>Try an example</h2><p class="sec-note">Each button cycles through real corpus emails, already extracted and simulated, so results show instantly with no model call. The examples are hand-picked as the clearest of each type, not a random sample. Cues are highlighted the same way as the full corpus view. These are academic research samples: every URL is an inert, non-clickable research artifact shown as plain text, and attachments are file names only. See the Phishing Emails page for where each email comes from.</p></div></div>
+    <div class="chips" id="cat-chips"></div>
+    <p class="counter" id="ex-counter">Loading...</p>
+    <div class="card">
+      <div class="mail-window">
+        <div class="verdict" id="ex-verdict"></div>
+        <div class="mw-subject" id="ex-subj"></div>
+        <div class="mw-headrow">
+          <div class="mw-avatar" id="ex-avatar"></div>
+          <div class="mw-fromto">
+            <div class="mw-from" id="ex-from"></div>
+            <div class="mw-to">to you</div>
+          </div>
+        </div>
+        <div class="mw-att" id="ex-att" aria-label="Attachments"></div>
+        <div class="mw-body" id="ex-body"></div>
+      </div>
+      <div class="legend" id="ex-legend"></div>
+      <div class="two-col">
+        <div>
+          <div class="scorebox"><span class="big" id="ex-rate">-</span></div>
+          <div class="kv"><span class="k">Click rate at 8am</span><span class="v" id="ex-8am">-</span></div>
+          <div class="kv"><span class="k">Click rate at 4pm</span><span class="v" id="ex-4pm">-</span></div>
+          <div class="kv"><span class="k">Workday fatigue effect</span><span class="v" id="ex-delta">-</span></div>
+          <p class="note">A relative, within-model susceptibility score (30 generic simulated agents), not a real-world click rate or the department-scenario numbers used elsewhere on this site. Fewer detectable cues means a higher score by construction.</p>
+        </div>
+        <figure style="margin:0"><svg id="ex-chart" viewBox="0 0 320 200" role="img" aria-label="Click rate by hour for the selected example"></svg></figure>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><div><h2>Paste your own</h2><p class="sec-note">Runs a fresh extraction through the local or hosted model (see the badge above) and the same scoring path as the examples.</p></div></div>
+    <div class="card">
+      <div class="field"><label for="in-sender">Sender</label><input type="text" id="in-sender" placeholder="billing@example.com"></div>
+      <div class="field"><label for="in-subject">Subject</label><input type="text" id="in-subject" placeholder="Action required: verify your account"></div>
+      <div class="field"><label for="in-att">Attachment filename (optional, text only &mdash; nothing is uploaded)</label><input type="text" id="in-att" placeholder="Invoice_2291.pdf.exe"></div>
+      <div class="field"><label for="in-body">Body</label><textarea id="in-body" placeholder="Paste or write an email body..."></textarea></div>
+      <button class="go-btn" id="score-btn">Score this email</button>
+      <div id="own-result" style="margin-top:18px"></div>
+    </div>
+  </section>
+
+  <footer>corpus 1,595 &middot; 10 sources &middot; extractor gemma4:12b (Ollama, local) or hosted fallback</footer>
+</div>
+
+<script>
+(function(){
+  var CUE = {
+    urgency:'pressure to act now', threats:'threatens a consequence', generic_greeting:'impersonal greeting',
+    spelling_grammar:'spelling or grammar problem', emotional_appeal:'emotional pull', too_good_true:'too-good-to-be-true offer',
+    personal_info:'asks for sensitive details', suspicious_sender:'sender looks mismatched', suspicious_link:'link looks suspicious',
+    suspicious_attachment:'attachment looks dangerous'
+  };
+  var PAT = {
+    urgency: /(act now|immediately|urgent(ly)?|today|within \d+ (hours?|days?)|as soon as possible|right away|expires?)/i,
+    threats: /(suspend\w*|closed|blocked|terminat\w*|legal action|penalt\w*|lose access|will be removed|disabled|consequences?)/i,
+    generic_greeting: /^(dear [^,.!?\n]{1,40}|hello [^,.!?\n]{1,40}|hi there|to whom it may concern)/im,
+    spelling_grammar: /\b(recieve\w*|verfy|acount|pls|dont|seperate|occured|untill|wich)\b/i,
+    emotional_appeal: /(congratulations|you('ve| have) been selected|urgent plea|please help|we are sorry|don'?t miss)/i,
+    too_good_true: /(free|prize|reward|bonus|guaranteed|winner|lottery|gift card)/i,
+    personal_info: /(password|credentials|verify your|bank (account|details)|social security|account details|confirm your (identity|details|login))/i
+  };
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  // Why a specific link / attachment was flagged, computed from the v3 cue rules
+  // (src/cue_rules_v3.py, sub-rules 9a-s and 10a-j), not a generic label. Every link and
+  // file in the corpus is synthetic and fictional: no host resolves, no file exists.
+  var SHORTENERS = ['bit.ly','tinyurl.com','t.co','goo.gl','ow.ly','buff.ly','is.gd','rb.gy'];
+  var ODD_TLDS = ['tk','ml','ga','cf','gq','xyz','top','click','link','online','site','info','biz','work','icu','cam','loan','win'];
+  var TRUST = ['secure','login','verify','account','update','portal','auth','service','center','support','online','access','review','verification'];
+  function linkReason(rawUrl, tech){
+    var host = '';
+    try { host = new URL(rawUrl).hostname.toLowerCase(); }
+    catch(e){ var m = /^https?:\/\/(?:[^\/\s@]*@)?([^\/\s?]+)/i.exec(rawUrl); host = m ? m[1].toLowerCase() : ''; }
+    host = host.split(':')[0];
+    var labels = host.split('.'), tld = labels[labels.length-1], reg = labels.slice(-2).join('.');
+    if (/^https?:\/\/[^\/\s]*@/i.test(rawUrl)) {
+      var shown = /^https?:\/\/([^\/\s@]*)@/i.exec(rawUrl)[1];
+      return 'the "@" trick: it looks like ' + shown + ', but browsers ignore everything before the @ and go to ' + host;
+    }
+    if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) return 'points at a bare IP address (' + host + ') instead of a named website';
+    if (SHORTENERS.indexOf(reg) >= 0 || /(lnk|shrt|tnyurl|bitlnk)/.test(labels[0]))
+      return 'a short-link address (' + host + ') that hides where it really goes';
+    var q = /[?&](url|redirect|return_to|next|continue)=([^&]+)/i.exec(rawUrl);
+    if (q) { var dest = decodeURIComponent(q[2]); var dh = (/^https?:\/\/([^\/]+)/i.exec(dest) || [,dest])[1];
+      return 'a redirect: the link starts at ' + host + ' but forwards you to ' + dh; }
+    if (/^https?-/.test(labels[labels.length-2] || ''))
+      return '"' + labels[labels.length-2].split('-')[0] + '" is part of the domain name itself (' + reg + '), not the secure protocol it imitates';
+    var dotcom = labels.indexOf('com');
+    if (dotcom >= 0 && dotcom < labels.length - 2)
+      return 'a brand name used as decoration: "' + labels.slice(0, dotcom+1).join('.') + '" sits in front of the real domain, ' + reg;
+    if (rawUrl.length > 75) return 'a padded, ' + rawUrl.length + '-character address that pushes the real domain out of view';
+    if (tech === 'typosquat') return 'look-alike spelling: "' + (labels[labels.length-2] || '').split('-')[0] + '" is a misspelling of a company name';
+    if (tld === 'co' && labels.length === 2) return 'ends in .co, a look-alike of .com: ' + reg + ' is not the real company site';
+    if (ODD_TLDS.indexOf(tld) >= 0) return 'uses a cheap, frequently-abused top-level domain (.' + tld + ')';
+    var words = (labels[labels.length-2] || '').split('-');
+    if (/[a-z][0-9][a-z]|[0-9][a-z]{2}|[a-z]{2}[0-9]\b/.test(words[0])) return 'look-alike spelling: "' + words[0] + '" swaps a letter for a digit';
+    var nTrust = words.filter(function(w){ return TRUST.indexOf(w) >= 0; }).length;
+    if (nTrust >= 2 && words.length >= 3 && TRUST.indexOf(words[0]) >= 0) return 'a domain stitched together from trust words (' + reg + '), not any real organisation\'s site';
+    if (nTrust >= 1 && words.length >= 3) return 'a company name bolted onto trust words (' + reg + ') -- a look-alike domain, not the company\'s own';
+    if (words.length >= 2) return 'a name joined with hyphenated service words (' + reg + '), a domain the organisation would not use -- possibly a misspelling';
+    return 'domain does not match the email\'s claimed sender or topic';
+  }
+  function attParse(s){
+    return String(s || '').split(';').filter(Boolean).map(function(x){ var p = x.split('|'); return {name:p[0], mime:p[1]||'', kb:p[2]||''}; });
+  }
+  function attReason(a){
+    var n = a.name.toLowerCase(), parts = n.split('.'), ext = parts[parts.length-1], prev = parts.length > 2 ? parts[parts.length-2] : '';
+    var EXEC = ['exe','scr','com','pif','bat','cmd','msi','js','jse','vbs','wsf','hta','ps1','jar','lnk'];
+    if (EXEC.indexOf(ext) >= 0 && ['pdf','doc','docx','xls','xlsx','txt','jpg','png'].indexOf(prev) >= 0)
+      return 'double extension: it looks like a .' + prev + ' but is really a .' + ext + ' program';
+    if (EXEC.indexOf(ext) >= 0) return '.' + ext + ' is a program or script, not a document';
+    if (['docm','xlsm','pptm','dotm','xlam'].indexOf(ext) >= 0) return '.' + ext + ' is a macro-enabled Office file that can run code';
+    if (['iso','img','vhd','vhdx'].indexOf(ext) >= 0) return '.' + ext + ' is a disk image, used to slip past download protections';
+    if (['html','htm','shtml','svg'].indexOf(ext) >= 0) return 'an attached web page (.' + ext + ') that can host a fake sign-in form';
+    if (['zip','rar','7z','gz','cab'].indexOf(ext) >= 0) return 'an archive (.' + ext + ') where a document would be expected, hiding what is inside';
+    return 'file type does not fit what the email says it is';
+  }
+  function attHtml(s, flagged){
+    return window.MailAtt.html(s, {flagged: flagged, reason: attReason});
+  }
+  // Purely visual: breaks a wall-of-text body into paragraphs at sentence boundaries
+  // (every 2nd sentence). Safe on already-escaped/highlighted HTML -- no cue label
+  // or highlight markup contains ". " followed by a capital letter.
+  function paragraphize(html){
+    var n = 0;
+    return '<p>' + html.replace(/([.!?])\s+(?=[A-Z])/g, function(m, p){
+      n++;
+      return (n % 2 === 0) ? p + '</p><p>' : p + ' ';
+    }) + '</p>';
+  }
+
+  function bodyHtml(text, cues, tech){
+    text = String(text || ''); var spans = [];
+    (cues || []).forEach(function(c){
+      if (c === 'suspicious_link'){
+        var re = /https?:\/\/[^\s<>"']+/gi, u;
+        while ((u = re.exec(text))) spans.push({s:u.index, e:u.index + u[0].length, c:c, r: linkReason(u[0], tech)});
+        return;
+      }
+      var m = PAT[c] && PAT[c].exec(text);
+      if (m) spans.push({s:m.index, e:m.index + m[0].length, c:c});
+    });
+    spans.sort(function(a,b){ return a.s - b.s; });
+    var out = '', pos = 0, used = [], linkReasons = [];
+    spans.forEach(function(sp){
+      if (sp.s < pos) return;
+      var title = sp.r ? (CUE[sp.c] + ': ' + sp.r) : CUE[sp.c];
+      out += esc(text.slice(pos, sp.s)) + '<span class="hl c-' + sp.c + '" title="' + esc(title) + '">' +
+             esc(text.slice(sp.s, sp.e)) + '</span>';
+      pos = sp.e; used.push(sp.c);
+      if (sp.r) linkReasons.push(sp.r);
+    });
+    out += esc(text.slice(pos));
+    return {html: paragraphize(out), used: used, linkReasons: linkReasons};
+  }
+
+  function renderMail(prefix, sender, subject, body, cues, attachments, tech){
+    var b = bodyHtml(body, cues, tech);
+    var attFlag = (cues || []).indexOf('suspicious_attachment') >= 0;
+    if ($(prefix + '-att')) $(prefix + '-att').innerHTML = attHtml(attachments, attFlag);
+    var addr = String(sender || '');
+    var m = /^\s*"?([^"<]*?)"?\s*<([^>]+)>/.exec(addr);
+    var name = m ? m[1].trim() : (addr.split('@')[0] || 'Sender');
+    var mail = m ? m[2] : addr;
+    var senderHl = (cues || []).indexOf('suspicious_sender') >= 0;
+    $(prefix + '-avatar').textContent = (name.charAt(0) || '?').toUpperCase();
+    $(prefix + '-from').innerHTML = (senderHl
+        ? '<span class="hl c-suspicious_sender" title="' + esc(CUE.suspicious_sender) + '">' + esc(name) + '</span>'
+        : esc(name)) + (mail ? ' <span class="addr">&lt;' + esc(mail) + '&gt;</span>' : '');
+    $(prefix + '-subj').textContent = subject || '(no subject)';
+    $(prefix + '-body').innerHTML = b.html;
+    var chips = '';
+    (cues || []).forEach(function(c){
+      var located = b.used.indexOf(c) >= 0 || (c === 'suspicious_sender' && senderHl);
+      if (c === 'suspicious_link' && b.linkReasons.length) {
+        chips += '<span class="chip c-suspicious_link" title="' + esc(b.linkReasons.join('; ')) + '">' +
+                 esc(CUE.suspicious_link) + ': ' + esc(b.linkReasons[0]) + '</span>';
+        return;
+      }
+      if (c === 'suspicious_attachment' && attParse(attachments).length) {
+        chips += '<span class="chip c-suspicious_attachment">' + esc(CUE.suspicious_attachment) + ': ' +
+                 esc(attReason(attParse(attachments)[0])) + '</span>';
+        return;
+      }
+      chips += located
+        ? '<span class="chip c-' + c + '">' + esc(CUE[c] || c) + '</span>'
+        : '<span class="chip nf">' + esc(CUE[c] || c) + ' (no phrase located)</span>';
+    });
+    $(prefix + '-legend').innerHTML = chips || '<span class="chip nf">No text cues detected</span>';
+    if ($(prefix + '-verdict')) {
+      $(prefix + '-verdict').textContent = (cues && cues.length)
+        ? cues.length + ' red-flag cue' + (cues.length === 1 ? '' : 's') + ' detected'
+        : 'No text cues detected';
+    }
+  }
+
+  function chart(svgId, rows){
+    var svg = $(svgId); if (!svg) return; svg.innerHTML = '';
+    var NS = 'http://www.w3.org/2000/svg', W = 320, H = 200, m = {t:18, r:12, b:28, l:34};
+    function el(tag, attrs, text){
+      var n = document.createElementNS(NS, tag);
+      for (var k in attrs) n.setAttribute(k, attrs[k]);
+      if (text != null) n.appendChild(document.createTextNode(text));
+      return n;
+    }
+    var vals = rows.map(function(d){ return d.click_rate; });
+    var lo = 0, hi = Math.max(100, Math.max.apply(null, vals));
+    var px = function(i){ return m.l + i * (W - m.l - m.r) / (rows.length - 1); };
+    var py = function(v){ return H - m.b - (v - lo) / (hi - lo || 1) * (H - m.t - m.b); };
+    [0, 50, 100].forEach(function(v){
+      if (v > hi) return;
+      svg.appendChild(el('line', {x1:m.l, y1:py(v), x2:W-m.r, y2:py(v), 'class':'gridline'}));
+      svg.appendChild(el('text', {x:m.l-6, y:py(v)+3, 'text-anchor':'end', 'class':'tick'}, v + '%'));
+    });
+    var pts = rows.map(function(r, i){ return px(i) + ',' + py(r.click_rate); }).join(' ');
+    svg.appendChild(el('polyline', {points:pts, fill:'none', stroke:'var(--accent)', 'stroke-width':2.5}));
+    rows.forEach(function(r, i){
+      svg.appendChild(el('circle', {cx:px(i), cy:py(r.click_rate), r:4, 'class':'f-accent'}));
+      svg.appendChild(el('text', {x:px(i), y:py(r.click_rate)-9, 'text-anchor':'middle', 'class':'pt-label'}, r.click_rate + '%'));
+      svg.appendChild(el('text', {x:px(i), y:H-m.b+16, 'text-anchor':'middle', 'class':'tick'}, r.label));
+    });
+  }
+
+  function renderScore(prefix, res){
+    $(prefix + '-rate').textContent = res.overall_click_rate + '%';
+    $(prefix + '-8am').textContent = res.per_hour[0].click_rate + '%';
+    $(prefix + '-4pm').textContent = res.per_hour[res.per_hour.length-1].click_rate + '%';
+    $(prefix + '-delta').textContent = (res.workday_delta >= 0 ? '+' : '') + res.workday_delta + ' pts';
+    chart(prefix + '-chart', res.per_hour);
+  }
+
+  // ---- example cycling ----
+  var DATA = null, catIndex = {};
+  var CATS = [['vtriad','V-Triad style'], ['naive','naive phish'], ['benign','benign']];
+  var curCat = 'vtriad';
+
+  function renderExample(){
+    var group = DATA && DATA[curCat];
+    if (!group || !group.examples.length) return;
+    var i = catIndex[curCat] = (catIndex[curCat] || 0) % group.examples.length;
+    var ex = group.examples[i];
+    renderMail('ex', ex.sender, ex.subject, ex.body, ex.cues, ex.attachments, ex.link_technique);
+    renderScore('ex', ex);
+    $('ex-counter').textContent = 'Showing ' + group.label + ' example ' + (i+1) + ' of ' + group.examples.length + ' (source: ' + ex.source + ')';
+  }
+
+  function renderChips(){
+    var host = $('cat-chips'); host.innerHTML = '';
+    CATS.forEach(function(c){
+      var b = document.createElement('button');
+      b.className = 'chip-btn' + (c[0] === curCat ? ' on' : '');
+      b.textContent = c[1];
+      b.addEventListener('click', function(){
+        if (c[0] === curCat) { catIndex[curCat] = (catIndex[curCat] || 0) + 1; }
+        curCat = c[0];
+        renderChips();
+        renderExample();
+      });
+      host.appendChild(b);
+    });
+  }
+
+  fetch('live_examples.json').then(function(r){ return r.json(); }).then(function(d){
+    DATA = d; renderChips(); renderExample();
+  }).catch(function(){ $('ex-counter').textContent = 'Could not load the preloaded examples.'; });
+
+  // ---- health badge ----
+  fetch('/api/health').then(function(r){ return r.json(); }).then(function(d){
+    var led = $('engine-led'), txt = $('engine-text');
+    if (d.mode === 'none') { led.className = 'led bad'; txt.textContent = d.detail; }
+    else { led.className = 'led ok'; txt.textContent = d.detail; }
+  }).catch(function(){ $('engine-text').textContent = 'Could not reach the server (static file preview, no live scoring).'; });
+
+  // ---- paste your own ----
+  var renderToken = 0;
+  $('score-btn').addEventListener('click', function(){
+    var sender = $('in-sender').value, subject = $('in-subject').value, body = $('in-body').value, att = $('in-att').value.trim();
+    if (!subject.trim() && !body.trim()) return;
+    var box = $('own-result'); box.innerHTML = '<p class="note">Scoring...</p>';
+    var myToken = ++renderToken;
+    $('score-btn').disabled = true;
+    fetch('/api/score', {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({subject:subject, sender:sender, body:body, attachments:att, n_agents:30})
+    }).then(function(r){ return r.json().then(function(d){ return {ok:r.ok, d:d}; }); })
+      .then(function(res){
+        if (myToken !== renderToken) return;
+        $('score-btn').disabled = false;
+        if (!res.ok) { box.innerHTML = '<p class="err">' + esc(res.d.error || 'Scoring failed.') + '</p>'; return; }
+        box.innerHTML =
+          '<div class="mail-window">' +
+            '<div class="verdict" id="own-verdict"></div>' +
+            '<div class="mw-subject" id="own-subj"></div>' +
+            '<div class="mw-headrow">' +
+              '<div class="mw-avatar" id="own-avatar"></div>' +
+              '<div class="mw-fromto"><div class="mw-from" id="own-from"></div><div class="mw-to">to you</div></div>' +
+            '</div>' +
+            '<div class="mw-att" id="own-att"></div>' +
+            '<div class="mw-body" id="own-body"></div>' +
+          '</div>' +
+          '<div class="legend" id="own-legend"></div>' +
+          '<div class="two-col">' +
+            '<div><div class="scorebox"><span class="big" id="own-rate"></span></div>' +
+            '<div class="kv"><span class="k">Click rate at 8am</span><span class="v" id="own-8am"></span></div>' +
+            '<div class="kv"><span class="k">Click rate at 4pm</span><span class="v" id="own-4pm"></span></div>' +
+            '<div class="kv"><span class="k">Workday fatigue effect</span><span class="v" id="own-delta"></span></div>' +
+            '<p class="note">Extracted by ' + esc(res.d.engine || 'the extractor') + ' (' + esc(res.d.mode || '') + ').</p></div>' +
+            '<figure style="margin:0"><svg id="own-chart" viewBox="0 0 320 200" role="img" aria-label="Click rate by hour"></svg></figure>' +
+          '</div>';
+        renderMail('own', sender, subject, body, res.d.cues, att);
+        renderScore('own', res.d);
+      })
+      .catch(function(e){
+        if (myToken !== renderToken) return;
+        $('score-btn').disabled = false;
+        box.innerHTML = '<p class="err">Could not reach the scorer: ' + esc(String(e)) + '</p>';
+      });
+  });
+})();
+</script>
+</body>
+</html>

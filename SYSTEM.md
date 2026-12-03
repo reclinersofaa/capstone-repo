@@ -2,16 +2,17 @@
 
 The complete technical map of the codebase: every module, its inputs/outputs, data contracts, and how components connect. Read alongside `README.md` before changing anything.
 
-The repo holds **two generations side by side**. v1 is the original, untouched and still runnable. v2 is the current work.
+The repo holds **two model generations side by side**. v1 is the original, untouched and still runnable. v2 is the current model. The **v3 data/rules layer** (Nov 2026) reuses the v2 model unchanged and swaps in a rewritten corpus and a 10-cue extractor; v2 artefacts are kept untouched next to it.
 
-| | v1 | v2 |
-|---|---|---|
-| Model | `src/agent.py` | `src/agent_v2.py` |
-| Corpus | `master_emails.csv` (250) | `master_emails_v2.csv` (1,595) |
-| Cue cache | `data/cue_cache/` | `data/cue_cache_v2/` |
-| Results | `simulation_results.csv` (37,500) | `simulation_results_v2.csv` (239,250) |
-| Notebook | `05_agent_simulation.ipynb` | `06_agent_simulation_v2.ipynb` |
-| Entry point | notebook | `run_demo.py` |
+| | v1 | v2 | v3 (data + rules, current headline) |
+|---|---|---|---|
+| Model | `src/agent.py` | `src/agent_v2.py` | `src/agent_v2.py` (+ `suspicious_attachment` strength 0.7, assumed) |
+| Corpus | `master_emails.csv` (250) | `master_emails_v2.csv` (1,595) | `master_emails_v3.csv` (1,595; + `attachments`, audit cols) |
+| Cue rules | 9 cues | 9 cues, short prompt | 10 cues, `src/cue_rules_v3.py` |
+| Cue cache | `data/cue_cache/` | `data/cue_cache_v2/` | `data/cue_cache_v3/` |
+| Results | `simulation_results.csv` (37,500) | `simulation_results_v2.csv` (239,250) | `simulation_results_v3.csv` (239,250) |
+| Analysis | `05_agent_simulation.ipynb` | `06_agent_simulation_v2.ipynb` | `scripts/run_v3.py` → `results/v3_comparison.md` |
+| Entry point | notebook | `run_demo.py` | `rewrite_links_v3.py` → `validate_dataset.py` → `run_v3.py` |
 
 ---
 
@@ -49,6 +50,33 @@ data/raw/*_groq.csv               (self-generated synthetic phishing)
 ```
 
 `run_demo.py` runs the whole thing end to end.
+
+## Data flow — v3 (current headline)
+
+```
+data/processed/master_emails_v2.csv
+      │
+      ▼  scripts/rewrite_links_v3.py  + src/synthetic_iocs.py   (deterministic)
+  PHISHING rows: example.com placeholder -> fictional suspicious URL (11 techniques, by hash(email_id))
+  PHISHING rows (v3.1): appended "You can review the details here" link moved to where the email asks
+    for the click (or dropped for reply-only scams); doubled bodies collapsed; BRAND_FIXES (1240, 1293)
+  Synthetic links (v3.1): standard TLDs only (.com/.net/.org/.co), invented names; validate --dns checks none resolve
+  ALL rows: `attachments` metadata (name|mime|size_kb) only where the body says it carries a file
+  audit cols link_technique / attachment_technique (never read by extractor or decision loop)
+      → data/processed/master_emails_v3.csv
+      │
+      ▼  scripts/validate_dataset.py   (schema, counts, segregation, leftovers, safety, label isolation)
+      │
+      ▼  src/ollama_extractor.py: OllamaExtractorV3   (+ src/cue_rules_v3.py)
+         ONE email per call, num_ctx=8192, failures raise (never cached as []),
+         key = md5(prompt version, subject, sender, body, URLs, attachments)
+      → data/cue_cache_v3/gemma4-12b/cue_<md5>.json
+      │
+      ▼  scripts/run_v3.py   (run_simulation_v2(extractor="ollama_v3") + nb-06 tests + email bootstrap)
+      → data/simulation_results_v3.csv, results/v3_comparison.{md,json}, results/v3_*.png
+      │
+      ▼  scripts/build_*.py   → showcase/*.json   (cache-only, no model calls)
+```
 
 ---
 
@@ -146,19 +174,22 @@ Corpus assembly. Non-destructive — never touches `master_emails.csv`.
 | Item | Notes |
 |---|---|
 | `DEFAULT_MODEL` | `meta-llama/llama-4-scout-17b-16e-instruct` — extraction (replication path; default is now local `gemma4:12b`) |
-| `GEN_MODEL` | `llama-3.3-70b-versatile` — generation only |
+| `GEN_MODEL` | `qwen/qwen3.8-27b` — generation only (as of the Sept 2026 validity fix; the prior model, `llama-3.3-70b-versatile`, was retired by Groq) |
 | `GroqExtractor.extract_batch(df, batch_size=10)` | cache-first + **batched** (10 emails/call) |
 | `GroqExtractor._call_batch()` | per-email fallback if the batch response is malformed |
-| `generate_phishing(style, n)` | `plain_llm` (obvious) / `hybrid_vtriad` (subtle) — fictional entities only |
+| `generate_phishing(style, n, batch_size=4)` | `plain_llm` (obvious) / `hybrid_vtriad` (subtle, requires a full attack path — pretext, action, destination, benefit) — fictional entities only; retries the same batch on a 429 instead of skipping it |
 
 **Model choice matters and is recorded in `DATA_PROVENANCE.md`:**
 - `gemma4:12b` (Ollama, local) — **the default and the published path.** Reproducible, no
   rate limit, no key, ~0.55s/email, whole corpus in ~13 min. Requires `"think": False`.
-- `llama-4-scout-17b` (Groq) — clean JSON, used for the **replication** run. Reproduces the
-  same source ranking, which is why the headline is not an extractor artifact.
-- `llama-3.3-70b-versatile` — equivalent quality, but its small free daily token cap 429s partway through a full corpus.
+- `llama-4-scout-17b` (Groq) — clean JSON, used for the **replication** run. Reproduced the
+  same source ranking pre-fix; that check has not been re-run since the V-Triad validity fix
+  and should be treated as stale, not confirmed, until it is.
+- `llama-3.3-70b-versatile` — **retired by Groq (confirmed via a live 404)**; was the
+  generation model until the Sept 2026 fix, replaced by `qwen/qwen3.8-27b`.
 - `llama-3.1-8b-instant` — fast but **over-flags benign** (~1.7 cues/email vs ~0.0) and muddies the V-Triad signal.
-- `openai/gpt-oss-*`, `qwen3`, `zai-glm-4.7` — reasoning-only: return no `content` field at all.
+- `openai/gpt-oss-*`, `qwen3` (base), `zai-glm-4.7` — reasoning-only for **extraction**: return no `content` field at all.
+- `groq/compound-mini`, `openai/gpt-oss-120b` — refuse the phishing-**generation** prompt outright ("I'm sorry, but I can't help with that"), even framed as academic defensive-security research; ruled out as `GEN_MODEL` candidates during the Sept 2026 fix regardless of extraction quality.
 
 > **Two traps that cost this project real time — both fail *silently*, yielding zero cues
 > that look exactly like "no cues found":**
@@ -226,6 +257,6 @@ A fully cached run needs **none** of these.
 
 **To add a new data source:** write a loader in `dataset_v2.py` returning `subject/sender/body/source/actual_class` → add it to `build_target_corpus()` → add a `SOURCE_REGISTRY` entry in `provenance.py`. The datasheet and composition chart update themselves.
 
-**To add a new cue:** add the name to `VALID_CUES` in `groq_client.py` (+ `ollama_extractor.py` / `regex_extractor.py`), add its definition to the prompts, give it a `CueStrength` in `agent_v2.py`, then clear `data/cue_cache_v2/`.
+**To add a new cue (v3):** add it to `VALID_CUES_V3` and `PROMPT_V3` in `src/cue_rules_v3.py`, bump `PROMPT_VERSION` (the cache key includes it, so every email re-extracts; nothing stale is reused), give it a `_CUE_STRENGTH` in `agent_v2.py`, add its label/colour to `showcase/emails.html`, `live.html` and `quiz.html`. (v2: `VALID_CUES` in `groq_client.py` + `ollama_extractor.py` / `regex_extractor.py`, then clear `data/cue_cache_v2/`.)
 
 **To add an agent trait:** add the field to `AgentV2` → sample it in `random_agent()` **and** `build_correlated_agents()` (add to `_COPULA_TRAITS`/`_COPULA_RANGES`/`_COPULA_CORR` if it should co-vary) → use it in a formula → log it in `run_simulation_v2()`'s record dict.

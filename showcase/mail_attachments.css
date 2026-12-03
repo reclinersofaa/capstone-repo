@@ -1,0 +1,29 @@
+/* Attachment card (see mail_attachments.js). Uses each page's own colour tokens with
+   fallbacks, so it follows that page's light/dark theme. */
+.mw-att { display: block; margin: 0 0 14px; }
+.mw-att:empty { display: none; }
+.att-head { font-size: .78rem; color: var(--muted, #666); margin-bottom: 6px; }
+.att-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.att-card {
+  display: flex; align-items: center; gap: 10px; min-width: 0; max-width: 100%; width: 300px;
+  padding: 8px 12px 8px 8px; border: 1px solid var(--hairline, var(--line, #ddd)); border-radius: 8px;
+  background: var(--surface-2, var(--bg, var(--ground, #fafafa))); color: var(--ink, #111); cursor: default; user-select: text;
+}
+.att-ico {
+  flex: none; width: 34px; height: 40px; border-radius: 3px 10px 3px 3px; background: var(--att-c, #5f6368);
+  position: relative; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 5px;
+}
+.att-ico::after { /* folded corner */
+  content: ""; position: absolute; top: 0; right: 0; width: 10px; height: 10px;
+  background: rgba(255, 255, 255, .45); border-radius: 0 10px 0 3px;
+}
+.att-ico span { color: #fff; font: 700 8.5px/1 system-ui, sans-serif; letter-spacing: .02em; }
+.att-meta { display: flex; flex-direction: column; min-width: 0; }
+.att-name { font-size: .86rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.att-sub { font-size: .76rem; color: var(--muted, #666); margin-top: 2px; }
+.att-why { font-size: .76rem; margin-top: 3px; color: #263238; }
+/* Same colours as the "suspicious attachment" cue highlight on these pages */
+.att-card.is-flagged { background: #cfd8dc; border-color: #37474f; color: #111; }
+.att-card.is-flagged .att-sub { color: #37474f; }
+.att-card.is-flagged .att-name { white-space: normal; word-break: break-all; }
+@media (max-width: 520px) { .att-card { width: 100%; } }

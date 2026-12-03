@@ -1,6 +1,6 @@
 {
-  "generated": "2026-07-16 19:11",
-  "master_file": "data\\processed\\master_emails_v2.csv",
+  "generated": "2026-11-30 09:59",
+  "master_file": "data\\processed\\master_emails_v3.csv",
   "total_emails": 1595,
   "benign": 797,
   "phishing": 798,
@@ -28,7 +28,7 @@
       "display_name": "Enron emails (pre-cleaned)",
       "kind": "benign",
       "actual_class": 0,
-      "status": "planned",
+      "status": "in_dataset",
       "origin": "CMU/FERC Enron corpus, parsed",
       "access": "huggingface",
       "url": "https://huggingface.co/datasets/corbt/enron-emails",
@@ -78,7 +78,7 @@
       "display_name": "CEAS 2008 Live Spam Challenge (phishing subset)",
       "kind": "real_phishing",
       "actual_class": 1,
-      "status": "planned",
+      "status": "in_dataset",
       "origin": "CEAS 2008 conference corpus",
       "access": "kaggle_csv",
       "url": "https://www.kaggle.com/datasets/naserabdullahalam/phishing-email-dataset",
@@ -102,7 +102,7 @@
       "license": "Own work \u2014 CC-BY or project license",
       "license_status": "verified",
       "retrieved": "2026-07-16",
-      "cleaning": "V-Triad-guided prompts (visceral/tribal/danger); corporate tone, minimal overt cues; fictional entities only",
+      "cleaning": "V-Triad-guided prompts; corporate tone, minimal overt cues; fictional entities only. NOTE: the V-Triad is Vishwanath's credibility/compatibility/customizability framework (MIT Press 2022); the generation prompt text mislabels it as visceral/tribal/danger. These emails were NOT regenerated in v3 (links only), so that wording is a documented limitation of this source.",
       "citation": "This project \u2014 synthetic V-Triad phishing (no public V-Triad corpus exists)."
     },
     {
@@ -127,7 +127,7 @@
       "display_name": "Nazario Phishing Corpus",
       "kind": "real_phishing",
       "actual_class": 1,
-      "status": "planned",
+      "status": "in_dataset",
       "origin": "J. Nazario in-the-wild phishing collection",
       "access": "kaggle_csv",
       "url": "https://monkey.org/~jose/phishing/",
@@ -144,7 +144,7 @@
       "display_name": "Nigerian / 419 Fraudulent Email Corpus",
       "kind": "real_phishing",
       "actual_class": 1,
-      "status": "planned",
+      "status": "in_dataset",
       "origin": "Advance-fee (419) fraud email collection",
       "access": "kaggle_csv",
       "url": "https://www.kaggle.com/datasets/rtatman/fraudulent-email-corpus",
@@ -176,15 +176,15 @@
   "pipeline_models": {
     "cue_extraction": {
       "model": "gemma4:12b (Ollama, local \u2014 RTX 4060 Ti 16GB)",
-      "why": "reproducible (open weights, runs offline), no rate limits, ~0.55s/email; the whole 1,595-email corpus is extracted by ONE model in ~13 min",
-      "note": "REPLICATION: llama-4-scout-17b (Groq) independently produces the same source ranking \u2014 V-Triad lowest cues / highest clicks \u2014 so the headline result is not an artifact of one extractor. Scout's cues are retained in data/cue_cache_v2/groq-scout/ for comparison. Cache is scoped per model: cue counts from different extractors are NOT comparable and must never be mixed within one corpus. Rejected: llama-3.1-8b (over-flags benign, ~1.7 cues vs ~0.0); llama-3.3-70b (free daily cap 429s mid-corpus); gpt-oss-120b / zai-glm-4.7 (reasoning-only, return no content field).",
-      "batching": "8 emails/call, per-email fallback on malformed batch response (fell back on 13 batches of ~200 \u2014 model returned 7 arrays for 8 emails)",
+      "why": "reproducible (open weights, runs offline), no rate limits. v3: one email per call with the 10-cue rules (src/cue_rules_v3.py), num_ctx=8192, ~1s/email via Ollama's prompt-prefix cache; the whole 1,595-email corpus in ~27 min. Cache: data/cue_cache_v3/gemma4-12b/, keyed on subject+sender+body+URLs+attachments+prompt version",
+      "note": "REPLICATION (pending re-verification): llama-4-scout-17b (Groq) independently produced the same source ranking on the PRE-FIX corpus. That check has not been re-run since the Sept 2026 hybrid_vtriad validity fix (see notebooks/07_vtriad_validity_fix.ipynb) \u2014 treat cross-extractor replication as stale, not confirmed, until it is. Scout's cues are retained in data/cue_cache_v2/groq-scout/ for comparison. Cache is scoped per model: cue counts from different extractors are NOT comparable and must never be mixed within one corpus. Rejected for extraction: llama-3.1-8b (over-flags benign, ~1.7 cues vs ~0.0); llama-3.3-70b (free daily cap 429s mid-corpus, since retired by Groq entirely); gpt-oss-120b / zai-glm-4.7 / qwen3 base (reasoning-only, return no content field).",
+      "batching": "v2: 8 emails/call with per-email fallback. v3: NO batching \u2014 the ~3.5k-token rule block would overflow the context and Ollama silently drops the oldest tokens (the instructions)",
       "gotcha": "Reasoning models REQUIRE 'think': False. Without it Ollama spends the whole num_predict budget on hidden reasoning, strips it from 'response', and returns an empty string \u2014 indistinguishable from 'no cues found'."
     },
     "synthetic_generation": {
-      "model": "llama-3.3-70b-versatile (Groq)",
-      "why": "best writing quality; only ~24 calls needed, so the small daily cap is not binding",
-      "note": "used ONLY for plain_llm / hybrid_vtriad generation. Fictional entities only."
+      "model": "qwen/qwen3.8-27b (Groq)",
+      "why": "best writing quality; only ~24 calls needed at batch_size=4, well under the model's 1000 output-tokens-per-minute cap",
+      "note": "used ONLY for plain_llm / hybrid_vtriad generation. Fictional entities only. Prior model llama-3.3-70b-versatile was retired by Groq (Sept 2026, confirmed via a live 404) and replaced; groq/compound-mini and gpt-oss-120b were tried first and refuse the phishing-generation prompt outright, even under an academic-research framing."
     }
   }
 }

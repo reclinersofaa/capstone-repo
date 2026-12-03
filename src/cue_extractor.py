@@ -37,7 +37,7 @@ Definitions:
 - too_good_true: unrealistic reward ("you won", "free gift", "$1000 prize", "lottery winner")
 - personal_info: requests sensitive data ("enter your password", "confirm SSN", "credit card number")
 - suspicious_sender: sender domain looks spoofed or mismatched (e.g. paypa1.com, amazn-services.net)
-- suspicious_link: contains URL shorteners, odd TLDs (.tk, .xyz), or brand-mismatch domains
+- suspicious_link: URL shorteners (bit.ly), odd or free TLDs (.tk, .xyz, .top), an "@" before the real host, a brand name used only as a subdomain or path segment (e.g. paypal.com.secure-login.xyz, where the real domain is secure-login.xyz), or a domain that does not match what the email claims to be about
 
 Rules:
 - Only include cues that are clearly present in the text.

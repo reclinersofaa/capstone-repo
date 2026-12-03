@@ -1,0 +1,279 @@
+{
+ "checks": [
+  {
+   "check": "schema: columns",
+   "ok": true,
+   "detail": "['email_id', 'subject', 'sender', 'body', 'extracted_urls', 'source', 'actual_class', 'attachments', 'link_technique', 'attachment_technique']"
+  },
+  {
+   "check": "schema: email_id unique & non-null",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "schema: same id set as v2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "counts: 1,595 rows",
+   "ok": true,
+   "detail": "1595"
+  },
+  {
+   "check": "counts: 797 benign / 798 phishing",
+   "ok": true,
+   "detail": "{1: 798, 0: 797}"
+  },
+  {
+   "check": "counts: per-source == sources_manifest.json",
+   "ok": true,
+   "detail": "{'spamassassin_ham': 447, 'enron_clean': 200, 'trec07_ham': 150, 'multi_llm': 150, 'ceas08': 130, 'hybrid_vtriad': 120, 'plain_llm': 110, 'nazario': 110, 'nigerian_fraud': 90, 'phishbowl': 88}"
+  },
+  {
+   "check": "segregation: each source has exactly one label (manifest)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "segregation: source unchanged per id",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "segregation: label unchanged per id",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "untouched: subject & sender unchanged (all rows except BRAND_FIXES)",
+   "ok": true,
+   "detail": "fixed ids [1240, 1293]"
+  },
+  {
+   "check": "brand fixes: replaced names gone from subject, sender and body",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "untouched: benign body + urls byte-identical",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "untouched: benign link_technique empty",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "untouched: phishing text differs from v2 ONLY at URLs, the appended sentence, doubled copies, brand fixes",
+   "ok": true,
+   "detail": "0 rows differ elsewhere: []"
+  },
+  {
+   "check": "presentation: no appended 'You can review the details here' sentence",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "presentation: no phishing body is the same text twice",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "leftovers: zero example/.test placeholders in phishing URLs",
+   "ok": true,
+   "detail": "0 rows: []"
+  },
+  {
+   "check": "leftovers: no '.invalid' anywhere in the corpus",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "urls: synthetic hosts use standard TLDs only (.com .net .org .co)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "urls: body URLs == extracted_urls (order-exact)",
+   "ok": true,
+   "detail": "0 mismatches: []"
+  },
+  {
+   "check": "urls: a phishing row is link-less only if its v2 link was the appended sentence (or it had none)",
+   "ok": true,
+   "detail": "61 link-less; unexplained: []"
+  },
+  {
+   "check": "urls: link_technique valid on every linked phishing row, empty otherwise",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "urls: technique is a pure function of email_id",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "safety: no real brand in any synthetic host",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "safety: no real URL shortener",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "safety: IP hosts only in RFC 5737 ranges",
+   "ok": true,
+   "detail": "69 IP hosts"
+  },
+  {
+   "check": "safety: hosts use only invented brands and the generator's generic words",
+   "ok": true,
+   "detail": "697 hosts, 0 unexpected: []"
+  },
+  {
+   "check": "attachments: format name|mime|size_kb",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "attachments: mime matches extension",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "attachments: no real brand in filenames",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "attachments: only where the body references one",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "attachments: every phishing attachment uses a risky type",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "attachments: metadata only \u2014 no such files on disk",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "label isolation: decision_loop.py references no label/source/audit field",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "label isolation: prompt formatter takes only email content",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "label isolation: extractor reads only content columns",
+   "ok": true,
+   "detail": "['attachments', 'body', 'extracted_urls', 'sender', 'subject']"
+  },
+  {
+   "check": "label isolation: rendered prompts contain no label/source/technique tags",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "validator: hybrid_vtriad has_attack_path >= 117/120",
+   "ok": true,
+   "detail": "120/120 (v2 was 117/120)"
+  },
+  {
+   "check": "determinism: rewrite re-run is byte-identical",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "cache: 1,595/1,595 hits in v3 cache",
+   "ok": true,
+   "detail": "1595/1595"
+  },
+  {
+   "check": "cache: only valid cue names",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "cache: no suspicious_sender on sender-less rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "cache: no suspicious_attachment without attachment",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "label isolation (dynamic): shuffled label/source/audit cols -> identical decisions",
+   "ok": true,
+   "detail": "7500 decisions compared"
+  },
+  {
+   "check": "results: exactly 150 decisions per email",
+   "ok": true,
+   "detail": "min=150 max=150 emails=1595"
+  },
+  {
+   "check": "results: 239,250 rows",
+   "ok": true,
+   "detail": "239,250"
+  },
+  {
+   "check": "results: source/label per email match corpus",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "results: perceived_vulnerability constant",
+   "ok": true,
+   "detail": "[0.5]"
+  },
+  {
+   "check": "results: base_suspicion_threshold constant",
+   "ok": true,
+   "detail": "[3.25]"
+  }
+ ],
+ "info": [
+  {
+   "info": "presentation: benign bodies that are doubled (left verbatim)",
+   "detail": "0"
+  },
+  {
+   "info": "leftovers: benign anonymised placeholders left as-is",
+   "detail": "126 benign body/sender hits (original corpus text, not touched)"
+  },
+  {
+   "info": "urls: link-less phishing rows by source (reply-based scams, attachment/phone lures)",
+   "detail": "{'nigerian_fraud': 39, 'phishbowl': 13, 'multi_llm': 7, 'hybrid_vtriad': 2}"
+  },
+  {
+   "info": "urls: realised technique x source mix",
+   "detail": "chi2=75.3 dof=60 p=0.087"
+  },
+  {
+   "info": "safety: links with no brand name (hyphen_trust, fake_shortener)",
+   "detail": "144 emails"
+  },
+  {
+   "info": "attachments: benign attachments",
+   "detail": "22 benign / 77 phishing; benign risky-type (verbatim from body): 0"
+  },
+  {
+   "info": "cache: phishing rows with [] listed for review",
+   "detail": "5: [1129, 1138, 1144, 1151, 1189]"
+  }
+ ]
+}

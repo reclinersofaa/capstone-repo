@@ -65,7 +65,7 @@ Raw sources live in `data/raw/` (the synthetic ones were generated with GPT/Clau
 
 ## 4. Phishing cues
 
-Before any agent reads an email we detect which of **9 cues** are present. Cues are the red flags an alert human would notice.
+Before any agent reads an email we detect which of **9 cues** (v1/v2) are present. Cues are the red flags an alert human would notice. **v3 adds a 10th, `suspicious_attachment`** (judged only from attachment metadata: double extensions, executables/scripts, macro-enabled Office files, disk images, HTML attachments, archives where a document is expected), and gives every cue detailed trigger / do-not-flag / boundary rules: see `src/cue_rules_v3.py`.
 
 | Cue | Meaning |
 |---|---|
@@ -77,7 +77,8 @@ Before any agent reads an email we detect which of **9 cues** are present. Cues 
 | `too_good_true` | "you won", "free gift", lottery language |
 | `personal_info` | asks for password / SSN / card number |
 | `suspicious_sender` | spoofed or typosquatted sender domain |
-| `suspicious_link` | URL shorteners, odd TLDs, brand-mismatch domains |
+| `suspicious_link` | URL shorteners, odd TLDs, brand-mismatch domains (v3: 19 sub-rules) |
+| `suspicious_attachment` | v3 only: dangerous file types / double extensions in attachment metadata |
 
 Cues are extracted **once** and cached to `data/cue_cache/email_{id}.json` (a JSON array of cue names). Cache-first: an existing file is reused; extraction only runs on a miss.
 
@@ -205,9 +206,9 @@ Output: `data/simulation_results.csv` (one row per decision, with the agent trai
 
 Benign pass rate 98.7% (false-positive rate ≈ 1.3%).
 
-**Headline finding:** hybrid V-Triad phishing fools the most agents *because it contains the fewest detectable cues* — guided-LLM emails read like legitimate corporate mail, while naive LLM output is full of obvious "act now / suspended" language that agents catch. Sophistication is inversely related to detectability.
+**Headline finding (v1, this 50-email hybrid_vtriad batch):** hybrid V-Triad phishing fools the most agents *because it contains the fewest detectable cues* — guided-LLM emails read like legitimate corporate mail, while naive LLM output is full of obvious "act now / suspended" language that agents catch. Sophistication is inversely related to detectability.
 
-*(Note: `README.md` quotes higher click numbers from an older run; the numbers above are what the committed results CSV actually contains.)*
+*(Note: `README.md` quotes higher click numbers from an older run; the numbers above are what the committed results CSV actually contains. More importantly: v2's much larger hybrid_vtriad batch (120 emails) was later found to contain a labelling defect — many rows had no actual attack path — and was fixed. The v2 corrected finding is **second of seven, behind the strongest real phishing, not the single most dangerous source**; see `README.md` and `notebooks/07_vtriad_validity_fix.ipynb`. This v1 batch was not re-audited against that validator, so read this section's "fools the most" framing as v1-specific history, not the project's current claim.)*
 
 ---
 
