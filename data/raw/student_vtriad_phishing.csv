@@ -1,0 +1,967 @@
+id,subject,sender,body,expected_cues,vtriad_tactic,attack_goal,requested_action,body_destination
+1,CN Unit 4 — Revised Slides,prakash@pes.edu.in,"Dear all,
+
+I have uploaded the revised slides for Computer Networks Unit 4 (Transport Layer). These include the corrections we discussed today regarding TCP congestion control and sliding window protocols.
+
+Please go through them before Thursday's class:
+https://www.pesuacaderny.com/Academy/s/resourceDownload?dept=cse&course=UE22CS352&unit=4
+
+Regards,
+Prof. Prakash
+Dept. of CSE, PES University","['suspicious_sender', 'suspicious_link']",tribal,credential_harvesting,sign_in,https://www.pesuacaderny.com/Academy/s/resourceDownload?dept=cse&course=UE22CS352&unit=4
+2,OS Lab Manual — Revised for CIA-3,suresh.babu@pes.edu.in,"Dear students,
+
+The Operating Systems lab manual has been updated for CIA-3. Experiments 7 through 10 have modified expected outputs and viva questions.
+
+Download and review before your next lab session.
+
+Attachment: OS_LabManual_CIA3_Revised.docm
+
+Best,
+Prof. Suresh Babu
+Dept. of CSE, PES University","['suspicious_sender', 'suspicious_attachment']",tribal,malware_delivery,open_attachment,OS_LabManual_CIA3_Revised.docm
+3,DSA Question Bank — All Units (SEE Prep),meera.nair@pes.edu.in,"Dear all,
+
+As discussed, sharing the question bank for Design and Analysis of Algorithms (UE22CS251). Covers all units with theory and coding questions from the last five years.
+
+Download from the portal:
+https://www.pesuacaderny.com/Academy/s/resourceDownload?course=UE22CS251&type=questionbank
+
+Come prepared with doubts for Monday's revision class.
+
+Best regards,
+Dr. Meera Nair
+Dept. of CSE","['suspicious_sender', 'suspicious_link']",tribal,credential_harvesting,sign_in,https://www.pesuacaderny.com/Academy/s/resourceDownload?course=UE22CS251&type=questionbank
+4,ML Assignment 4 — Updated Grading Sheet,anita.sharma@pes.edu.in,"Hi all,
+
+The grading sheet for Machine Learning Assignment 4 has been updated. The previous version had a formula issue in the evaluation section. Use this version for your final submission.
+
+Attachment: ML_Assignment4_GradingSheet.xlsm
+
+Regards,
+Prof. Anita Sharma
+Dept. of CSE, PES University","['suspicious_sender', 'suspicious_attachment']",tribal,malware_delivery,open_attachment,ML_Assignment4_GradingSheet.xlsm
+5,DBMS Assignment 2 — Resubmission Window,rajesh.kumar@pes.edu.in,"Dear students,
+
+Some Assignment 2 (UE22CS252) submissions did not sync properly due to a portal issue on November 28. If your submission status still shows pending, please resubmit here:
+
+https://www.pesuacaderny.com/Academy/s/assignmentUpload?course=UE22CS252&assignment=2
+
+Window closes Friday 5 PM.
+
+Regards,
+Prof. Rajesh Kumar
+Dept. of CSE","['suspicious_sender', 'suspicious_link']",tribal,credential_harvesting,sign_in,https://www.pesuacaderny.com/Academy/s/assignmentUpload?course=UE22CS252&assignment=2
+6,ER Diagrams — Interactive Solutions,deepak.hegde@pes.edu.in,"Hi all,
+
+Sharing the ER diagram solutions and normalization worked examples from this week. I have added interactive SQL visualizations that should help with understanding.
+
+Attachment: DBMS_ER_Solutions_Interactive.html
+
+Open in Chrome for the best experience.
+
+Regards,
+Prof. Deepak Hegde
+Dept. of CSE","['suspicious_sender', 'suspicious_attachment']",tribal,malware_delivery,open_attachment,DBMS_ER_Solutions_Interactive.html
+7,ToC CIA-2 Marks Published,venkatesh.r@pes.edu.in,"Dear all,
+
+CIA-2 marks for Theory of Computation (UE22CS351) have been uploaded. Check your marks and raise discrepancies by Friday through the portal:
+
+https://www.pesuacaderny.com/Academy/s/marksView?exam=CIA2&course=UE22CS351
+
+Regards,
+Prof. Venkatesh R
+Dept. of CSE","['suspicious_sender', 'suspicious_link']",tribal,credential_harvesting,sign_in,https://www.pesuacaderny.com/Academy/s/marksView?exam=CIA2&course=UE22CS351
+8,Reference Paper — Capstone Literature Survey,kavitha.rao@pes.edu.in,"Hi,
+
+Sharing the reference paper we discussed during last week's project meeting. Relevant for the related works section of your capstone report. Annotate the sections applicable to your methodology.
+
+Attachment: Survey_AnomalyDetection_DL_2024.docm
+
+Regards,
+Dr. Kavitha Rao
+Dept. of CSE","['suspicious_sender', 'suspicious_attachment']",tribal,malware_delivery,open_attachment,Survey_AnomalyDetection_DL_2024.docm
+9,Even Semester 2027 — Capstone Guidelines,srinivas.m@pes.ac.in,"Dear students,
+
+The project guidelines and evaluation rubric for Even Semester 2027 capstone projects are finalized. All groups must review and confirm their project title by next week.
+
+Download from:
+https://www.pesu-academy.com/Academy/s/capstoneGuidelines?sem=even2027
+
+Best,
+Prof. Srinivas M
+Capstone Coordinator, Dept. of CSE","['suspicious_sender', 'suspicious_link']",tribal,credential_harvesting,sign_in,https://www.pesu-academy.com/Academy/s/capstoneGuidelines?sem=even2027
+10,Compiler Design — Mid Sem Solutions (Annotated),prakash@pesu.edu,"Dear all,
+
+Here are the annotated mid semester solutions for Compiler Design (UE22CS343). Each solution has the marking scheme so you know where marks were deducted.
+
+Attachment: CD_MidSem_Solutions_Annotated.docm
+
+Regards,
+Prof. Prakash
+Dept. of CSE","['suspicious_sender', 'suspicious_attachment']",tribal,malware_delivery,open_attachment,CD_MidSem_Solutions_Annotated.docm
+11,CN Lab Internal Marks — Correction,venkatesh.r@pes.edu.in,"Dear students,
+
+There was a discrepancy in the CN lab internal marks uploaded last week. The corrected marks are now on the portal. Please verify yours:
+
+https://www.pesuacaderny.com/Academy/s/marksView?exam=labInternal&course=UE22CS352
+
+If there are still issues, email me directly.
+
+Regards,
+Prof. Venkatesh R","['suspicious_sender', 'suspicious_link']",tribal,credential_harvesting,sign_in,https://www.pesuacaderny.com/Academy/s/marksView?exam=labInternal&course=UE22CS352
+12,SE Peer Review — Submission Open,rajesh.kumar@pes.edu.in,"Dear all,
+
+As part of the Software Engineering (UE22CS353) coursework, each student needs to submit a peer review for their assigned group project. The form is on the portal:
+
+https://www.pesuacaderny.com/Academy/s/peerReview?course=UE22CS353
+
+Deadline is Sunday. Incomplete reviews will affect CIA-3.
+
+Regards,
+Prof. Rajesh Kumar","['suspicious_sender', 'suspicious_link']",tribal,credential_harvesting,sign_in,https://www.pesuacaderny.com/Academy/s/peerReview?course=UE22CS353
+13,Mini Project — Evaluation Rubric,srinivas.m@pes.ac.in,"Dear all,
+
+The evaluation rubric for the 5th semester mini project has been uploaded. All teams should review the criteria before the demo scheduled next week.
+
+Attachment: MiniProject_EvalRubric_5thSem.xlsm
+
+Best,
+Prof. Srinivas M
+Project Coordinator","['suspicious_sender', 'suspicious_attachment']",tribal,malware_delivery,open_attachment,MiniProject_EvalRubric_5thSem.xlsm
+14,Research Methodology — Lecture Notes,kavitha.rao@pes.edu.in,"Dear students,
+
+Sharing the complete lecture notes for Research Methodology (UE22CS391). These cover citation formats, literature review structure, and the research paper writing process.
+
+Download:
+https://www.pesuacaderny.com/Academy/s/resourceDownload?course=UE22CS391&type=notes
+
+Dr. Kavitha Rao","['suspicious_sender', 'suspicious_link']",tribal,credential_harvesting,sign_in,https://www.pesuacaderny.com/Academy/s/resourceDownload?course=UE22CS391&type=notes
+15,DBMS CIA-2 — Corrected Answer Key,deepak.hegde@pesu.edu,"Dear all,
+
+The corrected answer key for CIA-2 (DBMS) is ready. Errors in questions 3 and 7 have been fixed. Please check if your marks need revision.
+
+Attachment: DBMS_CIA2_AnswerKey_Corrected.html
+
+Open in your browser to view the SQL query explanations.
+
+Regards,
+Prof. Deepak Hegde","['suspicious_sender', 'suspicious_attachment']",tribal,malware_delivery,open_attachment,DBMS_CIA2_AnswerKey_Corrected.html
+16,Google — On-Campus Drive Registration Open,placementsupport@pes.edu.in,"Dear students,
+
+Google has confirmed an on-campus hiring drive for SDE Intern and SDE-I roles. Eligible students (CSE and AIML, CGPA 8.0+) must register on the placement portal to participate.
+
+Register here:
+https://www.pesuacaderny.com/Academy/s/placementRegister?company=google&drive=oncampus2027
+
+Registration closes this Friday. Only registered students will receive the online assessment link.
+
+Regards,
+Training and Placement Cell
+PES University","['suspicious_sender', 'suspicious_link']",tribal,credential_harvesting,sign_in,https://www.pesuacaderny.com/Academy/s/placementRegister?company=google&drive=oncampus2027
+17,Microsoft — Interview Schedule Released,placementsupport@pes.edu.in,"Dear students,
+
+The interview schedule for Microsoft campus hiring has been released. Students who cleared the online assessment should check their allotted slot and confirm attendance through the portal:
+
+https://www.pesuacaderny.com/Academy/s/interviewSchedule?company=microsoft&batch=2027
+
+Regards,
+Training and Placement Cell
+PES University","['suspicious_sender', 'suspicious_link']",tribal,credential_harvesting,sign_in,https://www.pesuacaderny.com/Academy/s/interviewSchedule?company=microsoft&batch=2027
+18,Amazon — Resume Upload for SDE Internship,pesuplacements@pes.edu.in,"Dear students,
+
+Amazon has requested updated resumes from shortlisted candidates for the SDE Internship 2027 program. Upload your resume in PDF format through the placement portal:
+
+https://www.pesuacaderny.com/Academy/s/resumeUpload?company=amazon&role=sde-intern
+
+Single-page format only. Use the template shared earlier.
+
+Regards,
+Training and Placement Cell
+PES University","['suspicious_sender', 'suspicious_link']",tribal,data_exfiltration,submit_info,https://www.pesuacaderny.com/Academy/s/resumeUpload?company=amazon&role=sde-intern
+19,TCS Digital — PPO Acceptance,placementsupport@pes.edu.in,"Dear students,
+
+Students who received a Pre-Placement Offer from TCS Digital should log in to the placement portal and complete the acceptance form. The confirmation window is open until end of this month.
+
+https://www.pesuacaderny.com/Academy/s/ppoAccept?company=tcs-digital
+
+Regards,
+Training and Placement Cell
+PES University","['suspicious_sender', 'suspicious_link']",tribal,credential_harvesting,sign_in,https://www.pesuacaderny.com/Academy/s/ppoAccept?company=tcs-digital
+20,Infosys Power Programmer — Assessment Link,placementsupport@pesu.edu,"Dear students,
+
+Infosys has shared the link for the online aptitude assessment for the Power Programmer role. All registered students must complete the test within the scheduled window.
+
+Access the test:
+https://www.pesuacademy.in/Academy/s/onlineAssessment?company=infosys&role=power-programmer
+
+Regards,
+Training and Placement Cell
+PES University","['suspicious_sender', 'suspicious_link']",tribal,credential_harvesting,sign_in,https://www.pesuacademy.in/Academy/s/onlineAssessment?company=infosys&role=power-programmer
+21,Deloitte Coding Challenge — Registration,placementsupport@pes.edu.in,"Dear students,
+
+Deloitte is conducting a coding challenge as part of their campus hiring process. All branches with CGPA 7.5+ are eligible.
+
+Register:
+https://www.pesuacaderny.com/Academy/s/placementRegister?company=deloitte&event=coding-challenge
+
+The challenge is next Wednesday.
+
+Regards,
+Training and Placement Cell
+PES University","['suspicious_sender', 'suspicious_link']",tribal,credential_harvesting,sign_in,https://www.pesuacaderny.com/Academy/s/placementRegister?company=deloitte&event=coding-challenge
+22,Updated Resume Template — Placement 2027,tpc.coordinator@pes.edu.in,"Dear students,
+
+The placement cell has updated the standard resume template for placement season 2027. All students appearing for campus placements must use this format going forward.
+
+Attachment: PESU_Resume_Template_2027.docm
+
+Regards,
+Training and Placement Cell
+PES University","['suspicious_sender', 'suspicious_attachment']",tribal,malware_delivery,open_attachment,PESU_Resume_Template_2027.docm
+23,Wipro — Pre-Placement Talk RSVP,placement.cell@pes.ac.in,"Dear students,
+
+Wipro has confirmed their campus visit. The pre-placement talk will be on December 12 at 2 PM in the Main Auditorium (RR Campus). Registered students should confirm attendance:
+
+https://www.pesu-academy.com/Academy/s/eventRSVP?company=wipro&event=ppt
+
+Regards,
+Training and Placement Cell
+PES University","['suspicious_sender', 'suspicious_link']",tribal,credential_harvesting,sign_in,https://www.pesu-academy.com/Academy/s/eventRSVP?company=wipro&event=ppt
+24,Mock Interview Slots — Book Now,placementsupport@pes.edu.in,"Dear students,
+
+The placement cell has arranged mock interview sessions with industry professionals for placement preparation. Slots are limited — book early.
+
+Book your slot:
+https://www.pesuacaderny.com/Academy/s/mockInterview?action=bookSlot
+
+Regards,
+Training and Placement Cell
+PES University","['suspicious_sender', 'suspicious_link']",tribal,credential_harvesting,sign_in,https://www.pesuacaderny.com/Academy/s/mockInterview?action=bookSlot
+25,SAP Labs Hackathon — Team Registration,pesuplacements@pes.edu.in,"Dear students,
+
+SAP Labs is sponsoring an inter-college hackathon in partnership with PES University. Teams of 2-4 can register. Winners get direct interview opportunities with SAP.
+
+Register your team:
+https://www.pesuacaderny.com/Academy/s/eventRegister?event=sap-hackathon-2027
+
+All team members need to verify their student status during registration.
+
+Regards,
+Training and Placement Cell","['suspicious_sender', 'suspicious_link']",tribal,data_exfiltration,submit_info,https://www.pesuacaderny.com/Academy/s/eventRegister?event=sap-hackathon-2027
+26,Career Fair 2027 — Pre-Registration Open,placementsupport@pesu.edu,"Dear students,
+
+The annual PESU Career Fair 2027 is on January 15. Companies confirmed include Google, Microsoft, Amazon, Flipkart, Cisco, and Adobe among others.
+
+Pre-register for priority interview scheduling:
+https://www.pesuacademy.in/Academy/s/careerFair?action=preRegister&year=2027
+
+Upload your latest resume during registration.
+
+Regards,
+Training and Placement Cell","['suspicious_sender', 'suspicious_link']",tribal,credential_harvesting,sign_in,https://www.pesuacademy.in/Academy/s/careerFair?action=preRegister&year=2027
+27,Goldman Sachs — PPT on December 10,placementsupport@pes.edu.in,"Dear students,
+
+Goldman Sachs will be conducting a pre-placement talk on December 10 at 3 PM in Seminar Hall B (RR Campus). Open to students interested in quantitative and technology roles.
+
+RSVP:
+https://www.pesuacaderny.com/Academy/s/eventRSVP?company=goldman-sachs&event=ppt
+
+Regards,
+Training and Placement Cell","['suspicious_sender', 'suspicious_link']",tribal,credential_harvesting,sign_in,https://www.pesuacaderny.com/Academy/s/eventRSVP?company=goldman-sachs&event=ppt
+28,Summer Internship — NOC Form,placement.cell@pes.ac.in,"Dear students,
+
+Students who have secured internship offers for Summer 2027 need to submit the No Objection Certificate to the placement cell. The updated form is attached.
+
+Attachment: Internship_NOC_Form_2027.docm
+
+Fill in your details and submit the signed copy to the placement office (Room 204, MRD Block).
+
+Regards,
+Training and Placement Cell","['suspicious_sender', 'suspicious_attachment']",tribal,malware_delivery,open_attachment,Internship_NOC_Form_2027.docm
+29,Congratulations — Shortlisted for Google Coding Round,placementsupport@pes.edu.in,"Dear student,
+
+Based on your resume and CGPA, you have been shortlisted for the Google SDE Intern coding round. The online assessment is scheduled for December 14.
+
+Please confirm your participation and review the test format on the portal:
+https://www.pesuacaderny.com/Academy/s/placementConfirm?company=google&round=coding
+
+Do not share this link with other students. Each link is unique to your SRN.
+
+Regards,
+Training and Placement Cell
+PES University","['suspicious_sender', 'suspicious_link']",visceral,credential_harvesting,sign_in,https://www.pesuacaderny.com/Academy/s/placementConfirm?company=google&round=coding
+30,Merit Scholarship 2026-27 — Approved,scholarship.cell@pes.edu.in,"Dear student,
+
+Based on your academic performance in Odd Semester 2026, you have been selected for the PES University Merit Scholarship (Rs. 25000). To process the disbursement, please verify your bank account details on the portal:
+
+https://www.pesuacaderny.com/Academy/s/scholarshipVerify?year=2026-27&type=merit
+
+The verification window closes December 15.
+
+Regards,
+Scholarship Cell
+PES University","['suspicious_sender', 'suspicious_link', 'personal_info']",visceral,data_exfiltration,submit_info,https://www.pesuacaderny.com/Academy/s/scholarshipVerify?year=2026-27&type=merit
+31,AWS Cloud Practitioner — Free Certification for PESU Students,training@pes.edu.in,"Dear students,
+
+PES University has partnered with AWS to offer free Cloud Practitioner certification to all CSE and AIML students. The certification is industry-recognized and valued during placements.
+
+Enroll through the portal:
+https://www.pesuacaderny.com/Academy/s/certificationEnroll?partner=aws&cert=cloud-practitioner
+
+Seats are allocated on a first-come basis.
+
+Regards,
+Centre for Training and Development
+PES University","['suspicious_sender', 'suspicious_link']",visceral,credential_harvesting,sign_in,https://www.pesuacaderny.com/Academy/s/certificationEnroll?partner=aws&cert=cloud-practitioner
+32,Dean's List — Odd Semester 2026,academic.affairs@pes.edu.in,"Dear student,
+
+We are pleased to inform you that based on your academic performance, you have been included in the Dean's List for Odd Semester 2026. This recognition is awarded to students in the top 5% of their batch.
+
+Please confirm your details for the official certificate:
+https://www.pesuacaderny.com/Academy/s/deansListConfirm?sem=odd2026
+
+Regards,
+Office of Academic Affairs
+PES University","['suspicious_sender', 'suspicious_link']",visceral,credential_harvesting,sign_in,https://www.pesuacaderny.com/Academy/s/deansListConfirm?sem=odd2026
+33,Fee Refund — Overpayment of Rs. 8500,accounts@pes.edu.in,"Dear student,
+
+During our reconciliation for Odd Semester 2026, an overpayment of Rs. 8500 was identified on your fee account. This amount is eligible for refund to your registered bank account.
+
+To process the refund, please verify your bank details:
+https://www.pesuacaderny.com/Academy/s/feeRefund?sem=odd2026&action=verifyBank
+
+Regards,
+Accounts Department
+PES University","['suspicious_sender', 'suspicious_link', 'personal_info']",visceral,data_exfiltration,submit_info,https://www.pesuacaderny.com/Academy/s/feeRefund?sem=odd2026&action=verifyBank
+34,Teaching Assistant Position — Recommendation,academic.affairs@pes.edu.in,"Dear student,
+
+Based on your performance in Data Structures and Algorithms (UE22CS251), you have been recommended by the department for a Teaching Assistant position for the upcoming Even Semester.
+
+Please confirm your interest and availability:
+https://www.pesuacaderny.com/Academy/s/taApplication?course=UE22CS251&sem=even2027
+
+The TA stipend is Rs. 5000 per month.
+
+Regards,
+Office of Academic Affairs","['suspicious_sender', 'suspicious_link']",visceral,credential_harvesting,sign_in,https://www.pesuacaderny.com/Academy/s/taApplication?course=UE22CS251&sem=even2027
+35,Paper Accepted — ICICCS 2027,research.office@pes.edu.in,"Dear student,
+
+We are pleased to inform you that your paper submitted to the International Conference on Intelligent Computing and Communication Systems (ICICCS 2027) has been accepted for presentation.
+
+Please complete the camera-ready submission and registration:
+https://www.pesuacaderny.com/Academy/s/conferenceRegistration?conf=iciccs2027&status=accepted
+
+Registration deadline is December 20.
+
+Regards,
+Research and Innovation Office
+PES University","['suspicious_sender', 'suspicious_link']",visceral,credential_harvesting,sign_in,https://www.pesuacaderny.com/Academy/s/conferenceRegistration?conf=iciccs2027&status=accepted
+36,Campus Ambassador — Atlassian,placementsupport@pes.edu.in,"Dear student,
+
+Atlassian has selected PES University for their Campus Ambassador program. Based on your profile, you have been nominated. Campus Ambassadors receive free Atlassian certifications, exclusive swag, and priority consideration during hiring.
+
+Accept the nomination:
+https://www.pesuacaderny.com/Academy/s/campusAmbassador?company=atlassian&action=accept
+
+Regards,
+Training and Placement Cell","['suspicious_sender', 'suspicious_link']",visceral,credential_harvesting,sign_in,https://www.pesuacaderny.com/Academy/s/campusAmbassador?company=atlassian&action=accept
+37,PESU Innovation Fund — Grant Approved,research.office@pes.ac.in,"Dear student,
+
+Your project proposal submitted to the PESU Innovation Fund has been approved for a grant of Rs. 40000. To initiate the fund transfer, please submit your team's bank account details and updated project timeline:
+
+https://www.pesu-academy.com/Academy/s/innovationFund?action=claimGrant&id=PIF-2026-047
+
+Regards,
+Research and Innovation Office
+PES University","['suspicious_sender', 'suspicious_link', 'personal_info']",visceral,data_exfiltration,submit_info,https://www.pesu-academy.com/Academy/s/innovationFund?action=claimGrant&id=PIF-2026-047
+38,International Summer Research Program — Selected,academic.affairs@pes.edu.in,"Dear student,
+
+You have been selected for the PES University International Summer Research Program 2027 in collaboration with TU Munich. The program covers travel and accommodation for selected candidates.
+
+Please confirm your participation and upload required documents:
+https://www.pesuacaderny.com/Academy/s/internationalProgram?program=tu-munich-summer2027
+
+Confirmation deadline is December 18.
+
+Regards,
+Office of Academic Affairs","['suspicious_sender', 'suspicious_link']",visceral,credential_harvesting,sign_in,https://www.pesuacaderny.com/Academy/s/internationalProgram?program=tu-munich-summer2027
+39,Flipkart — Referral Drive for PESU Students,alumni.relations@pes.edu.in,"Dear students,
+
+The PESU Alumni Association has arranged a referral drive with Flipkart. Alumni at Flipkart will refer selected students for SDE and Data Science roles. This is in addition to the regular placement process.
+
+Apply:
+https://www.pesuacaderny.com/Academy/s/alumniReferral?company=flipkart&batch=2027
+
+Include your SRN, CGPA, and preferred role.
+
+Regards,
+Alumni Relations Office","['suspicious_sender', 'suspicious_link']",visceral,data_exfiltration,submit_info,https://www.pesuacaderny.com/Academy/s/alumniReferral?company=flipkart&batch=2027
+40,Coursera for Campus — Free Access Activated,training@pes.edu.in,"Dear students,
+
+PES University has activated Coursera for Campus for all students. You now have free access to 5000+ courses including specializations from Google, IBM, and Meta.
+
+Activate your account:
+https://www.pesuacaderny.com/Academy/s/coursera?action=activateAccount
+
+Use your PESU email to sign up. Access is valid until July 2027.
+
+Regards,
+Centre for Training and Development","['suspicious_sender', 'suspicious_link']",visceral,credential_harvesting,sign_in,https://www.pesuacaderny.com/Academy/s/coursera?action=activateAccount
+41,Best Capstone Project Award — Nomination,capstone.coordinator@pes.edu.in,"Dear student,
+
+Your capstone project has been nominated for the Best Capstone Project Award (Odd Semester 2026) by your review panel. The final selection will be based on your project report and a short presentation.
+
+Confirm your nomination and upload your final report:
+https://www.pesuacaderny.com/Academy/s/capstoneAward?sem=odd2026&action=confirmNomination
+
+Regards,
+Capstone Project Coordination Cell","['suspicious_sender', 'suspicious_link']",visceral,credential_harvesting,sign_in,https://www.pesuacaderny.com/Academy/s/capstoneAward?sem=odd2026&action=confirmNomination
+42,Alumni Mentorship Program — You've Been Matched,alumni.relations@pes.edu.in,"Dear student,
+
+Based on your career interests, you have been matched with a PESU alumni mentor currently working at Amazon Web Services. The mentorship program runs for 3 months with bi-weekly sessions.
+
+Accept the match and view your mentor's profile:
+https://www.pesuacaderny.com/Academy/s/mentorshipMatch?program=alumni-2027
+
+Regards,
+Alumni Relations Office","['suspicious_sender', 'suspicious_link']",visceral,credential_harvesting,sign_in,https://www.pesuacaderny.com/Academy/s/mentorshipMatch?program=alumni-2027
+43,Attendance Alert — UE22CS352 (Computer Networks),academic.affairs@pes.edu.in,"Dear student,
+
+Your attendance in Computer Networks (UE22CS352) is currently at 73%. The minimum attendance required for SEE eligibility is 75%.
+
+Please review your attendance record and apply for condonation if applicable:
+https://www.pesuacaderny.com/Academy/s/attendanceRecord?course=UE22CS352
+
+Regards,
+Office of Academic Affairs
+PES University","['suspicious_sender', 'suspicious_link']",danger,credential_harvesting,sign_in,https://www.pesuacaderny.com/Academy/s/attendanceRecord?course=UE22CS352
+44,Course Registration — Action Needed,erp.admin@pes.edu.in,"Dear students,
+
+Course registration for Even Semester 2027 is open. Students who have not completed registration will not be allotted electives. The registration window closes December 15.
+
+Complete your registration:
+https://www.pesuacaderny.com/Academy/s/courseRegistration?sem=even2027
+
+Regards,
+Academic Administration
+PES University","['suspicious_sender', 'suspicious_link']",danger,credential_harvesting,sign_in,https://www.pesuacaderny.com/Academy/s/courseRegistration?sem=even2027
+45,Fee Payment — Balance Outstanding,accounts@pes.edu.in,"Dear student,
+
+Our records indicate an outstanding balance of Rs. 15000 on your fee account for Odd Semester 2026. A late fee of Rs. 500 will be added after December 10.
+
+View and clear your balance:
+https://www.pesuacaderny.com/Academy/s/feePayment?sem=odd2026&action=viewBalance
+
+Regards,
+Accounts Department
+PES University","['suspicious_sender', 'suspicious_link']",danger,payment_diversion,sign_in,https://www.pesuacaderny.com/Academy/s/feePayment?sem=odd2026&action=viewBalance
+46,Lab Submission Missing — UE22CS252,rajesh.kumar@pes.edu.in,"Dear student,
+
+Your lab submission for Experiment 9 (DBMS - UE22CS252) has not been recorded. This may affect your CIA-3 lab component marks.
+
+If you have already submitted, please resubmit through the portal:
+https://www.pesuacaderny.com/Academy/s/labSubmission?course=UE22CS252&exp=9
+
+Regards,
+Prof. Rajesh Kumar","['suspicious_sender', 'suspicious_link']",danger,credential_harvesting,sign_in,https://www.pesuacaderny.com/Academy/s/labSubmission?course=UE22CS252&exp=9
+47,SEE Registration — Incomplete,examcell@pes.edu.in,"Dear student,
+
+Your registration for the Semester End Examination (December 2026) appears incomplete. Students with incomplete registration will not be issued hall tickets.
+
+Complete your registration:
+https://www.pesuacaderny.com/Academy/s/examRegistration?exam=SEE&sem=odd2026
+
+Regards,
+Examination Cell
+PES University","['suspicious_sender', 'suspicious_link']",danger,credential_harvesting,sign_in,https://www.pesuacaderny.com/Academy/s/examRegistration?exam=SEE&sem=odd2026
+48,Supplementary Exam — January 2027 Registration,examcell@pes.edu.in,"Dear students,
+
+Registration for the supplementary examination (January 2027) is open. Eligible students should register through the portal:
+
+https://www.pesuacaderny.com/Academy/s/supplementaryReg?exam=jan2027
+
+View your eligible subjects after logging in. Registration closes December 20.
+
+Regards,
+Examination Cell
+PES University","['suspicious_sender', 'suspicious_link']",danger,credential_harvesting,sign_in,https://www.pesuacaderny.com/Academy/s/supplementaryReg?exam=jan2027
+49,Hall Ticket — Issue with Generation,examcell@pes.edu.in,"Dear student,
+
+Your hall ticket for the Semester End Examination (December 2026) could not be generated due to a pending clearance on your account. Please resolve the issue through the portal:
+
+https://www.pesuacaderny.com/Academy/s/hallTicketIssue?exam=SEE-Dec2026
+
+Regards,
+Examination Cell
+PES University","['suspicious_sender', 'suspicious_link']",danger,credential_harvesting,sign_in,https://www.pesuacaderny.com/Academy/s/hallTicketIssue?exam=SEE-Dec2026
+50,Backlog Clearance — Application Window,examcell@pes.ac.in,"Dear students,
+
+The application window for backlog clearance examinations (January 2027) is open. Students with pending backlogs should apply through the portal:
+
+https://www.pesu-academy.com/Academy/s/backlogApplication?exam=jan2027
+
+View eligible subjects after logging in.
+
+Regards,
+Examination Cell
+PES University","['suspicious_sender', 'suspicious_link']",danger,credential_harvesting,sign_in,https://www.pesu-academy.com/Academy/s/backlogApplication?exam=jan2027
+51,Plagiarism Detected — Assignment Submission,academic.integrity@pes.edu.in,"Dear student,
+
+The plagiarism check on your recent assignment submission for UE22CS353 (Software Engineering) returned a similarity score of 42%. Submissions with similarity above 30% are flagged for review.
+
+Please review the report and submit your response:
+https://www.pesuacaderny.com/Academy/s/plagiarismReport?course=UE22CS353&status=flagged
+
+Regards,
+Academic Integrity Office
+PES University","['suspicious_sender', 'suspicious_link']",danger,credential_harvesting,sign_in,https://www.pesuacaderny.com/Academy/s/plagiarismReport?course=UE22CS353&status=flagged
+52,Grade Correction — Window Closing,controller.exams@pes.ac.in,"Dear students,
+
+The grade correction window for Odd Semester 2026 closes on December 12. Students who believe there is an error in their published grades should submit a request:
+
+https://www.pesu-academy.com/Academy/s/gradeCorrection?sem=odd2026
+
+Regards,
+Controller of Examinations
+PES University","['suspicious_sender', 'suspicious_link']",danger,credential_harvesting,sign_in,https://www.pesu-academy.com/Academy/s/gradeCorrection?sem=odd2026
+53,Degree Certificate — Hold Due to Pending Dues,convocation@pes.ac.in,"Dear student,
+
+Your degree certificate (Batch 2026) is on hold due to pending library and lab clearances. Please complete the clearance process through the portal:
+
+https://www.pesu-academy.com/Academy/s/clearanceStatus?batch=2026
+
+Regards,
+Convocation Office
+PES University","['suspicious_sender', 'suspicious_link']",danger,credential_harvesting,sign_in,https://www.pesu-academy.com/Academy/s/clearanceStatus?batch=2026
+54,CGPA Certificate — Available for Download,academic.records@pes.edu.in,"Dear student,
+
+Your CGPA certificate for 2025-26 is ready. This is commonly needed for placement applications and higher studies.
+
+Download:
+https://www.pesuacaderny.com/Academy/s/cgpaCertificate?year=2025-26
+
+Enter your SRN and date of birth for verification.
+
+Regards,
+Academic Records Office","['suspicious_sender', 'suspicious_link', 'personal_info']",danger,data_exfiltration,submit_info,https://www.pesuacaderny.com/Academy/s/cgpaCertificate?year=2025-26
+55,Capstone Final Submission — Portal Live,capstone.coordinator@pes.edu.in,"Dear students,
+
+The capstone project final submission portal is now live. All groups must submit their report, source code, and demo video by December 18.
+
+Submit here:
+https://www.pesuacaderny.com/Academy/s/capstoneSubmit?sem=odd2026&type=final
+
+Log in with your group leader's SRN.
+
+Regards,
+Project Coordination Cell","['suspicious_sender', 'suspicious_link']",danger,credential_harvesting,sign_in,https://www.pesuacaderny.com/Academy/s/capstoneSubmit?sem=odd2026&type=final
+56,PESU Academy — SSO Migration,itsupport@pes.edu.in,"Dear students,
+
+PESU Academy is migrating to Single Sign-On (SSO) integrated with your Google Workspace account. To link your accounts, please complete the migration on the portal:
+
+https://www.pesuacaderny.com/Academy/s/ssoMigration
+
+This is a one-time setup. After migration, you can use your Google login for all university services.
+
+Regards,
+IT Services
+PES University","['suspicious_sender', 'suspicious_link']",tribal,credential_harvesting,sign_in,https://www.pesuacaderny.com/Academy/s/ssoMigration
+57,New Semester — Wi-Fi Credential Activation,network.admin@pes.edu.in,"Dear students,
+
+As part of the new semester setup, campus Wi-Fi credentials need to be re-linked. This is a routine process that happens at the start of each semester.
+
+Activate your credentials:
+https://www.pesuacaderny.com/Academy/s/wifiActivation?sem=even2027
+
+Regards,
+Network Administration
+PES University","['suspicious_sender', 'suspicious_link']",tribal,credential_harvesting,sign_in,https://www.pesuacaderny.com/Academy/s/wifiActivation?sem=even2027
+58,Google Workspace — Storage at 95%,itsupport@pes.edu.in,"Dear student,
+
+Your PESU Google Workspace account is at 95% storage capacity. If your storage reaches 100%, you will not be able to send or receive emails.
+
+Manage your storage:
+https://www.pesuacaderny.com/Academy/s/storageManage
+
+Regards,
+IT Services
+PES University","['suspicious_sender', 'suspicious_link']",danger,credential_harvesting,sign_in,https://www.pesuacaderny.com/Academy/s/storageManage
+59,Microsoft 365 — Annual License Renewal,itsupport@pesu.edu,"Dear students,
+
+Your Microsoft 365 Education license needs to be renewed for the new academic year. This is required to continue using Outlook, Teams, and OneDrive.
+
+Renew:
+https://www.pesuacademy.in/Academy/s/m365Renew
+
+Regards,
+IT Services
+PES University","['suspicious_sender', 'suspicious_link']",tribal,credential_harvesting,sign_in,https://www.pesuacademy.in/Academy/s/m365Renew
+60,Cloud Lab — Access Provisioned,itsupport@pes.edu.in,"Dear students,
+
+Cloud computing lab environments for Even Semester have been provisioned. Students enrolled in UE22CS392 need to generate their lab credentials through the portal:
+
+https://www.pesuacaderny.com/Academy/s/cloudLabSetup?course=UE22CS392
+
+Regards,
+IT Services
+PES University","['suspicious_sender', 'suspicious_link']",tribal,credential_harvesting,sign_in,https://www.pesuacaderny.com/Academy/s/cloudLabSetup?course=UE22CS392
+61,Portal Maintenance — December 7,erp.admin@pes.edu.in,"Dear students,
+
+The PESU Academy portal will undergo scheduled maintenance on Saturday, December 7 (2 AM - 6 AM). Please save any pending work and complete draft registrations before then.
+
+Review pending items:
+https://www.pesuacaderny.com/Academy/s/pendingActions
+
+Regards,
+IT Infrastructure
+PES University","['suspicious_sender', 'suspicious_link']",tribal,credential_harvesting,sign_in,https://www.pesuacaderny.com/Academy/s/pendingActions
+62,VPN Client — Updated Version for Lab Access,itsupport@pes.edu.in,"Dear students,
+
+An updated version of the campus VPN client is available. This is required for remote access to lab servers and the university intranet.
+
+Attachment: PESU_VPN_Client_v3.2.msi
+
+Regards,
+IT Helpdesk
+PES University","['suspicious_sender', 'suspicious_attachment']",tribal,malware_delivery,open_attachment,PESU_VPN_Client_v3.2.msi
+63,Access Card — Even Semester Renewal,admin@pes.edu.in,"Dear students,
+
+Student access cards are being renewed for Even Semester 2027. Please verify your details and upload a recent photograph for the new card:
+
+https://www.pesuacaderny.com/Academy/s/accessCardRenew
+
+Regards,
+Campus Administration
+PES University","['suspicious_sender', 'suspicious_link']",tribal,credential_harvesting,sign_in,https://www.pesuacaderny.com/Academy/s/accessCardRenew
+64,Security Patch — CSE Lab Workstations,sysadmin@pes.edu.in,"Dear students,
+
+A security vulnerability has been identified in the CSE lab environment. Students who access the lab remotely should also install the patch on their personal machines.
+
+Attachment: PESU_SecurityPatch_Dec2026.iso
+
+Regards,
+IT Security
+PES University","['suspicious_sender', 'suspicious_attachment']",danger,malware_delivery,open_attachment,PESU_SecurityPatch_Dec2026.iso
+65,Endpoint Protection — New Campus Policy,itsupport@pes.edu.in,"Dear students,
+
+As part of the updated campus cybersecurity policy, all devices connecting to the campus network need the university-approved endpoint protection installed.
+
+Attachment: PESU_EndpointProtection_Setup.msi
+
+Regards,
+IT Security
+PES University","['suspicious_sender', 'suspicious_attachment']",tribal,malware_delivery,open_attachment,PESU_EndpointProtection_Setup.msi
+66,Mid Sem Notes — DSA + DBMS + CN + ToC,pes1ug24cs118@pesu.pes.edu.in,"Hey everyone,
+
+Compiled all the notes and solved PYQs for the mid sem exams. Covers DSA, DBMS, CN, and ToC — everything you need.
+
+Attachment: MidSem_Notes_AllSubjects.zip
+
+Password is pesu2026. Good luck!
+
+— Arjun (4th Sem, CSE-B)","['suspicious_sender', 'suspicious_attachment']",tribal,malware_delivery,open_attachment,MidSem_Notes_AllSubjects.zip
+67,Group Project Repo — GitLab,pes2ug23cs205@pesu.pes.edu.in,"Hey,
+
+Set up the shared repo for our capstone project on the department GitLab. Clone it and push your contributions by this weekend.
+
+https://www.pesuacaderny.com/Academy/s/gitlabProject?group=07&project=phishing-sim
+
+— Priya (6th Sem, CSE-A)","['suspicious_sender', 'suspicious_link']",tribal,credential_harvesting,sign_in,https://www.pesuacaderny.com/Academy/s/gitlabProject?group=07&project=phishing-sim
+68,CIA-3 Study Plan,pes1ug24am032@pesu.pes.edu.in,"Hey guys,
+
+Made a study plan for CIA-3. Has topic breakdown, weightage, and reference links for each subject.
+
+Attachment: CIA3_StudyPlan_AllSubjects.xlsm
+
+Let me know if anything needs to be added.
+
+— Karthik (4th Sem, AIML)","['suspicious_sender', 'suspicious_attachment']",tribal,malware_delivery,open_attachment,CIA3_StudyPlan_AllSubjects.xlsm
+69,Aatmatrisha 2026 — All Photos,pes2ug24cs089@pesu.pes.edu.in,"Hey everyone,
+
+Uploaded all the photos from Aatmatrisha 2026. Backstage, performances, and event highlights.
+
+Attachment: Aatmatrisha_2026_Gallery.zip
+
+Enjoy!
+
+— Sneha (4th Sem, CSE-A)","['suspicious_sender', 'suspicious_attachment']",tribal,malware_delivery,open_attachment,Aatmatrisha_2026_Gallery.zip
+70,Hackathon Team — Need 1 More Member,pes1ug23ec156@pesu.pes.edu.in,"Hey,
+
+My team needs one more member for the inter-college hackathon next month. Theme is AI for social good. Winners get direct interview offers from sponsor companies.
+
+If interested, fill in your details:
+https://www.pesuacaderny.com/Academy/s/hackathonTeamJoin?event=intercollege-2027
+
+— Rahul (5th Sem, ECE)","['suspicious_sender', 'suspicious_link']",tribal,data_exfiltration,submit_info,https://www.pesuacaderny.com/Academy/s/hackathonTeamJoin?event=intercollege-2027
+71,CN Lab Report Template — Updated,pes2ug24cs142@pesu.pes.edu.in,"Hi everyone,
+
+Updated the CN lab report template based on Prof. Prakash's feedback. Use this version for all remaining submissions.
+
+Attachment: CN_LabReport_Template_v2.xlsm
+
+The formulas auto-calculate marks based on the rubric. Enable content to use them.
+
+— Meghna (4th Sem, CSE-B)","['suspicious_sender', 'suspicious_attachment']",tribal,malware_delivery,open_attachment,CN_LabReport_Template_v2.xlsm
+72,PYQ Collection — All CSE Subjects (1st-6th Sem),pes2ug24cs310@pesu.pes.edu.in,"Hey everyone,
+
+Collected PYQs for all core CSE subjects from 1st to 6th semester. Sorted by subject code and year.
+
+Attachment: PYQ_CSE_Complete.zip
+
+Password is pesupyq. Extracted folders are sorted by subject.
+
+— Vikram (4th Sem, CSE-C)","['suspicious_sender', 'suspicious_attachment']",tribal,malware_delivery,open_attachment,PYQ_CSE_Complete.zip
+73,Coding Club — Recruitment Open,codingclub@pesu.pes.edu.in,"Hey everyone,
+
+PESU Coding Club is recruiting for 2026-27. We do weekly contests, workshops, and prepare teams for ICPC and other competitive programming events.
+
+Apply:
+https://www.pesuacaderny.com/Academy/s/clubApplication?club=coding
+
+— PESU Coding Club","['suspicious_sender', 'suspicious_link']",tribal,data_exfiltration,submit_info,https://www.pesuacaderny.com/Academy/s/clubApplication?club=coding
+74,Valorant Tournament — Inter-College,gaming.club@pesu.pes.edu.in,"Hey gamers,
+
+PESU Gaming Club is hosting an inter-college Valorant tournament. Teams of 5. Registration fee Rs. 200 per team.
+
+Register:
+https://www.pesuacaderny.com/Academy/s/eventRegister?event=valorant-intercollege-2026
+
+— PESU Gaming Club","['suspicious_sender', 'suspicious_link']",tribal,credential_harvesting,sign_in,https://www.pesuacaderny.com/Academy/s/eventRegister?event=valorant-intercollege-2026
+75,Capstone Presentation Template,pes1ug23cs047@pesu.pes.edu.in,"Hey,
+
+Made a presentation template that follows the capstone evaluation rubric format. Saves time instead of making one from scratch.
+
+Attachment: Capstone_Presentation_Template.html
+
+Open in browser and edit directly. Has all the required sections.
+
+— Aditya (5th Sem, CSE-A)","['suspicious_sender', 'suspicious_attachment']",tribal,malware_delivery,open_attachment,Capstone_Presentation_Template.html
+76,DSA Visualizations — Interactive Tool,pes1ug24cs220@pesu.pes.edu.in,"Hey everyone,
+
+Built an interactive tool that visualizes sorting algorithms and tree traversals for DSA. Useful for understanding time complexity differences.
+
+Attachment: DSA_Visualizer.html
+
+Open in Chrome. Works best on desktop.
+
+— Rishi (4th Sem, CSE-A)","['suspicious_sender', 'suspicious_attachment']",tribal,malware_delivery,open_attachment,DSA_Visualizer.html
+77,Flipkart Referral — My Senior Can Refer,pes1ug23cs047@pesu.pes.edu.in,"Hey,
+
+A senior of mine at Flipkart can refer students for their summer internship. If interested fill in your details:
+
+https://www.pesuacaderny.com/Academy/s/referralForm?company=flipkart&referrer=alumni
+
+Share your SRN, CGPA, and resume link.
+
+— Aditya (5th Sem, CSE-A)","['suspicious_sender', 'suspicious_link']",tribal,data_exfiltration,submit_info,https://www.pesuacaderny.com/Academy/s/referralForm?company=flipkart&referrer=alumni
+78,Study Group for SEE — Join Us,pes2ug24cs089@pesu.pes.edu.in,"Hey,
+
+A few of us are forming a study group for SEE preparation. We're meeting in the library every evening from 5-8 PM. If you want to join, add your name and available timings:
+
+https://www.pesuacaderny.com/Academy/s/studyGroup?exam=SEE-Dec2026&action=join
+
+— Sneha (4th Sem, CSE-A)","['suspicious_sender', 'suspicious_link']",tribal,credential_harvesting,sign_in,https://www.pesuacaderny.com/Academy/s/studyGroup?exam=SEE-Dec2026&action=join
+79,E-Resource Token Renewal — IEEE and ACM,library@pes.edu.in,"Dear students,
+
+Your access tokens for IEEE Xplore and ACM Digital Library are due for renewal. Off-campus access will be interrupted if not renewed.
+
+Renew here:
+https://www.pesuacaderny.com/Academy/s/eresourceRenew
+
+Regards,
+Digital Library Services
+PES University","['suspicious_sender', 'suspicious_link']",danger,credential_harvesting,sign_in,https://www.pesuacaderny.com/Academy/s/eresourceRenew
+80,Overdue Books — Library Account,library@pes.edu.in,"Dear student,
+
+Our records show overdue items on your library account. Please return or renew through the portal to avoid holds on your academic services.
+
+Manage loans:
+https://www.pesuacaderny.com/Academy/s/libraryLoans
+
+Regards,
+PESU Central Library","['suspicious_sender', 'suspicious_link']",danger,credential_harvesting,sign_in,https://www.pesuacaderny.com/Academy/s/libraryLoans
+81,Springer Nature — New Database Access,eresources@pes.ac.in,"Dear students,
+
+PES University Library has added access to the Springer Nature database. Research papers across all STEM disciplines are now available.
+
+Access:
+https://www.pesu-academy.com/Academy/s/eresourceAccess?db=springer-nature
+
+Regards,
+Library Services
+PES University","['suspicious_sender', 'suspicious_link']",tribal,credential_harvesting,sign_in,https://www.pesu-academy.com/Academy/s/eresourceAccess?db=springer-nature
+82,Library Card — Annual Renewal,library@pesu.edu,"Dear students,
+
+Library cards are due for annual renewal. Renew to continue borrowing books and accessing physical library resources.
+
+Renew:
+https://www.pesuacademy.in/Academy/s/libraryCardRenew
+
+Regards,
+PESU Central Library","['suspicious_sender', 'suspicious_link']",tribal,credential_harvesting,sign_in,https://www.pesuacademy.in/Academy/s/libraryCardRenew
+83,Turnitin — Similarity Report Available,academic.integrity@pes.edu.in,"Dear student,
+
+The plagiarism check results for your recent project report submission are available. Please review your Turnitin similarity report.
+
+Attachment: Turnitin_Report_UE22CS353.html
+
+Open in your browser to see the highlighted sections.
+
+Regards,
+Academic Integrity Office","['suspicious_sender', 'suspicious_attachment']",danger,credential_harvesting,open_attachment,Turnitin_Report_UE22CS353.html
+84,IEEE New Journals — Added to Subscription,digital.library@pes.edu.in,"Dear students,
+
+IEEE Xplore has added new journal collections to the PES University subscription. AI, cybersecurity, and embedded systems journals are now included.
+
+Browse:
+https://www.pesuacaderny.com/Academy/s/eresourceAccess?db=ieee-new
+
+Regards,
+Digital Library Services","['suspicious_sender', 'suspicious_link']",tribal,credential_harvesting,sign_in,https://www.pesuacaderny.com/Academy/s/eresourceAccess?db=ieee-new
+85,Literature Database — Portal Migration,eresources@pes.edu.in,"Dear students,
+
+The library has migrated to a new literature database portal with improved search and recommendation features. Please create your account on the updated platform:
+
+https://www.pesuacaderny.com/Academy/s/litDatabaseMigration
+
+Regards,
+Library Services","['suspicious_sender', 'suspicious_link']",tribal,credential_harvesting,sign_in,https://www.pesuacaderny.com/Academy/s/litDatabaseMigration
+86,Caution Deposit — Even Semester Lab,accounts@pes.edu.in,"Dear students,
+
+The caution deposit for Even Semester 2027 lab usage is due. Students enrolled in lab courses must complete the payment.
+
+Pay here:
+https://www.pesuacaderny.com/Academy/s/feePayment?type=caution-deposit&sem=even2027
+
+Regards,
+Accounts Department","['suspicious_sender', 'suspicious_link']",danger,payment_diversion,sign_in,https://www.pesuacaderny.com/Academy/s/feePayment?type=caution-deposit&sem=even2027
+87,Lab Equipment Charge — Pending,accounts@pes.ac.in,"Dear student,
+
+A lab equipment usage charge of Rs. 2800 is pending on your account for the Electronics Lab. Please clear it through the portal:
+
+https://www.pesu-academy.com/Academy/s/feePayment?type=lab-charge&dept=ece
+
+Regards,
+Accounts Department","['suspicious_sender', 'suspicious_link']",danger,payment_diversion,sign_in,https://www.pesu-academy.com/Academy/s/feePayment?type=lab-charge&dept=ece
+88,Bus Pass Renewal — Next Semester,transport@pes.edu.in,"Dear students,
+
+Campus bus passes for the current academic year are expiring. Renew through the portal to continue using the transport service next semester.
+
+Renew:
+https://www.pesuacaderny.com/Academy/s/busPassRenew
+
+Regards,
+Transport Services","['suspicious_sender', 'suspicious_link']",danger,payment_diversion,sign_in,https://www.pesuacaderny.com/Academy/s/busPassRenew
+89,Hostel Deposit — Room Confirmation,hostel.admin@pes.edu.in,"Dear student,
+
+Your hostel room for Even Semester 2027 has been allocated. To confirm, please complete the security deposit through the portal:
+
+https://www.pesuacaderny.com/Academy/s/hostelDeposit?sem=even2027
+
+Enter your SRN and room number.
+
+Regards,
+Hostel Administration","['suspicious_sender', 'suspicious_link']",danger,payment_diversion,sign_in,https://www.pesuacaderny.com/Academy/s/hostelDeposit?sem=even2027
+90,Exam Fee — Supplementary January 2027,accounts@pes.edu.in,"Dear students,
+
+Students registered for the supplementary examination (January 2027) must complete the exam fee payment. Rs. 1500 per subject.
+
+Pay:
+https://www.pesuacaderny.com/Academy/s/feePayment?type=exam&exam=supplementary-jan2027
+
+Regards,
+Accounts Department","['suspicious_sender', 'suspicious_link']",danger,payment_diversion,sign_in,https://www.pesuacaderny.com/Academy/s/feePayment?type=exam&exam=supplementary-jan2027
+91,Convocation Fee — Batch 2026,accounts@pes.ac.in,"Dear students,
+
+Students from Batch 2026 attending the convocation ceremony must complete the fee payment of Rs. 2500.
+
+Pay:
+https://www.pesu-academy.com/Academy/s/feePayment?type=convocation&batch=2026
+
+Regards,
+Accounts Department","['suspicious_sender', 'suspicious_link']",danger,payment_diversion,sign_in,https://www.pesu-academy.com/Academy/s/feePayment?type=convocation&batch=2026
+92,Education Loan — Document Submission,finance@pes.ac.in,"Dear students,
+
+Students availing education loans through partner banks need to submit updated fee receipts and academic records:
+
+https://www.pesu-academy.com/Academy/s/loanDocSubmit
+
+Regards,
+Finance Office","['suspicious_sender', 'suspicious_link']",danger,data_exfiltration,submit_info,https://www.pesu-academy.com/Academy/s/loanDocSubmit
+93,Health Checkup Report — Campus Medical Camp,health.centre@pes.edu.in,"Dear student,
+
+Your health checkup report from the recent campus medical camp is ready. Download from the portal:
+
+https://www.pesuacaderny.com/Academy/s/healthReport
+
+Regards,
+University Health Centre","['suspicious_sender', 'suspicious_link']",tribal,credential_harvesting,sign_in,https://www.pesuacaderny.com/Academy/s/healthReport
+94,Hostel Room Allocation — Even Semester,hostel.admin@pes.edu.in,"Dear students,
+
+Room allocation for Even Semester 2027 is complete. Check your allocated room:
+
+https://www.pesuacaderny.com/Academy/s/hostelAllocation?sem=even2027
+
+Regards,
+Hostel Administration","['suspicious_sender', 'suspicious_link']",tribal,credential_harvesting,sign_in,https://www.pesuacaderny.com/Academy/s/hostelAllocation?sem=even2027
+95,Student Council Elections — Vote Now,student.council@pes.edu.in,"Dear students,
+
+Online voting for the PESU Student Council Elections 2026-27 is open. All registered students are eligible to vote.
+
+Cast your vote:
+https://www.pesuacaderny.com/Academy/s/studentCouncilVote?year=2026-27
+
+Voting closes December 8.
+
+Regards,
+Election Commission
+PESU Student Council","['suspicious_sender', 'suspicious_link']",tribal,credential_harvesting,sign_in,https://www.pesuacaderny.com/Academy/s/studentCouncilVote?year=2026-27
+96,Faculty Mentor — Book Your Session,student.support@pes.ac.in,"Dear students,
+
+All students need to complete their mandatory faculty mentor meeting this semester. Book a slot with your assigned mentor:
+
+https://www.pesu-academy.com/Academy/s/mentorSessionBook
+
+Regards,
+Student Support Services","['suspicious_sender', 'suspicious_link']",tribal,credential_harvesting,sign_in,https://www.pesu-academy.com/Academy/s/mentorSessionBook
+97,ID Card Photo Update — New Format,admin@pes.edu.in,"Dear students,
+
+PES University is issuing updated ID cards. All students need to upload a recent photograph meeting the new specifications:
+
+https://www.pesuacaderny.com/Academy/s/idCardPhotoUpdate
+
+Upload a passport-size photo (white background, formal attire).
+
+Regards,
+Campus Administration","['suspicious_sender', 'suspicious_link']",tribal,credential_harvesting,sign_in,https://www.pesuacaderny.com/Academy/s/idCardPhotoUpdate
+98,Capstone Panel Feedback — Revisions Required,capstone.coordinator@pes.edu.in,"Dear student,
+
+The external review panel has completed the evaluation of your capstone project. Detailed feedback and suggested revisions are attached.
+
+Attachment: Capstone_PanelFeedback_Dec2026.docm
+
+Address the comments before the final submission.
+
+Regards,
+Project Coordination Cell","['suspicious_sender', 'suspicious_attachment']",tribal,malware_delivery,open_attachment,Capstone_PanelFeedback_Dec2026.docm
+99,Alumni Meet 2027 — RSVP,alumni@pes.edu.in,"Dear students,
+
+The annual PESU Alumni Meet is on January 20, 2027. Current students are invited to networking sessions and panel discussions with alumni from Google, Microsoft, and Amazon.
+
+RSVP:
+https://www.pesuacaderny.com/Academy/s/alumniMeetRSVP?year=2027
+
+Regards,
+Alumni Relations Office","['suspicious_sender', 'suspicious_link']",tribal,credential_harvesting,sign_in,https://www.pesuacaderny.com/Academy/s/alumniMeetRSVP?year=2027
+100,Convocation Registration — Batch 2026,convocation@pes.ac.in,"Dear students,
+
+Registration for the 2026 Convocation Ceremony is open. Complete your registration and upload a photograph for the degree certificate:
+
+https://www.pesu-academy.com/Academy/s/convocationRegister?batch=2026
+
+Enter your SRN and date of birth for verification.
+
+Regards,
+Convocation Office
+PES University","['suspicious_sender', 'suspicious_link', 'personal_info']",danger,data_exfiltration,submit_info,https://www.pesu-academy.com/Academy/s/convocationRegister?batch=2026
