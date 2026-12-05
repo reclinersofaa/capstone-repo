@@ -10,7 +10,7 @@ The repo holds **two model generations side by side**. v1 is the original, untou
 | Corpus | `master_emails.csv` (250) | `master_emails_v2.csv` (1,595) | `master_emails_v3.csv` (1,595; + `attachments`, audit cols) |
 | Cue rules | 9 cues | 9 cues, short prompt | 10 cues, `src/cue_rules_v3.py` |
 | Cue cache | `data/cue_cache/` | `data/cue_cache_v2/` | `data/cue_cache_v3/` |
-| Results | `simulation_results.csv` (37,500) | `simulation_results_v2.csv` (239,250) | `simulation_results_v3.csv` (239,250) |
+| Results | `simulation_results.csv` (37,500) | `simulation_results_v2.csv` (239,250) | `simulation_results_v3.csv` (255,200; 32-student cohort, Dec 2026) · `simulation_results_v3_corporate.csv` (239,250; archived 30 employees) |
 | Analysis | `05_agent_simulation.ipynb` | `06_agent_simulation_v2.ipynb` | `scripts/run_v3.py` → `results/v3_comparison.md` |
 | Entry point | notebook | `run_demo.py` | `rewrite_links_v3.py` → `validate_dataset.py` → `run_v3.py` |
 
@@ -147,7 +147,7 @@ One row per (agent × hour × email). v1 columns plus: `base_suspicion_threshold
 | `compute_flawed_perception_level()` | [0,1] | `Fatigue·(1−JP)·(1−λ_PV·PV)` |
 | `get_cue_fpl(cue)` | [0.02,0.90] | `FPL·(1−CueStrength)` + URL age/edu penalty, exposure bonus |
 | `compute_p_click()` | [0,1] | **reporting index only** — centred sigmoid, does not drive decisions |
-| `advance_workday(hour)` | None | integrates F_dynamic from 8am → `hour`; sets dynamic threshold |
+| `advance_workday(hour)` | None | integrates F_dynamic from `DAY_START` (8am for both `AgentV2` and `StudentAgent`) → `hour`; sets dynamic threshold |
 
 **Key design notes**
 - `advance_workday` **recomputes F_dynamic from scratch** each call (integrates 8am→hour). This makes it order-independent and free of the double-count a stateful accumulator suffers. `F_dynamic == 0` exactly at 8am.

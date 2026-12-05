@@ -85,23 +85,21 @@
   <!-- 1. Intro essay + consent -->
   <section id="intro" class="panel essay">
     <h1>Can you spot a phishing email?</h1>
-    <p>Thank you for helping our capstone research. This short quiz shows you ten emails, five phishing and five legitimate. For each one, decide whether it is phishing or legitimate, then read what the model found in the message.</p>
+    <p>Thank you for helping our capstone research. This quiz shows you 30 emails, some phishing and some legitimate, many of them about campus life, placements and coursework. It takes about 10 to 15 minutes. For each one, decide whether it is phishing or legitimate. You will not see whether you were right until the end: after the last email you get your score, the correct answers and what the model found in each message. This keeps earlier answers from coaching later ones.</p>
     <h3>Why we are doing this</h3>
-    <p>Our project simulates how employees in different departments respond to phishing. The simulation needs realistic inputs, and it is only as good as the evidence behind it. Your answers, and how long you take to answer, let us check how the simulated employees' assumptions compare with how people actually judge these emails.</p>
+    <p>Our project simulates how B.Tech Computer Science students in each year of study respond to phishing. The simulation needs realistic inputs, and it is only as good as the evidence behind it. Your answers, and how long you take to answer, let us check how the simulated students' assumptions compare with how real students judge the same emails.</p>
     <h3>What we record</h3>
-    <p>For each question we record: your answer, whether it was right, and how many milliseconds you took. If you choose, you also tell us your department. We assign a random anonymous ID that is stored in this browser. We do not record your name, your email address, or anything you type in other fields.</p>
+    <p>For each question we record: your answer, whether it was right, and how many milliseconds you took. If you choose, you also tell us your year of study. We assign a random anonymous ID that is stored in this browser. We do not record your name, your email address, or anything you type in other fields.</p>
     <h3>Things to know</h3>
     <p>Every link and attachment in these emails is fictional and inert. These emails are part of an academic phishing-detection research showcase. The phishing links use invented names on domains that did not resolve to any website when we checked (IP-style links use addresses reserved for documentation); every URL is an inert, non-clickable research artifact shown as plain text. Do not type any of them into a browser. Attachments are shown as file names only: no file is attached or downloadable. Please do not type real passwords or personal details anywhere in this quiz. Taking part is voluntary, and you can stop at any time by closing the tab. Responses already submitted can be withdrawn by sending the anonymous ID shown on the final screen to the team.</p>
-    <label for="dept">Your department (optional)</label>
+    <label for="dept">Your year of study (optional)</label>
     <select id="dept">
       <option value="">Prefer not to say</option>
-      <option>Finance &amp; Accounts Payable</option>
-      <option>IT Service Desk</option>
-      <option>Human Resources</option>
-      <option>Regional Sales</option>
-      <option>Operations &amp; Logistics (shift)</option>
-      <option>Customer Support (contact centre)</option>
-      <option>Other / not listed</option>
+      <option>Year 1 (B.Tech CS)</option>
+      <option>Year 2 (B.Tech CS)</option>
+      <option>Year 3 (B.Tech CS)</option>
+      <option>Year 4 (B.Tech CS)</option>
+      <option>Other / not a B.Tech CS student</option>
     </select>
     <p class="muted">Your anonymous ID for withdrawal: <span id="pidIntro"></span></p>
     <label class="check"><input type="checkbox" id="consent"> <span>I have read this, I am 18 or older, and I agree to take part and for my anonymous answers and timings to be used for this capstone research.</span></label>
@@ -142,6 +140,8 @@
       <div><div class="k">Phishing correct</div><div class="v" id="phishAcc"></div></div>
       <div><div class="k">Legit correct</div><div class="v" id="legitAcc"></div></div>
     </div>
+    <h2>Your answers, with what the model found</h2>
+    <div id="review"></div>
     <p class="muted">Your anonymous ID: <span id="pid"></span>. Keep it if you want to withdraw your answers later.</p>
     <p class="muted" id="saveState"></p>
     <div class="row"><a class="btn ghost" href="index.html">See the simulation results</a></div>
@@ -220,11 +220,16 @@
     var rec = {participant_id: pid, consent_at: consentAt, question: idx + 1, email_id: it.email_id,
                is_phishing: it.is_phishing, answer: choice ? 'phishing' : 'legitimate',
                correct: correct ? 1 : 0, response_ms: ms, long_pause: ms > 120000 ? 1 : 0,
-               department: $('dept').value || 'not_given', ts: new Date().toISOString()};
+               department: $('dept').value || 'not_given', academic_year: yearOf($('dept').value),
+               ts: new Date().toISOString()};
     answers.push(rec);
     sendRecord(rec);
-    showReveal(it, correct);
+    // Blind mode: no verdict or model cues during the test; everything is shown on the final screen.
+    if (idx < items.length - 1) { idx++; showQuestion(); } else { showFinal(); }
   }
+
+  // 1-4 for "Year N (B.Tech CS)", else null. The server re-derives it; this copy is for local use.
+  function yearOf(v){ var m = /^Year ([1-4]) \(B\.Tech CS\)$/.exec(v || ''); return m ? +m[1] : null; }
 
   function showReveal(it, correct){
     var v = $('verdict');
@@ -281,6 +286,16 @@
     $('legitAcc').textContent = lg.filter(function(a){ return a.correct; }).length + ' / ' + lg.length;
     $('pid').textContent = pid;
     $('counter').textContent = '';
+    var byId = {}; items.forEach(function(it){ byId[it.email_id] = it; });
+    var esc = function(x){ return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); };
+    $('review').innerHTML = answers.map(function(a, i){
+      var it = byId[a.email_id] || {}, cues = it.model_cues || [];
+      var cueHtml = cues.length
+        ? cues.map(function(c){ return '<div class="cue"><span class="tag">' + c.replace(/_/g,' ') + '</span>' + cueHelp(c) + '</div>'; }).join('')
+        : '<div class="none">The model found no red-flag cues in this email.' + (it.is_phishing ? ' Many phishing emails look like this, which is part of why they work.' : '') + '</div>';
+      return '<div class="verdict ' + (a.correct ? 'right' : 'wrong') + '"><b>' + (i + 1) + '. ' + esc(it.subject || '') + '</b><br>' +
+             'You said ' + a.answer + '; it was ' + (it.is_phishing ? 'phishing' : 'legitimate') + '. ' + (a.correct ? 'Correct.' : 'Not quite.') + '</div>' + cueHtml;
+    }).join('');
     show('final');
   }
 

@@ -3,13 +3,13 @@
 ```
                 avg_cues  click_rate  rank  ci_lo  ci_hi  p_rank1  v2_click  v2_rank  v2_cues
 source                                                                                       
-ceas08             2.100       0.958     1  0.925  0.986    0.998     0.945      1.0    2.208
-hybrid_vtriad      2.733       0.876     2  0.824  0.926    0.002     0.861      2.0    2.450
-phishbowl          2.625       0.837     3  0.768  0.903    0.000     0.732      3.0    3.102
-nazario            3.509       0.567     4  0.487  0.646    0.000     0.533      4.0    3.573
-multi_llm          3.773       0.447     5  0.381  0.518    0.000     0.277      6.0    4.493
-nigerian_fraud     4.544       0.334     6  0.245  0.423    0.000     0.303      5.0    4.656
-plain_llm          4.645       0.271     7  0.201  0.348    0.000     0.185      7.0    4.873
+ceas08             2.100       0.955     1  0.921  0.986    0.998     0.945      1.0    2.208
+hybrid_vtriad      2.733       0.870     2  0.816  0.923    0.002     0.861      2.0    2.450
+phishbowl          2.625       0.828     3  0.756  0.897    0.000     0.732      3.0    3.102
+nazario            3.509       0.547     4  0.467  0.628    0.000     0.533      4.0    3.573
+multi_llm          3.773       0.432     5  0.365  0.503    0.000     0.277      6.0    4.493
+nigerian_fraud     4.544       0.325     6  0.236  0.416    0.000     0.303      5.0    4.656
+plain_llm          4.645       0.257     7  0.187  0.336    0.000     0.185      7.0    4.873
 ```
 
 ## summary
@@ -20,21 +20,21 @@ plain_llm          4.645       0.271     7  0.201  0.348    0.000     0.185     
  "vtriad_rank": 2,
  "benign_FPR": 0.0,
  "benign_emails_with_any_cue": 0.13676286072772897,
- "within_agent_workday_delta": 0.033918128654970764,
- "workday_positive_agents": "30/30",
+ "within_agent_workday_delta": 0.023809523809523798,
+ "workday_positive_agents": "31/32",
  "spearman_cues_click": -0.9642857142857145,
  "fatigue_tertiles": {
-  "Low": 0.6061,
-  "Medium": 0.6125,
-  "High": 0.6331
+  "Low": 0.6005,
+  "Medium": 0.6025,
+  "High": 0.6165
  },
  "bootstrap_top_source_share": {
   "ceas08": 0.9975,
   "hybrid_vtriad": 0.0025
  },
- "decisions": 239250,
+ "decisions": 255200,
  "emails": 1595,
- "minutes": 26.4
+ "minutes": 0.6
 }
 ```
 
@@ -72,12 +72,13 @@ trec07_ham          0.0
 ## robustness (40/source subsample)
 
 ```
-         test top_source  vtriad_click  vtriad_rank  within_delta  FPR
-      seed=42     ceas08         0.845            2         0.038  0.0
-       seed=1     ceas08         0.843            2         0.032  0.0
-       seed=7     ceas08         0.849            2         0.034  0.0
-  drift K=1.0     ceas08         0.843            2         0.026  0.0
-  drift K=3.0     ceas08         0.871            2         0.209  0.0
-lambda_PV=0.5     ceas08         0.846            2         0.039  0.0
-lambda_PV=0.9     ceas08         0.843            2         0.034  0.0
+         test top_source  vtriad_click  vtriad_rank  y1_click  y2_click  y3_click  y4_click  within_delta  FPR
+      seed=42     ceas08         0.835            2     0.623     0.612     0.601     0.586         0.025  0.0
+       seed=1     ceas08         0.835            2     0.625     0.612     0.602     0.586         0.023  0.0
+       seed=7     ceas08         0.839            2     0.626     0.613     0.601     0.586         0.028  0.0
+  drift K=1.0     ceas08         0.835            2     0.623     0.612     0.601     0.586         0.025  0.0
+  drift K=3.0     ceas08         0.864            2     0.660     0.649     0.639     0.625         0.213  0.0
+lambda_PV=0.3     ceas08         0.838            2     0.627     0.616     0.609     0.592         0.033  0.0
+lambda_PV=0.5     ceas08         0.836            2     0.625     0.614     0.605     0.590         0.029  0.0
+lambda_PV=0.7     ceas08         0.835            2     0.623     0.612     0.601     0.586         0.025  0.0
 ```

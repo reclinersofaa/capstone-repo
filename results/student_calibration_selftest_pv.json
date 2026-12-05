@@ -1,0 +1,30 @@
+{
+ "fitted": {
+  "threshold_frac": 0.425,
+  "perceived_vulnerability": {
+   "Year 1 (Freshers)": 1.0,
+   "Year 2 (Sophomores)": 0.95,
+   "Year 3 (Pre-final)": 1.0,
+   "Year 4 (Final-year)": 0.95
+  }
+ },
+ "prior": {
+  "threshold_frac": 0.5,
+  "perceived_vulnerability": {
+   "Year 1 (Freshers)": 0.3,
+   "Year 2 (Sophomores)": 0.38,
+   "Year 3 (Pre-final)": 0.47,
+   "Year 4 (Final-year)": 0.55
+  }
+ },
+ "rmse_train_fitted": 0.11510361676590616,
+ "rmse_heldout_fitted": 0.12632171597126887,
+ "rmse_heldout_prior": 0.19067072159635332,
+ "participants": {
+  "train": 16,
+  "heldout": 16
+ },
+ "fit_pv": true,
+ "adopt": true,
+ "warning": "perceived vulnerability is weakly identifiable at this sample size; see the docstring"
+}

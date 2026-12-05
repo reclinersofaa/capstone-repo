@@ -35,7 +35,7 @@ from src.cue_rules_v3 import format_prompt, parse_cues, apply_absent_field_rules
 
 OLLAMA_MODEL = os.getenv("SCORER_OLLAMA_MODEL", "gemma4:12b")
 LIVE_CACHE = str(ROOT / "data" / "cue_cache_live_v3")   # kept separate from the published cache
-HOURS = [8.0, 10.0, 12.0, 14.0, 16.0]
+HOURS = [8.0, 10.0, 12.0, 14.0, 16.0]   # 8am-4pm (StudentAgent.day_hours(), PES timetable start)
 HOUR_LABELS = {8: "8am", 10: "10am", 12: "12pm", 14: "2pm", 16: "4pm"}
 _URL_RE = re.compile(r"https?://\S+", re.I)
 
@@ -112,19 +112,21 @@ def extract_cues(subject: str, sender: str, body: str, attachments: str = "") ->
 # ---------------------------------------------------------------------------
 # The scorer (no model — pure v2 simulation)
 # ---------------------------------------------------------------------------
-def _get_agents(n=30, seed=42):
+def _get_agents(n=32, seed=42):
+    """The fixed 32-student cohort (src/scenarios.py YEAR_GROUPS), the same population as the
+    headline run. `n` and `seed` are kept for API compatibility; the cohort is deterministic."""
     global _AGENTS
-    if _AGENTS is None or len(_AGENTS) != n:
-        from src.agent_v2 import build_correlated_agents
-        _AGENTS = build_correlated_agents(n, seed=seed)
+    if _AGENTS is None:
+        from src.scenarios import build_student_agents
+        _AGENTS = build_student_agents()
     return _AGENTS
 
 
-def score_email(cues, n_agents=30, seed=42, hours=None) -> dict:
+def score_email(cues, n_agents=32, seed=42, hours=None) -> dict:
     """
-    Run `cues` through `n_agents` copula-correlated agents at each workday hour,
+    Run `cues` through the 32-student cohort at each hour of the 8am-4pm day,
     mirroring run_simulation_v2's loop exactly (reset -> advance -> seeded loop rng).
-    Returns per-hour click rate + overall + the 8am→4pm delta.
+    Returns per-hour click rate + overall + the 8am->4pm delta.
     """
     from src.decision_loop import simulate_email
     hours = hours or HOURS

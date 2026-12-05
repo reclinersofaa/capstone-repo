@@ -6,6 +6,7 @@ Run from the repo root:
 Then open http://localhost:8000
 """
 import json
+import re
 import time
 from pathlib import Path
 
@@ -24,7 +25,12 @@ app = FastAPI(title="PES Capstone PW26_SVM_01: showcase and quiz", version="2.0"
 
 MAX_BODY = 4096
 ANSWERS = {"phishing", "legitimate"}
+# Accepted values for the quiz's "department" field. Since the Dec 2026 student pivot it holds the
+# participant's year of study (scripts/calibrate_student_priors.py reads the digit); the old
+# corporate department names stay accepted so earlier logged responses still validate.
 DEPARTMENTS = {
+    "Year 1 (B.Tech CS)", "Year 2 (B.Tech CS)", "Year 3 (B.Tech CS)", "Year 4 (B.Tech CS)",
+    "Other / not a B.Tech CS student",
     "Finance & Accounts Payable", "IT Service Desk", "Human Resources", "Regional Sales",
     "Operations & Logistics (shift)", "Customer Support (contact centre)", "Other / not listed",
     "not_given",
@@ -52,7 +58,7 @@ class EmailIn(BaseModel):
     sender: str = ""
     body: str = ""
     attachments: str = ""   # metadata only: filename(s), e.g. "Invoice_2291.pdf.exe" — never a file
-    n_agents: int = 30
+    n_agents: int = 32
 
 
 @app.get("/api/health")
@@ -115,13 +121,17 @@ async def quiz_response(request: Request):
         return JSONResponse(status_code=400, content={"error": "Unknown item, answer, or timing."})
     if dept not in DEPARTMENTS:
         dept = "not_given"
+    # academic_year (1-4, else null) is derived server-side from the validated dropdown value, so
+    # the log can go straight into scripts/calibrate_student_priors.py.
+    m = re.fullmatch(r"Year ([1-4]) \(B\.Tech CS\)", dept)
+    academic_year = int(m.group(1)) if m else None
     is_phishing = KEY[eid]
     correct = int((answer == "phishing") == bool(is_phishing))   # recomputed here, never trusted
     stored = {
         "participant_id": pid, "consent_at": str(rec.get("consent_at", ""))[:40],
         "question": q, "email_id": eid, "is_phishing": is_phishing, "answer": answer,
         "correct": correct, "response_ms": ms, "long_pause": int(ms > 120_000),
-        "department": dept, "received_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
+        "department": dept, "academic_year": academic_year, "received_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
     }
     RESPONSES.parent.mkdir(parents=True, exist_ok=True)
     with RESPONSES.open("a", encoding="utf-8") as f:

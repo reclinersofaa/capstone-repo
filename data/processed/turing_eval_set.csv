@@ -1,0 +1,1009 @@
+email_id,subject,sender,body,extracted_urls,source,actual_class,attachments,link_technique,attachment_technique,raw_id,vtriad_tactic,attack_goal,requested_action
+9101,CN Unit 4 — Revised Slides,n.varadan@halvorixtech.edu.in,"Dear all,
+
+I have uploaded the revised slides for Computer Networks Unit 4 (Transport Layer). These include the corrections we discussed today regarding TCP congestion control and sliding window protocols.
+
+Please go through them before Thursday's class:
+https://www.halvorixacaderny.com/Academy/s/resourceDownload?dept=cse&course=HX22CS352&unit=4
+
+Regards,
+Prof. Varadan
+Dept. of CSE, Halvorix Institute of Technology",https://www.halvorixacaderny.com/Academy/s/resourceDownload?dept=cse&course=HX22CS352&unit=4,student_vtriad,1,,typosquat,,1,tribal,credential_harvesting,sign_in
+9102,OS Lab Manual — Revised for CIA-3,harish.kamath@halvorixtech.edu.in,"Dear students,
+
+The Operating Systems lab manual has been updated for CIA-3. Experiments 7 through 10 have modified expected outputs and viva questions.
+
+Download and review before your next lab session.
+
+Best,
+Prof. Harish Kamath
+Dept. of CSE, Halvorix Institute of Technology",,student_vtriad,1,OS_LabManual_CIA3_Revised.docm|application/vnd.ms-word.document.macroEnabled.12|270,,macro_enabled,2,tribal,malware_delivery,open_attachment
+9103,DSA Question Bank — All Units (SEE Prep),lavanya.iyer@halvorixtech.edu.in,"Dear all,
+
+As discussed, sharing the question bank for Design and Analysis of Algorithms (HX22CS251). Covers all units with theory and coding questions from the last five years.
+
+Download from the portal:
+https://www.halvorixacaderny.com/Academy/s/resourceDownload?course=HX22CS251&type=questionbank
+
+Come prepared with doubts for Monday's revision class.
+
+Best regards,
+Dr. Lavanya Iyer
+Dept. of CSE",https://www.halvorixacaderny.com/Academy/s/resourceDownload?course=HX22CS251&type=questionbank,student_vtriad,1,,typosquat,,3,tribal,credential_harvesting,sign_in
+9104,ML Assignment 4 — Updated Grading Sheet,rekha.joshi@halvorixtech.edu.in,"Hi all,
+
+The grading sheet for Machine Learning Assignment 4 has been updated. The previous version had a formula issue in the evaluation section. Use this version for your final submission.
+
+Regards,
+Prof. Rekha Joshi
+Dept. of CSE, Halvorix Institute of Technology",,student_vtriad,1,ML_Assignment4_GradingSheet.xlsm|application/vnd.ms-excel.sheet.macroEnabled.12|169,,macro_enabled,4,tribal,malware_delivery,open_attachment
+9105,DBMS Assignment 2 — Resubmission Window,sanjay.pillai@halvorixtech.edu.in,"Dear students,
+
+Some Assignment 2 (HX22CS252) submissions did not sync properly due to a portal issue on November 28. If your submission status still shows pending, please resubmit here:
+
+https://www.halvorixacaderny.com/Academy/s/assignmentUpload?course=HX22CS252&assignment=2
+
+Window closes Friday 5 PM.
+
+Regards,
+Prof. Sanjay Pillai
+Dept. of CSE",https://www.halvorixacaderny.com/Academy/s/assignmentUpload?course=HX22CS252&assignment=2,student_vtriad,1,,typosquat,,5,tribal,credential_harvesting,sign_in
+9106,ER Diagrams — Interactive Solutions,mohan.shetty@halvorixtech.edu.in,"Hi all,
+
+Sharing the ER diagram solutions and normalization worked examples from this week. I have added interactive SQL visualizations that should help with understanding.
+
+Open in Chrome for the best experience.
+
+Regards,
+Prof. Mohan Shetty
+Dept. of CSE",,student_vtriad,1,DBMS_ER_Solutions_Interactive.html|text/html|33,,html_smuggling,6,tribal,malware_delivery,open_attachment
+9107,ToC CIA-2 Marks Published,arvind.s@halvorixtech.edu.in,"Dear all,
+
+CIA-2 marks for Theory of Computation (HX22CS351) have been uploaded. Check your marks and raise discrepancies by Friday through the portal:
+
+https://www.halvorixacaderny.com/Academy/s/marksView?exam=CIA2&course=HX22CS351
+
+Regards,
+Prof. Arvind S
+Dept. of CSE",https://www.halvorixacaderny.com/Academy/s/marksView?exam=CIA2&course=HX22CS351,student_vtriad,1,,typosquat,,7,tribal,credential_harvesting,sign_in
+9108,Reference Paper — Capstone Literature Survey,shalini.bhat@halvorixtech.edu.in,"Hi,
+
+Sharing the reference paper we discussed during last week's project meeting. Relevant for the related works section of your capstone report. Annotate the sections applicable to your methodology.
+
+Regards,
+Dr. Shalini Bhat
+Dept. of CSE",,student_vtriad,1,Survey_AnomalyDetection_DL_2024.docm|application/vnd.ms-word.document.macroEnabled.12|275,,macro_enabled,8,tribal,malware_delivery,open_attachment
+9109,Even Semester 2027 — Capstone Guidelines,ashok.n@halvorix.ac.in,"Dear students,
+
+The project guidelines and evaluation rubric for Even Semester 2027 capstone projects are finalized. All groups must review and confirm their project title by next week.
+
+Download from:
+https://www.halvorix-academy.com/Academy/s/capstoneGuidelines?sem=even2027
+
+Best,
+Prof. Ashok N
+Capstone Coordinator, Dept. of CSE",https://www.halvorix-academy.com/Academy/s/capstoneGuidelines?sem=even2027,student_vtriad,1,,combosquat,,9,tribal,credential_harvesting,sign_in
+9110,Compiler Design — Mid Sem Solutions (Annotated),n.varadan@halvorixtech.edu,"Dear all,
+
+Here are the annotated mid semester solutions for Compiler Design (HX22CS343). Each solution has the marking scheme so you know where marks were deducted.
+
+Regards,
+Prof. Varadan
+Dept. of CSE",,student_vtriad,1,CD_MidSem_Solutions_Annotated.docm|application/vnd.ms-word.document.macroEnabled.12|156,,macro_enabled,10,tribal,malware_delivery,open_attachment
+9111,CN Lab Internal Marks — Correction,arvind.s@halvorixtech.edu.in,"Dear students,
+
+There was a discrepancy in the CN lab internal marks uploaded last week. The corrected marks are now on the portal. Please verify yours:
+
+https://www.halvorixacaderny.com/Academy/s/marksView?exam=labInternal&course=HX22CS352
+
+If there are still issues, email me directly.
+
+Regards,
+Prof. Arvind S",https://www.halvorixacaderny.com/Academy/s/marksView?exam=labInternal&course=HX22CS352,student_vtriad,1,,typosquat,,11,tribal,credential_harvesting,sign_in
+9112,SE Peer Review — Submission Open,sanjay.pillai@halvorixtech.edu.in,"Dear all,
+
+As part of the Software Engineering (HX22CS353) coursework, each student needs to submit a peer review for their assigned group project. The form is on the portal:
+
+https://www.halvorixacaderny.com/Academy/s/peerReview?course=HX22CS353
+
+Deadline is Sunday. Incomplete reviews will affect CIA-3.
+
+Regards,
+Prof. Sanjay Pillai",https://www.halvorixacaderny.com/Academy/s/peerReview?course=HX22CS353,student_vtriad,1,,typosquat,,12,tribal,credential_harvesting,sign_in
+9113,Mini Project — Evaluation Rubric,ashok.n@halvorix.ac.in,"Dear all,
+
+The evaluation rubric for the 5th semester mini project has been uploaded. All teams should review the criteria before the demo scheduled next week.
+
+Best,
+Prof. Ashok N
+Project Coordinator",,student_vtriad,1,MiniProject_EvalRubric_5thSem.xlsm|application/vnd.ms-excel.sheet.macroEnabled.12|151,,macro_enabled,13,tribal,malware_delivery,open_attachment
+9114,Research Methodology — Lecture Notes,shalini.bhat@halvorixtech.edu.in,"Dear students,
+
+Sharing the complete lecture notes for Research Methodology (HX22CS391). These cover citation formats, literature review structure, and the research paper writing process.
+
+Download:
+https://www.halvorixacaderny.com/Academy/s/resourceDownload?course=HX22CS391&type=notes
+
+Dr. Shalini Bhat",https://www.halvorixacaderny.com/Academy/s/resourceDownload?course=HX22CS391&type=notes,student_vtriad,1,,typosquat,,14,tribal,credential_harvesting,sign_in
+9115,DBMS CIA-2 — Corrected Answer Key,mohan.shetty@halvorixtech.edu,"Dear all,
+
+The corrected answer key for CIA-2 (DBMS) is ready. Errors in questions 3 and 7 have been fixed. Please check if your marks need revision.
+
+Open in your browser to view the SQL query explanations.
+
+Regards,
+Prof. Mohan Shetty",,student_vtriad,1,DBMS_CIA2_AnswerKey_Corrected.html|text/html|5,,html_smuggling,15,tribal,malware_delivery,open_attachment
+9116,Corvane — On-Campus Drive Registration Open,placementsupport@halvorixtech.edu.in,"Dear students,
+
+Corvane has confirmed an on-campus hiring drive for SDE Intern and SDE-I roles. Eligible students (CSE and AIML, CGPA 8.0+) must register on the placement portal to participate.
+
+Register here:
+https://www.halvorixacaderny.com/Academy/s/placementRegister?company=corvane&drive=oncampus2027
+
+Registration closes this Friday. Only registered students will receive the online assessment link.
+
+Regards,
+Training and Placement Cell
+Halvorix Institute of Technology",https://www.halvorixacaderny.com/Academy/s/placementRegister?company=corvane&drive=oncampus2027,student_vtriad,1,,typosquat,,16,tribal,credential_harvesting,sign_in
+9117,Nimbrelle — Interview Schedule Released,placementsupport@halvorixtech.edu.in,"Dear students,
+
+The interview schedule for Nimbrelle campus hiring has been released. Students who cleared the online assessment should check their allotted slot and confirm attendance through the portal:
+
+https://www.halvorixacaderny.com/Academy/s/interviewSchedule?company=nimbrelle&batch=2027
+
+Regards,
+Training and Placement Cell
+Halvorix Institute of Technology",https://www.halvorixacaderny.com/Academy/s/interviewSchedule?company=nimbrelle&batch=2027,student_vtriad,1,,typosquat,,17,tribal,credential_harvesting,sign_in
+9118,Talvoro — Resume Upload for SDE Internship,hxplacements@halvorixtech.edu.in,"Dear students,
+
+Talvoro has requested updated resumes from shortlisted candidates for the SDE Internship 2027 program. Upload your resume in PDF format through the placement portal:
+
+https://www.halvorixacaderny.com/Academy/s/resumeUpload?company=talvoro&role=sde-intern
+
+Single-page format only. Use the template shared earlier.
+
+Regards,
+Training and Placement Cell
+Halvorix Institute of Technology",https://www.halvorixacaderny.com/Academy/s/resumeUpload?company=talvoro&role=sde-intern,student_vtriad,1,,typosquat,,18,tribal,data_exfiltration,submit_info
+9119,Quentara Digital — PPO Acceptance,placementsupport@halvorixtech.edu.in,"Dear students,
+
+Students who received a Pre-Placement Offer from Quentara Digital should log in to the placement portal and complete the acceptance form. The confirmation window is open until end of this month.
+
+https://www.halvorixacaderny.com/Academy/s/ppoAccept?company=quentara-digital
+
+Regards,
+Training and Placement Cell
+Halvorix Institute of Technology",https://www.halvorixacaderny.com/Academy/s/ppoAccept?company=quentara-digital,student_vtriad,1,,typosquat,,19,tribal,credential_harvesting,sign_in
+9120,Brixelon Power Programmer — Assessment Link,placementsupport@halvorixtech.edu,"Dear students,
+
+Brixelon has shared the link for the online aptitude assessment for the Power Programmer role. All registered students must complete the test within the scheduled window.
+
+Access the test:
+https://www.halvorixacademy.co/Academy/s/onlineAssessment?company=brixelon&role=power-programmer
+
+Regards,
+Training and Placement Cell
+Halvorix Institute of Technology",https://www.halvorixacademy.co/Academy/s/onlineAssessment?company=brixelon&role=power-programmer,student_vtriad,1,,cctld_lookalike,,20,tribal,credential_harvesting,sign_in
+9121,Halden & Pryce Coding Challenge — Registration,placementsupport@halvorixtech.edu.in,"Dear students,
+
+Halden & Pryce is conducting a coding challenge as part of their campus hiring process. All branches with CGPA 7.5+ are eligible.
+
+Register:
+https://www.halvorixacaderny.com/Academy/s/placementRegister?company=halden-pryce&event=coding-challenge
+
+The challenge is next Wednesday.
+
+Regards,
+Training and Placement Cell
+Halvorix Institute of Technology",https://www.halvorixacaderny.com/Academy/s/placementRegister?company=halden-pryce&event=coding-challenge,student_vtriad,1,,typosquat,,21,tribal,credential_harvesting,sign_in
+9122,Updated Resume Template — Placement 2027,tpc.coordinator@halvorixtech.edu.in,"Dear students,
+
+The placement cell has updated the standard resume template for placement season 2027. All students appearing for campus placements must use this format going forward.
+
+Regards,
+Training and Placement Cell
+Halvorix Institute of Technology",,student_vtriad,1,HIT_Resume_Template_2027.docm|application/vnd.ms-word.document.macroEnabled.12|48,,macro_enabled,22,tribal,malware_delivery,open_attachment
+9123,Zentaro — Pre-Placement Talk RSVP,placement.cell@halvorix.ac.in,"Dear students,
+
+Zentaro has confirmed their campus visit. The pre-placement talk will be on December 12 at 2 PM in the Main Auditorium (Main Campus). Registered students should confirm attendance:
+
+https://www.halvorix-academy.com/Academy/s/eventRSVP?company=zentaro&event=ppt
+
+Regards,
+Training and Placement Cell
+Halvorix Institute of Technology",https://www.halvorix-academy.com/Academy/s/eventRSVP?company=zentaro&event=ppt,student_vtriad,1,,combosquat,,23,tribal,credential_harvesting,sign_in
+9124,Mock Interview Slots — Book Now,placementsupport@halvorixtech.edu.in,"Dear students,
+
+The placement cell has arranged mock interview sessions with industry professionals for placement preparation. Slots are limited — book early.
+
+Book your slot:
+https://www.halvorixacaderny.com/Academy/s/mockInterview?action=bookSlot
+
+Regards,
+Training and Placement Cell
+Halvorix Institute of Technology",https://www.halvorixacaderny.com/Academy/s/mockInterview?action=bookSlot,student_vtriad,1,,typosquat,,24,tribal,credential_harvesting,sign_in
+9125,Orvine Labs Hackathon — Team Registration,hxplacements@halvorixtech.edu.in,"Dear students,
+
+Orvine Labs is sponsoring an inter-college hackathon in partnership with Halvorix Institute of Technology. Teams of 2-4 can register. Winners get direct interview opportunities with Orvine.
+
+Register your team:
+https://www.halvorixacaderny.com/Academy/s/eventRegister?event=orvine-hackathon-2027
+
+All team members need to verify their student status during registration.
+
+Regards,
+Training and Placement Cell",https://www.halvorixacaderny.com/Academy/s/eventRegister?event=orvine-hackathon-2027,student_vtriad,1,,typosquat,,25,tribal,data_exfiltration,submit_info
+9126,Career Fair 2027 — Pre-Registration Open,placementsupport@halvorixtech.edu,"Dear students,
+
+The annual Halvorix Career Fair 2027 is on January 15. Companies confirmed include Corvane, Nimbrelle, Talvoro, Kartvela, Trellisys, and Lumacraft among others.
+
+Pre-register for priority interview scheduling:
+https://www.halvorixacademy.co/Academy/s/careerFair?action=preRegister&year=2027
+
+Upload your latest resume during registration.
+
+Regards,
+Training and Placement Cell",https://www.halvorixacademy.co/Academy/s/careerFair?action=preRegister&year=2027,student_vtriad,1,,cctld_lookalike,,26,tribal,credential_harvesting,sign_in
+9127,Ashgrove Capital — PPT on December 10,placementsupport@halvorixtech.edu.in,"Dear students,
+
+Ashgrove Capital will be conducting a pre-placement talk on December 10 at 3 PM in Seminar Hall B (Main Campus). Open to students interested in quantitative and technology roles.
+
+RSVP:
+https://www.halvorixacaderny.com/Academy/s/eventRSVP?company=ashgrove-capital&event=ppt
+
+Regards,
+Training and Placement Cell",https://www.halvorixacaderny.com/Academy/s/eventRSVP?company=ashgrove-capital&event=ppt,student_vtriad,1,,typosquat,,27,tribal,credential_harvesting,sign_in
+9128,Summer Internship — NOC Form,placement.cell@halvorix.ac.in,"Dear students,
+
+Students who have secured internship offers for Summer 2027 need to submit the No Objection Certificate to the placement cell. The updated form is attached.
+
+Fill in your details and submit the signed copy to the placement office (Room 204, C Block).
+
+Regards,
+Training and Placement Cell",,student_vtriad,1,Internship_NOC_Form_2027.docm|application/vnd.ms-word.document.macroEnabled.12|203,,macro_enabled,28,tribal,malware_delivery,open_attachment
+9129,Congratulations — Shortlisted for Corvane Coding Round,placementsupport@halvorixtech.edu.in,"Dear student,
+
+Based on your resume and CGPA, you have been shortlisted for the Corvane SDE Intern coding round. The online assessment is scheduled for December 14.
+
+Please confirm your participation and review the test format on the portal:
+https://www.halvorixacaderny.com/Academy/s/placementConfirm?company=corvane&round=coding
+
+Do not share this link with other students. Each link is unique to your SRN.
+
+Regards,
+Training and Placement Cell
+Halvorix Institute of Technology",https://www.halvorixacaderny.com/Academy/s/placementConfirm?company=corvane&round=coding,student_vtriad,1,,typosquat,,29,visceral,credential_harvesting,sign_in
+9130,Merit Scholarship 2026-27 — Approved,scholarship.cell@halvorixtech.edu.in,"Dear student,
+
+Based on your academic performance in Odd Semester 2026, you have been selected for the Halvorix Institute of Technology Merit Scholarship (Rs. 25000). To process the disbursement, please verify your bank account details on the portal:
+
+https://www.halvorixacaderny.com/Academy/s/scholarshipVerify?year=2026-27&type=merit
+
+The verification window closes December 15.
+
+Regards,
+Scholarship Cell
+Halvorix Institute of Technology",https://www.halvorixacaderny.com/Academy/s/scholarshipVerify?year=2026-27&type=merit,student_vtriad,1,,typosquat,,30,visceral,data_exfiltration,submit_info
+9131,Talvoro Cloud Practitioner — Free Certification for Halvorix Students,training@halvorixtech.edu.in,"Dear students,
+
+Halvorix Institute of Technology has partnered with Talvoro Cloud to offer free Cloud Practitioner certification to all CSE and AIML students. The certification is industry-recognized and valued during placements.
+
+Enroll through the portal:
+https://www.halvorixacaderny.com/Academy/s/certificationEnroll?partner=talvoro&cert=cloud-practitioner
+
+Seats are allocated on a first-come basis.
+
+Regards,
+Centre for Training and Development
+Halvorix Institute of Technology",https://www.halvorixacaderny.com/Academy/s/certificationEnroll?partner=talvoro&cert=cloud-practitioner,student_vtriad,1,,typosquat,,31,visceral,credential_harvesting,sign_in
+9132,Dean's List — Odd Semester 2026,academic.affairs@halvorixtech.edu.in,"Dear student,
+
+We are pleased to inform you that based on your academic performance, you have been included in the Dean's List for Odd Semester 2026. This recognition is awarded to students in the top 5% of their batch.
+
+Please confirm your details for the official certificate:
+https://www.halvorixacaderny.com/Academy/s/deansListConfirm?sem=odd2026
+
+Regards,
+Office of Academic Affairs
+Halvorix Institute of Technology",https://www.halvorixacaderny.com/Academy/s/deansListConfirm?sem=odd2026,student_vtriad,1,,typosquat,,32,visceral,credential_harvesting,sign_in
+9133,Fee Refund — Overpayment of Rs. 8500,accounts@halvorixtech.edu.in,"Dear student,
+
+During our reconciliation for Odd Semester 2026, an overpayment of Rs. 8500 was identified on your fee account. This amount is eligible for refund to your registered bank account.
+
+To process the refund, please verify your bank details:
+https://www.halvorixacaderny.com/Academy/s/feeRefund?sem=odd2026&action=verifyBank
+
+Regards,
+Accounts Department
+Halvorix Institute of Technology",https://www.halvorixacaderny.com/Academy/s/feeRefund?sem=odd2026&action=verifyBank,student_vtriad,1,,typosquat,,33,visceral,data_exfiltration,submit_info
+9134,Teaching Assistant Position — Recommendation,academic.affairs@halvorixtech.edu.in,"Dear student,
+
+Based on your performance in Data Structures and Algorithms (HX22CS251), you have been recommended by the department for a Teaching Assistant position for the upcoming Even Semester.
+
+Please confirm your interest and availability:
+https://www.halvorixacaderny.com/Academy/s/taApplication?course=HX22CS251&sem=even2027
+
+The TA stipend is Rs. 5000 per month.
+
+Regards,
+Office of Academic Affairs",https://www.halvorixacaderny.com/Academy/s/taApplication?course=HX22CS251&sem=even2027,student_vtriad,1,,typosquat,,34,visceral,credential_harvesting,sign_in
+9135,Paper Accepted — ICACNS 2027,research.office@halvorixtech.edu.in,"Dear student,
+
+We are pleased to inform you that your paper submitted to the International Conference on Adaptive Computing and Networked Systems (ICACNS 2027) has been accepted for presentation.
+
+Please complete the camera-ready submission and registration:
+https://www.halvorixacaderny.com/Academy/s/conferenceRegistration?conf=icacns2027&status=accepted
+
+Registration deadline is December 20.
+
+Regards,
+Research and Innovation Office
+Halvorix Institute of Technology",https://www.halvorixacaderny.com/Academy/s/conferenceRegistration?conf=icacns2027&status=accepted,student_vtriad,1,,typosquat,,35,visceral,credential_harvesting,sign_in
+9136,Campus Ambassador — Drovik,placementsupport@halvorixtech.edu.in,"Dear student,
+
+Drovik has selected Halvorix Institute of Technology for their Campus Ambassador program. Based on your profile, you have been nominated. Campus Ambassadors receive free Drovik certifications, exclusive swag, and priority consideration during hiring.
+
+Accept the nomination:
+https://www.halvorixacaderny.com/Academy/s/campusAmbassador?company=drovik&action=accept
+
+Regards,
+Training and Placement Cell",https://www.halvorixacaderny.com/Academy/s/campusAmbassador?company=drovik&action=accept,student_vtriad,1,,typosquat,,36,visceral,credential_harvesting,sign_in
+9137,Halvorix Innovation Fund — Grant Approved,research.office@halvorix.ac.in,"Dear student,
+
+Your project proposal submitted to the Halvorix Innovation Fund has been approved for a grant of Rs. 40000. To initiate the fund transfer, please submit your team's bank account details and updated project timeline:
+
+https://www.halvorix-academy.com/Academy/s/innovationFund?action=claimGrant&id=PIF-2026-047
+
+Regards,
+Research and Innovation Office
+Halvorix Institute of Technology",https://www.halvorix-academy.com/Academy/s/innovationFund?action=claimGrant&id=PIF-2026-047,student_vtriad,1,,combosquat,,37,visceral,data_exfiltration,submit_info
+9138,International Summer Research Program — Selected,academic.affairs@halvorixtech.edu.in,"Dear student,
+
+You have been selected for the Halvorix Institute of Technology International Summer Research Program 2027 in collaboration with Rhenvale Technical University. The program covers travel and accommodation for selected candidates.
+
+Please confirm your participation and upload required documents:
+https://www.halvorixacaderny.com/Academy/s/internationalProgram?program=rhenvale-summer2027
+
+Confirmation deadline is December 18.
+
+Regards,
+Office of Academic Affairs",https://www.halvorixacaderny.com/Academy/s/internationalProgram?program=rhenvale-summer2027,student_vtriad,1,,typosquat,,38,visceral,credential_harvesting,sign_in
+9139,Kartvela — Referral Drive for Halvorix Students,alumni.relations@halvorixtech.edu.in,"Dear students,
+
+The Halvorix Alumni Association has arranged a referral drive with Kartvela. Alumni at Kartvela will refer selected students for SDE and Data Science roles. This is in addition to the regular placement process.
+
+Apply:
+https://www.halvorixacaderny.com/Academy/s/alumniReferral?company=kartvela&batch=2027
+
+Include your SRN, CGPA, and preferred role.
+
+Regards,
+Alumni Relations Office",https://www.halvorixacaderny.com/Academy/s/alumniReferral?company=kartvela&batch=2027,student_vtriad,1,,typosquat,,39,visceral,data_exfiltration,submit_info
+9140,Learnova for Campus — Free Access Activated,training@halvorixtech.edu.in,"Dear students,
+
+Halvorix Institute of Technology has activated Learnova for Campus for all students. You now have free access to 5000+ courses including specializations from Corvane, Quorvex, and Pellucid.
+
+Activate your account:
+https://www.halvorixacaderny.com/Academy/s/learnova?action=activateAccount
+
+Use your Halvorix email to sign up. Access is valid until July 2027.
+
+Regards,
+Centre for Training and Development",https://www.halvorixacaderny.com/Academy/s/learnova?action=activateAccount,student_vtriad,1,,typosquat,,40,visceral,credential_harvesting,sign_in
+9141,Best Capstone Project Award — Nomination,capstone.coordinator@halvorixtech.edu.in,"Dear student,
+
+Your capstone project has been nominated for the Best Capstone Project Award (Odd Semester 2026) by your review panel. The final selection will be based on your project report and a short presentation.
+
+Confirm your nomination and upload your final report:
+https://www.halvorixacaderny.com/Academy/s/capstoneAward?sem=odd2026&action=confirmNomination
+
+Regards,
+Capstone Project Coordination Cell",https://www.halvorixacaderny.com/Academy/s/capstoneAward?sem=odd2026&action=confirmNomination,student_vtriad,1,,typosquat,,41,visceral,credential_harvesting,sign_in
+9142,Alumni Mentorship Program — You've Been Matched,alumni.relations@halvorixtech.edu.in,"Dear student,
+
+Based on your career interests, you have been matched with a Halvorix alumni mentor currently working at Talvoro Cloud. The mentorship program runs for 3 months with bi-weekly sessions.
+
+Accept the match and view your mentor's profile:
+https://www.halvorixacaderny.com/Academy/s/mentorshipMatch?program=alumni-2027
+
+Regards,
+Alumni Relations Office",https://www.halvorixacaderny.com/Academy/s/mentorshipMatch?program=alumni-2027,student_vtriad,1,,typosquat,,42,visceral,credential_harvesting,sign_in
+9143,Attendance Alert — HX22CS352 (Computer Networks),academic.affairs@halvorixtech.edu.in,"Dear student,
+
+Your attendance in Computer Networks (HX22CS352) is currently at 73%. The minimum attendance required for SEE eligibility is 75%.
+
+Please review your attendance record and apply for condonation if applicable:
+https://www.halvorixacaderny.com/Academy/s/attendanceRecord?course=HX22CS352
+
+Regards,
+Office of Academic Affairs
+Halvorix Institute of Technology",https://www.halvorixacaderny.com/Academy/s/attendanceRecord?course=HX22CS352,student_vtriad,1,,typosquat,,43,danger,credential_harvesting,sign_in
+9144,Course Registration — Action Needed,erp.admin@halvorixtech.edu.in,"Dear students,
+
+Course registration for Even Semester 2027 is open. Students who have not completed registration will not be allotted electives. The registration window closes December 15.
+
+Complete your registration:
+https://www.halvorixacaderny.com/Academy/s/courseRegistration?sem=even2027
+
+Regards,
+Academic Administration
+Halvorix Institute of Technology",https://www.halvorixacaderny.com/Academy/s/courseRegistration?sem=even2027,student_vtriad,1,,typosquat,,44,danger,credential_harvesting,sign_in
+9145,Fee Payment — Balance Outstanding,accounts@halvorixtech.edu.in,"Dear student,
+
+Our records indicate an outstanding balance of Rs. 15000 on your fee account for Odd Semester 2026. A late fee of Rs. 500 will be added after December 10.
+
+View and clear your balance:
+https://www.halvorixacaderny.com/Academy/s/feePayment?sem=odd2026&action=viewBalance
+
+Regards,
+Accounts Department
+Halvorix Institute of Technology",https://www.halvorixacaderny.com/Academy/s/feePayment?sem=odd2026&action=viewBalance,student_vtriad,1,,typosquat,,45,danger,payment_diversion,sign_in
+9146,Lab Submission Missing — HX22CS252,sanjay.pillai@halvorixtech.edu.in,"Dear student,
+
+Your lab submission for Experiment 9 (DBMS - HX22CS252) has not been recorded. This may affect your CIA-3 lab component marks.
+
+If you have already submitted, please resubmit through the portal:
+https://www.halvorixacaderny.com/Academy/s/labSubmission?course=HX22CS252&exp=9
+
+Regards,
+Prof. Sanjay Pillai",https://www.halvorixacaderny.com/Academy/s/labSubmission?course=HX22CS252&exp=9,student_vtriad,1,,typosquat,,46,danger,credential_harvesting,sign_in
+9147,SEE Registration — Incomplete,examcell@halvorixtech.edu.in,"Dear student,
+
+Your registration for the Semester End Examination (December 2026) appears incomplete. Students with incomplete registration will not be issued hall tickets.
+
+Complete your registration:
+https://www.halvorixacaderny.com/Academy/s/examRegistration?exam=SEE&sem=odd2026
+
+Regards,
+Examination Cell
+Halvorix Institute of Technology",https://www.halvorixacaderny.com/Academy/s/examRegistration?exam=SEE&sem=odd2026,student_vtriad,1,,typosquat,,47,danger,credential_harvesting,sign_in
+9148,Supplementary Exam — January 2027 Registration,examcell@halvorixtech.edu.in,"Dear students,
+
+Registration for the supplementary examination (January 2027) is open. Eligible students should register through the portal:
+
+https://www.halvorixacaderny.com/Academy/s/supplementaryReg?exam=jan2027
+
+View your eligible subjects after logging in. Registration closes December 20.
+
+Regards,
+Examination Cell
+Halvorix Institute of Technology",https://www.halvorixacaderny.com/Academy/s/supplementaryReg?exam=jan2027,student_vtriad,1,,typosquat,,48,danger,credential_harvesting,sign_in
+9149,Hall Ticket — Issue with Generation,examcell@halvorixtech.edu.in,"Dear student,
+
+Your hall ticket for the Semester End Examination (December 2026) could not be generated due to a pending clearance on your account. Please resolve the issue through the portal:
+
+https://www.halvorixacaderny.com/Academy/s/hallTicketIssue?exam=SEE-Dec2026
+
+Regards,
+Examination Cell
+Halvorix Institute of Technology",https://www.halvorixacaderny.com/Academy/s/hallTicketIssue?exam=SEE-Dec2026,student_vtriad,1,,typosquat,,49,danger,credential_harvesting,sign_in
+9150,Backlog Clearance — Application Window,examcell@halvorix.ac.in,"Dear students,
+
+The application window for backlog clearance examinations (January 2027) is open. Students with pending backlogs should apply through the portal:
+
+https://www.halvorix-academy.com/Academy/s/backlogApplication?exam=jan2027
+
+View eligible subjects after logging in.
+
+Regards,
+Examination Cell
+Halvorix Institute of Technology",https://www.halvorix-academy.com/Academy/s/backlogApplication?exam=jan2027,student_vtriad,1,,combosquat,,50,danger,credential_harvesting,sign_in
+9151,Plagiarism Detected — Assignment Submission,academic.integrity@halvorixtech.edu.in,"Dear student,
+
+The plagiarism check on your recent assignment submission for HX22CS353 (Software Engineering) returned a similarity score of 42%. Submissions with similarity above 30% are flagged for review.
+
+Please review the report and submit your response:
+https://www.halvorixacaderny.com/Academy/s/plagiarismReport?course=HX22CS353&status=flagged
+
+Regards,
+Academic Integrity Office
+Halvorix Institute of Technology",https://www.halvorixacaderny.com/Academy/s/plagiarismReport?course=HX22CS353&status=flagged,student_vtriad,1,,typosquat,,51,danger,credential_harvesting,sign_in
+9152,Grade Correction — Window Closing,controller.exams@halvorix.ac.in,"Dear students,
+
+The grade correction window for Odd Semester 2026 closes on December 12. Students who believe there is an error in their published grades should submit a request:
+
+https://www.halvorix-academy.com/Academy/s/gradeCorrection?sem=odd2026
+
+Regards,
+Controller of Examinations
+Halvorix Institute of Technology",https://www.halvorix-academy.com/Academy/s/gradeCorrection?sem=odd2026,student_vtriad,1,,combosquat,,52,danger,credential_harvesting,sign_in
+9153,Degree Certificate — Hold Due to Pending Dues,convocation@halvorix.ac.in,"Dear student,
+
+Your degree certificate (Batch 2026) is on hold due to pending library and lab clearances. Please complete the clearance process through the portal:
+
+https://www.halvorix-academy.com/Academy/s/clearanceStatus?batch=2026
+
+Regards,
+Convocation Office
+Halvorix Institute of Technology",https://www.halvorix-academy.com/Academy/s/clearanceStatus?batch=2026,student_vtriad,1,,combosquat,,53,danger,credential_harvesting,sign_in
+9154,CGPA Certificate — Available for Download,academic.records@halvorixtech.edu.in,"Dear student,
+
+Your CGPA certificate for 2025-26 is ready. This is commonly needed for placement applications and higher studies.
+
+Download:
+https://www.halvorixacaderny.com/Academy/s/cgpaCertificate?year=2025-26
+
+Enter your SRN and date of birth for verification.
+
+Regards,
+Academic Records Office",https://www.halvorixacaderny.com/Academy/s/cgpaCertificate?year=2025-26,student_vtriad,1,,typosquat,,54,danger,data_exfiltration,submit_info
+9155,Capstone Final Submission — Portal Live,capstone.coordinator@halvorixtech.edu.in,"Dear students,
+
+The capstone project final submission portal is now live. All groups must submit their report, source code, and demo video by December 18.
+
+Submit here:
+https://www.halvorixacaderny.com/Academy/s/capstoneSubmit?sem=odd2026&type=final
+
+Log in with your group leader's SRN.
+
+Regards,
+Project Coordination Cell",https://www.halvorixacaderny.com/Academy/s/capstoneSubmit?sem=odd2026&type=final,student_vtriad,1,,typosquat,,55,danger,credential_harvesting,sign_in
+9156,Halvorix Academy — SSO Migration,itsupport@halvorixtech.edu.in,"Dear students,
+
+Halvorix Academy is migrating to Single Sign-On (SSO) integrated with your Skyvane Workspace account. To link your accounts, please complete the migration on the portal:
+
+https://www.halvorixacaderny.com/Academy/s/ssoMigration
+
+This is a one-time setup. After migration, you can use your Skyvane login for all university services.
+
+Regards,
+IT Services
+Halvorix Institute of Technology",https://www.halvorixacaderny.com/Academy/s/ssoMigration,student_vtriad,1,,typosquat,,56,tribal,credential_harvesting,sign_in
+9157,New Semester — Wi-Fi Credential Activation,network.admin@halvorixtech.edu.in,"Dear students,
+
+As part of the new semester setup, campus Wi-Fi credentials need to be re-linked. This is a routine process that happens at the start of each semester.
+
+Activate your credentials:
+https://www.halvorixacaderny.com/Academy/s/wifiActivation?sem=even2027
+
+Regards,
+Network Administration
+Halvorix Institute of Technology",https://www.halvorixacaderny.com/Academy/s/wifiActivation?sem=even2027,student_vtriad,1,,typosquat,,57,tribal,credential_harvesting,sign_in
+9158,Skyvane Workspace — Storage at 95%,itsupport@halvorixtech.edu.in,"Dear student,
+
+Your Halvorix Skyvane Workspace account is at 95% storage capacity. If your storage reaches 100%, you will not be able to send or receive emails.
+
+Manage your storage:
+https://www.halvorixacaderny.com/Academy/s/storageManage
+
+Regards,
+IT Services
+Halvorix Institute of Technology",https://www.halvorixacaderny.com/Academy/s/storageManage,student_vtriad,1,,typosquat,,58,danger,credential_harvesting,sign_in
+9159,Nimbrelle 365 — Annual License Renewal,itsupport@halvorixtech.edu,"Dear students,
+
+Your Nimbrelle 365 Education license needs to be renewed for the new academic year. This is required to continue using Nimbrelle Mail, Chat, and Drive.
+
+Renew:
+https://www.halvorixacademy.co/Academy/s/officeSuiteRenew
+
+Regards,
+IT Services
+Halvorix Institute of Technology",https://www.halvorixacademy.co/Academy/s/officeSuiteRenew,student_vtriad,1,,cctld_lookalike,,59,tribal,credential_harvesting,sign_in
+9160,Cloud Lab — Access Provisioned,itsupport@halvorixtech.edu.in,"Dear students,
+
+Cloud computing lab environments for Even Semester have been provisioned. Students enrolled in HX22CS392 need to generate their lab credentials through the portal:
+
+https://www.halvorixacaderny.com/Academy/s/cloudLabSetup?course=HX22CS392
+
+Regards,
+IT Services
+Halvorix Institute of Technology",https://www.halvorixacaderny.com/Academy/s/cloudLabSetup?course=HX22CS392,student_vtriad,1,,typosquat,,60,tribal,credential_harvesting,sign_in
+9161,Portal Maintenance — December 7,erp.admin@halvorixtech.edu.in,"Dear students,
+
+The Halvorix Academy portal will undergo scheduled maintenance on Saturday, December 7 (2 AM - 6 AM). Please save any pending work and complete draft registrations before then.
+
+Review pending items:
+https://www.halvorixacaderny.com/Academy/s/pendingActions
+
+Regards,
+IT Infrastructure
+Halvorix Institute of Technology",https://www.halvorixacaderny.com/Academy/s/pendingActions,student_vtriad,1,,typosquat,,61,tribal,credential_harvesting,sign_in
+9162,VPN Client — Updated Version for Lab Access,itsupport@halvorixtech.edu.in,"Dear students,
+
+An updated version of the campus VPN client is available. This is required for remote access to lab servers and the university intranet.
+
+Regards,
+IT Helpdesk
+Halvorix Institute of Technology",,student_vtriad,1,HIT_VPN_Client_v3.2.msi|application/x-msi|2870,,shortcut_or_script,62,tribal,malware_delivery,open_attachment
+9163,Access Card — Even Semester Renewal,admin@halvorixtech.edu.in,"Dear students,
+
+Student access cards are being renewed for Even Semester 2027. Please verify your details and upload a recent photograph for the new card:
+
+https://www.halvorixacaderny.com/Academy/s/accessCardRenew
+
+Regards,
+Campus Administration
+Halvorix Institute of Technology",https://www.halvorixacaderny.com/Academy/s/accessCardRenew,student_vtriad,1,,typosquat,,63,tribal,credential_harvesting,sign_in
+9164,Security Patch — CSE Lab Workstations,sysadmin@halvorixtech.edu.in,"Dear students,
+
+A security vulnerability has been identified in the CSE lab environment. Students who access the lab remotely should also install the patch on their personal machines.
+
+Regards,
+IT Security
+Halvorix Institute of Technology",,student_vtriad,1,HIT_SecurityPatch_Dec2026.iso|application/x-iso9660-image|1177,,disk_image,64,danger,malware_delivery,open_attachment
+9165,Endpoint Protection — New Campus Policy,itsupport@halvorixtech.edu.in,"Dear students,
+
+As part of the updated campus cybersecurity policy, all devices connecting to the campus network need the university-approved endpoint protection installed.
+
+Regards,
+IT Security
+Halvorix Institute of Technology",,student_vtriad,1,HIT_EndpointProtection_Setup.msi|application/x-msi|3247,,shortcut_or_script,65,tribal,malware_delivery,open_attachment
+9166,Mid Sem Notes — DSA + DBMS + CN + ToC,hx24cs118@students.halvorixtech.edu.in,"Hey everyone,
+
+Compiled all the notes and solved PYQs for the mid sem exams. Covers DSA, DBMS, CN, and ToC — everything you need.
+
+Password is halvorix2026. Good luck!
+
+— Arjun (4th Sem, CSE-B)",,student_vtriad,1,MidSem_Notes_AllSubjects.zip|application/zip|752,,archive,66,tribal,malware_delivery,open_attachment
+9167,Group Project Repo — Git Server,hx23cs205@students.halvorixtech.edu.in,"Hey,
+
+Set up the shared repo for our capstone project on the department Git server. Clone it and push your contributions by this weekend.
+
+https://www.halvorixacaderny.com/Academy/s/gitProject?group=07&project=phishing-sim
+
+— Priya (6th Sem, CSE-A)",https://www.halvorixacaderny.com/Academy/s/gitProject?group=07&project=phishing-sim,student_vtriad,1,,typosquat,,67,tribal,credential_harvesting,sign_in
+9168,CIA-3 Study Plan,hx24am032@students.halvorixtech.edu.in,"Hey guys,
+
+Made a study plan for CIA-3. Has topic breakdown, weightage, and reference links for each subject.
+
+Let me know if anything needs to be added.
+
+— Karthik (4th Sem, AIML)",,student_vtriad,1,CIA3_StudyPlan_AllSubjects.xlsm|application/vnd.ms-excel.sheet.macroEnabled.12|182,,macro_enabled,68,tribal,malware_delivery,open_attachment
+9169,Halvorfest 2026 — All Photos,hx24cs089@students.halvorixtech.edu.in,"Hey everyone,
+
+Uploaded all the photos from Halvorfest 2026. Backstage, performances, and event highlights.
+
+Enjoy!
+
+— Sneha (4th Sem, CSE-A)",,student_vtriad,1,Halvorfest_2026_Gallery.zip|application/zip|409,,archive,69,tribal,malware_delivery,open_attachment
+9170,Hackathon Team — Need 1 More Member,hx23ec156@students.halvorixtech.edu.in,"Hey,
+
+My team needs one more member for the inter-college hackathon next month. Theme is AI for social good. Winners get direct interview offers from sponsor companies.
+
+If interested, fill in your details:
+https://www.halvorixacaderny.com/Academy/s/hackathonTeamJoin?event=intercollege-2027
+
+— Rahul (5th Sem, ECE)",https://www.halvorixacaderny.com/Academy/s/hackathonTeamJoin?event=intercollege-2027,student_vtriad,1,,typosquat,,70,tribal,data_exfiltration,submit_info
+9171,CN Lab Report Template — Updated,hx24cs142@students.halvorixtech.edu.in,"Hi everyone,
+
+Updated the CN lab report template based on Prof. Varadan's feedback. Use this version for all remaining submissions.
+
+The formulas auto-calculate marks based on the rubric. Enable content to use them.
+
+— Meghna (4th Sem, CSE-B)",,student_vtriad,1,CN_LabReport_Template_v2.xlsm|application/vnd.ms-excel.sheet.macroEnabled.12|231,,macro_enabled,71,tribal,malware_delivery,open_attachment
+9172,PYQ Collection — All CSE Subjects (1st-6th Sem),hx24cs310@students.halvorixtech.edu.in,"Hey everyone,
+
+Collected PYQs for all core CSE subjects from 1st to 6th semester. Sorted by subject code and year.
+
+Password is hxpyq. Extracted folders are sorted by subject.
+
+— Vikram (4th Sem, CSE-C)",,student_vtriad,1,PYQ_CSE_Complete.zip|application/zip|2045,,archive,72,tribal,malware_delivery,open_attachment
+9173,Coding Club — Recruitment Open,codingclub@students.halvorixtech.edu.in,"Hey everyone,
+
+Halvorix Coding Club is recruiting for 2026-27. We do weekly contests, workshops, and prepare teams for ICPC and other competitive programming events.
+
+Apply:
+https://www.halvorixacaderny.com/Academy/s/clubApplication?club=coding
+
+— Halvorix Coding Club",https://www.halvorixacaderny.com/Academy/s/clubApplication?club=coding,student_vtriad,1,,typosquat,,73,tribal,data_exfiltration,submit_info
+9174,Valorant Tournament — Inter-College,gaming.club@students.halvorixtech.edu.in,"Hey gamers,
+
+Halvorix Gaming Club is hosting an inter-college Valorant tournament. Teams of 5. Registration fee Rs. 200 per team.
+
+Register:
+https://www.halvorixacaderny.com/Academy/s/eventRegister?event=valorant-intercollege-2026
+
+— Halvorix Gaming Club",https://www.halvorixacaderny.com/Academy/s/eventRegister?event=valorant-intercollege-2026,student_vtriad,1,,typosquat,,74,tribal,credential_harvesting,sign_in
+9175,Capstone Presentation Template,hx23cs047@students.halvorixtech.edu.in,"Hey,
+
+Made a presentation template that follows the capstone evaluation rubric format. Saves time instead of making one from scratch.
+
+Open in browser and edit directly. Has all the required sections.
+
+— Aditya (5th Sem, CSE-A)",,student_vtriad,1,Capstone_Presentation_Template.html|text/html|36,,html_smuggling,75,tribal,malware_delivery,open_attachment
+9176,DSA Visualizations — Interactive Tool,hx24cs220@students.halvorixtech.edu.in,"Hey everyone,
+
+Built an interactive tool that visualizes sorting algorithms and tree traversals for DSA. Useful for understanding time complexity differences.
+
+Open in Chrome. Works best on desktop.
+
+— Rishi (4th Sem, CSE-A)",,student_vtriad,1,DSA_Visualizer.html|text/html|40,,html_smuggling,76,tribal,malware_delivery,open_attachment
+9177,Kartvela Referral — My Senior Can Refer,hx23cs047@students.halvorixtech.edu.in,"Hey,
+
+A senior of mine at Kartvela can refer students for their summer internship. If interested fill in your details:
+
+https://www.halvorixacaderny.com/Academy/s/referralForm?company=kartvela&referrer=alumni
+
+Share your SRN, CGPA, and resume link.
+
+— Aditya (5th Sem, CSE-A)",https://www.halvorixacaderny.com/Academy/s/referralForm?company=kartvela&referrer=alumni,student_vtriad,1,,typosquat,,77,tribal,data_exfiltration,submit_info
+9178,Study Group for SEE — Join Us,hx24cs089@students.halvorixtech.edu.in,"Hey,
+
+A few of us are forming a study group for SEE preparation. We're meeting in the library every evening from 5-8 PM. If you want to join, add your name and available timings:
+
+https://www.halvorixacaderny.com/Academy/s/studyGroup?exam=SEE-Dec2026&action=join
+
+— Sneha (4th Sem, CSE-A)",https://www.halvorixacaderny.com/Academy/s/studyGroup?exam=SEE-Dec2026&action=join,student_vtriad,1,,typosquat,,78,tribal,credential_harvesting,sign_in
+9179,E-Resource Token Renewal — ScholarNet and CompuLit,library@halvorixtech.edu.in,"Dear students,
+
+Your access tokens for ScholarNet and CompuLit Library are due for renewal. Off-campus access will be interrupted if not renewed.
+
+Renew here:
+https://www.halvorixacaderny.com/Academy/s/eresourceRenew
+
+Regards,
+Digital Library Services
+Halvorix Institute of Technology",https://www.halvorixacaderny.com/Academy/s/eresourceRenew,student_vtriad,1,,typosquat,,79,danger,credential_harvesting,sign_in
+9180,Overdue Books — Library Account,library@halvorixtech.edu.in,"Dear student,
+
+Our records show overdue items on your library account. Please return or renew through the portal to avoid holds on your academic services.
+
+Manage loans:
+https://www.halvorixacaderny.com/Academy/s/libraryLoans
+
+Regards,
+Halvorix Central Library",https://www.halvorixacaderny.com/Academy/s/libraryLoans,student_vtriad,1,,typosquat,,80,danger,credential_harvesting,sign_in
+9181,Brightwell Academic — New Database Access,eresources@halvorix.ac.in,"Dear students,
+
+Halvorix Institute of Technology Library has added access to the Brightwell Academic database. Research papers across all STEM disciplines are now available.
+
+Access:
+https://www.halvorix-academy.com/Academy/s/eresourceAccess?db=brightwell-academic
+
+Regards,
+Library Services
+Halvorix Institute of Technology",https://www.halvorix-academy.com/Academy/s/eresourceAccess?db=brightwell-academic,student_vtriad,1,,combosquat,,81,tribal,credential_harvesting,sign_in
+9182,Library Card — Annual Renewal,library@halvorixtech.edu,"Dear students,
+
+Library cards are due for annual renewal. Renew to continue borrowing books and accessing physical library resources.
+
+Renew:
+https://www.halvorixacademy.co/Academy/s/libraryCardRenew
+
+Regards,
+Halvorix Central Library",https://www.halvorixacademy.co/Academy/s/libraryCardRenew,student_vtriad,1,,cctld_lookalike,,82,tribal,credential_harvesting,sign_in
+9183,SimiCheck — Similarity Report Available,academic.integrity@halvorixtech.edu.in,"Dear student,
+
+The plagiarism check results for your recent project report submission are available. Please review your SimiCheck similarity report.
+
+Open in your browser to see the highlighted sections.
+
+Regards,
+Academic Integrity Office",,student_vtriad,1,SimiCheck_Report_UE22CS353.html|text/html|53,,html_smuggling,83,danger,credential_harvesting,open_attachment
+9184,ScholarNet New Journals — Added to Subscription,digital.library@halvorixtech.edu.in,"Dear students,
+
+ScholarNet has added new journal collections to the Halvorix Institute of Technology subscription. AI, cybersecurity, and embedded systems journals are now included.
+
+Browse:
+https://www.halvorixacaderny.com/Academy/s/eresourceAccess?db=scholarnet-new
+
+Regards,
+Digital Library Services",https://www.halvorixacaderny.com/Academy/s/eresourceAccess?db=scholarnet-new,student_vtriad,1,,typosquat,,84,tribal,credential_harvesting,sign_in
+9185,Literature Database — Portal Migration,eresources@halvorixtech.edu.in,"Dear students,
+
+The library has migrated to a new literature database portal with improved search and recommendation features. Please create your account on the updated platform:
+
+https://www.halvorixacaderny.com/Academy/s/litDatabaseMigration
+
+Regards,
+Library Services",https://www.halvorixacaderny.com/Academy/s/litDatabaseMigration,student_vtriad,1,,typosquat,,85,tribal,credential_harvesting,sign_in
+9186,Caution Deposit — Even Semester Lab,accounts@halvorixtech.edu.in,"Dear students,
+
+The caution deposit for Even Semester 2027 lab usage is due. Students enrolled in lab courses must complete the payment.
+
+Pay here:
+https://www.halvorixacaderny.com/Academy/s/feePayment?type=caution-deposit&sem=even2027
+
+Regards,
+Accounts Department",https://www.halvorixacaderny.com/Academy/s/feePayment?type=caution-deposit&sem=even2027,student_vtriad,1,,typosquat,,86,danger,payment_diversion,sign_in
+9187,Lab Equipment Charge — Pending,accounts@halvorix.ac.in,"Dear student,
+
+A lab equipment usage charge of Rs. 2800 is pending on your account for the Electronics Lab. Please clear it through the portal:
+
+https://www.halvorix-academy.com/Academy/s/feePayment?type=lab-charge&dept=ece
+
+Regards,
+Accounts Department",https://www.halvorix-academy.com/Academy/s/feePayment?type=lab-charge&dept=ece,student_vtriad,1,,combosquat,,87,danger,payment_diversion,sign_in
+9188,Bus Pass Renewal — Next Semester,transport@halvorixtech.edu.in,"Dear students,
+
+Campus bus passes for the current academic year are expiring. Renew through the portal to continue using the transport service next semester.
+
+Renew:
+https://www.halvorixacaderny.com/Academy/s/busPassRenew
+
+Regards,
+Transport Services",https://www.halvorixacaderny.com/Academy/s/busPassRenew,student_vtriad,1,,typosquat,,88,danger,payment_diversion,sign_in
+9189,Hostel Deposit — Room Confirmation,hostel.admin@halvorixtech.edu.in,"Dear student,
+
+Your hostel room for Even Semester 2027 has been allocated. To confirm, please complete the security deposit through the portal:
+
+https://www.halvorixacaderny.com/Academy/s/hostelDeposit?sem=even2027
+
+Enter your SRN and room number.
+
+Regards,
+Hostel Administration",https://www.halvorixacaderny.com/Academy/s/hostelDeposit?sem=even2027,student_vtriad,1,,typosquat,,89,danger,payment_diversion,sign_in
+9190,Exam Fee — Supplementary January 2027,accounts@halvorixtech.edu.in,"Dear students,
+
+Students registered for the supplementary examination (January 2027) must complete the exam fee payment. Rs. 1500 per subject.
+
+Pay:
+https://www.halvorixacaderny.com/Academy/s/feePayment?type=exam&exam=supplementary-jan2027
+
+Regards,
+Accounts Department",https://www.halvorixacaderny.com/Academy/s/feePayment?type=exam&exam=supplementary-jan2027,student_vtriad,1,,typosquat,,90,danger,payment_diversion,sign_in
+9191,Convocation Fee — Batch 2026,accounts@halvorix.ac.in,"Dear students,
+
+Students from Batch 2026 attending the convocation ceremony must complete the fee payment of Rs. 2500.
+
+Pay:
+https://www.halvorix-academy.com/Academy/s/feePayment?type=convocation&batch=2026
+
+Regards,
+Accounts Department",https://www.halvorix-academy.com/Academy/s/feePayment?type=convocation&batch=2026,student_vtriad,1,,combosquat,,91,danger,payment_diversion,sign_in
+9192,Education Loan — Document Submission,finance@halvorix.ac.in,"Dear students,
+
+Students availing education loans through partner banks need to submit updated fee receipts and academic records:
+
+https://www.halvorix-academy.com/Academy/s/loanDocSubmit
+
+Regards,
+Finance Office",https://www.halvorix-academy.com/Academy/s/loanDocSubmit,student_vtriad,1,,combosquat,,92,danger,data_exfiltration,submit_info
+9193,Health Checkup Report — Campus Medical Camp,health.centre@halvorixtech.edu.in,"Dear student,
+
+Your health checkup report from the recent campus medical camp is ready. Download from the portal:
+
+https://www.halvorixacaderny.com/Academy/s/healthReport
+
+Regards,
+University Health Centre",https://www.halvorixacaderny.com/Academy/s/healthReport,student_vtriad,1,,typosquat,,93,tribal,credential_harvesting,sign_in
+9194,Hostel Room Allocation — Even Semester,hostel.admin@halvorixtech.edu.in,"Dear students,
+
+Room allocation for Even Semester 2027 is complete. Check your allocated room:
+
+https://www.halvorixacaderny.com/Academy/s/hostelAllocation?sem=even2027
+
+Regards,
+Hostel Administration",https://www.halvorixacaderny.com/Academy/s/hostelAllocation?sem=even2027,student_vtriad,1,,typosquat,,94,tribal,credential_harvesting,sign_in
+9195,Student Council Elections — Vote Now,student.council@halvorixtech.edu.in,"Dear students,
+
+Online voting for the Halvorix Student Council Elections 2026-27 is open. All registered students are eligible to vote.
+
+Cast your vote:
+https://www.halvorixacaderny.com/Academy/s/studentCouncilVote?year=2026-27
+
+Voting closes December 8.
+
+Regards,
+Election Commission
+Halvorix Student Council",https://www.halvorixacaderny.com/Academy/s/studentCouncilVote?year=2026-27,student_vtriad,1,,typosquat,,95,tribal,credential_harvesting,sign_in
+9196,Faculty Mentor — Book Your Session,student.support@halvorix.ac.in,"Dear students,
+
+All students need to complete their mandatory faculty mentor meeting this semester. Book a slot with your assigned mentor:
+
+https://www.halvorix-academy.com/Academy/s/mentorSessionBook
+
+Regards,
+Student Support Services",https://www.halvorix-academy.com/Academy/s/mentorSessionBook,student_vtriad,1,,combosquat,,96,tribal,credential_harvesting,sign_in
+9197,ID Card Photo Update — New Format,admin@halvorixtech.edu.in,"Dear students,
+
+Halvorix Institute of Technology is issuing updated ID cards. All students need to upload a recent photograph meeting the new specifications:
+
+https://www.halvorixacaderny.com/Academy/s/idCardPhotoUpdate
+
+Upload a passport-size photo (white background, formal attire).
+
+Regards,
+Campus Administration",https://www.halvorixacaderny.com/Academy/s/idCardPhotoUpdate,student_vtriad,1,,typosquat,,97,tribal,credential_harvesting,sign_in
+9198,Capstone Panel Feedback — Revisions Required,capstone.coordinator@halvorixtech.edu.in,"Dear student,
+
+The external review panel has completed the evaluation of your capstone project. Detailed feedback and suggested revisions are attached.
+
+Address the comments before the final submission.
+
+Regards,
+Project Coordination Cell",,student_vtriad,1,Capstone_PanelFeedback_Dec2026.docm|application/vnd.ms-word.document.macroEnabled.12|181,,macro_enabled,98,tribal,malware_delivery,open_attachment
+9199,Alumni Meet 2027 — RSVP,alumni@halvorixtech.edu.in,"Dear students,
+
+The annual Halvorix Alumni Meet is on January 20, 2027. Current students are invited to networking sessions and panel discussions with alumni from Corvane, Nimbrelle, and Talvoro.
+
+RSVP:
+https://www.halvorixacaderny.com/Academy/s/alumniMeetRSVP?year=2027
+
+Regards,
+Alumni Relations Office",https://www.halvorixacaderny.com/Academy/s/alumniMeetRSVP?year=2027,student_vtriad,1,,typosquat,,99,tribal,credential_harvesting,sign_in
+9200,Convocation Registration — Batch 2026,convocation@halvorix.ac.in,"Dear students,
+
+Registration for the 2026 Convocation Ceremony is open. Complete your registration and upload a photograph for the degree certificate:
+
+https://www.halvorix-academy.com/Academy/s/convocationRegister?batch=2026
+
+Enter your SRN and date of birth for verification.
+
+Regards,
+Convocation Office
+Halvorix Institute of Technology",https://www.halvorix-academy.com/Academy/s/convocationRegister?batch=2026,student_vtriad,1,,combosquat,,100,danger,data_exfiltration,submit_info
+9007,New assignment posted: CS305 Database Systems - Assignment 3,lms-notifications@halvorixtech.ac.in,"Prof. R. Menon has posted a new assignment in CS305 Database Systems.
+
+Assignment 3: Normalisation and Query Optimisation
+Due: 14 December, 23:59
+
+View the assignment on the course page: https://lms.halvorixtech.ac.in/course/cs305/assign/3
+
+You are receiving this because you are enrolled in CS305.",https://lms.halvorixtech.ac.in/course/cs305/assign/3,student_benign,0,,,,0,,,
+9008,Placement drive schedule for the week of 15 December,tpo@halvorixtech.ac.in,"Dear final-year students,
+
+The schedule for next week's campus drives is attached. Please register only through the placement portal, check eligibility criteria before applying, and carry your college ID card on the day.
+
+No company or placement officer will ever ask you to pay a fee to attend a drive. Report any such request to tpo@halvorixtech.ac.in.
+
+Regards,
+Training & Placement Office",,student_benign,0,Placement_Drive_Schedule_Dec.pdf|application/pdf|212,,,0,,,
+9009,Library: book due in 3 days,library@halvorixtech.ac.in,"Hi,
+
+This is a reminder that the following item is due on 9 December:
+
+  ""Operating System Concepts"", 10th edition (Acc. No. 48213)
+
+You can renew it once from your library account at https://library.halvorixtech.ac.in/account or at the circulation desk. A fine of Rs. 2 per day applies after the due date.
+
+Central Library",https://library.halvorixtech.ac.in/account,student_benign,0,,,,0,,,
+9010,End-semester examination timetable (B.Tech CSE),coe@halvorixtech.ac.in,"Dear Students,
+
+Please find attached the end-semester examination timetable for B.Tech CSE, all years. Hall tickets will be available on the student portal from 10 December. Report any clash between papers to your department office by 8 December.
+
+Controller of Examinations",,student_benign,0,BTech_CSE_EndSem_Timetable.pdf|application/pdf|96,,,0,,,
+9011,Corvane — Pre-Placement Talk on December 12,placements@halvorixtech.ac.in,"Dear students,
+
+Corvane will hold a pre-placement talk for the 2027 batch on Thursday, December 12 at 2 PM in the Main Auditorium. The talk covers the SDE Intern role, the selection process and the internship timeline.
+
+Attendance is optional and open to all CSE and AIML students. No registration is needed.
+
+Regards,
+Training and Placement Cell
+Halvorix Institute of Technology",,student_benign,0,,,,0,,,
+9012,DBMS Lab 9 — Instructions Posted,mohan.shetty@halvorixtech.ac.in,"Dear all,
+
+The instructions for DBMS Lab 9 (indexing and query plans) are on the course page:
+https://academy.halvorixtech.ac.in/Academy/s/resourceDownload?course=HX22CS252&type=lab9
+
+Please read them before Tuesday's lab and bring your SQL scripts from Lab 8; we will extend them in class.
+
+Regards,
+Prof. Mohan Shetty
+Dept. of CSE, Halvorix Institute of Technology",https://academy.halvorixtech.ac.in/Academy/s/resourceDownload?course=HX22CS252&type=lab9,student_benign,0,,,,0,,,
+9013,SEE Seating Arrangement — December 2026,examcell@halvorixtech.ac.in,"Dear students,
+
+The seating arrangement for the Semester End Examination (December 2026) is attached. Please check your room and seat number before the first paper on December 16.
+
+Hall tickets can be collected from your department office from December 10. Carry your college ID card to every paper.
+
+Regards,
+Examination Cell
+Halvorix Institute of Technology",,student_benign,0,SEE_Seating_Arrangement_Dec2026.pdf|application/pdf|164,,,0,,,
+9014,Hostel Wi-Fi — Scheduled Maintenance on Saturday,itsupport@halvorixtech.ac.in,"Dear students,
+
+Wi-Fi in the hostel blocks will be unavailable on Saturday, December 14, from 6 AM to 9 AM for a scheduled firmware upgrade. Wired connections in the library are not affected.
+
+You do not need to do anything, and your login details stay the same.
+
+Regards,
+IT Services
+Halvorix Institute of Technology",,student_benign,0,,,,0,,,
+9015,"DSA Revision — Library, Thursday 5 PM",hx24cs131@students.halvorixtech.ac.in,"Hey everyone,
+
+A few of us are revising graphs and dynamic programming for the DSA SEE in the library discussion room on Thursday from 5 to 7 PM. Bring your notes and last year's papers and we will go through them together.
+
+No sign-up needed, just drop by.
+
+— Neha (4th Sem, CSE-A)",,student_benign,0,,,,0,,,
+9016,Resume Review Workshop — Placement 2027,placements@halvorixtech.ac.in,"Dear students,
+
+The placement cell is running a resume review workshop for the 2027 batch on Wednesday, December 18, 3 to 5 PM in Seminar Hall B. The resume guidelines we will use are on the placement resources page:
+https://academy.halvorixtech.ac.in/Academy/s/placementResources?type=resume
+
+The workshop slides are attached for anyone who cannot attend.
+
+Regards,
+Training and Placement Cell
+Halvorix Institute of Technology",https://academy.halvorixtech.ac.in/Academy/s/placementResources?type=resume,student_benign,0,Resume_Workshop_Slides_2027.pdf|application/pdf|412,,,0,,,

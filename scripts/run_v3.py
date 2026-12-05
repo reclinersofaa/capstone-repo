@@ -11,7 +11,13 @@ Writes  data/cue_cache_v3/gemma4-12b/        (new cache; v2 cache untouched)
 
 Same tests as notebooks/06 (per-source cues -> click, Spearman, benign FPR, within-agent
 workday effect, fatigue tertiles, 7-config robustness), plus an EMAIL-LEVEL bootstrap
-(the email is the unit of independence, not the 150 decisions it receives).
+(the email is the unit of independence, not the 160 decisions it receives).
+
+Population (Dec 2026): the 32-agent B.Tech CS student cohort (src/scenarios.py YEAR_GROUPS,
+8am-4pm). Robustness includes the perceived-vulnerability weight lambda_PV in {0.30, 0.50, 0.70}
+(0.70 = the main run), with per-year click rates, because student PMT studies find perceived
+susceptibility a weak predictor. The earlier 30-employee corporate run is archived as
+data/simulation_results_v3_corporate.csv and results/v3_comparison_corporate.{md,json}.
 """
 import contextlib
 import io
@@ -36,7 +42,7 @@ RESULTS = "data/simulation_results_v3.csv"
 SUB = "data/processed/_robustness_subsample_v3.csv"
 OLD = "data/simulation_results_v2.csv"
 HL = "hybrid_vtriad"
-KW = dict(n_agents=30, cache_dir=CACHE, correlated=True, extractor="ollama_v3", ollama_model="gemma4:12b")
+KW = dict(population="students", cache_dir=CACHE, extractor="ollama_v3", ollama_model="gemma4:12b")
 
 
 def per_source(df):
@@ -83,15 +89,17 @@ def robustness():
         r = p.groupby("source")["c"].mean()
         pv_ = p.pivot_table("c", "agent_id", "workday_hour")
         rank = int((-r).rank(method="min").get(HL, np.nan))
-        return dict(top_source=r.idxmax(), vtriad_click=float(r.get(HL, np.nan)), vtriad_rank=rank,
-                    within_delta=float((pv_[16.0] - pv_[8.0]).mean()), FPR=float(1 - d[d.actual_class == 0]["c"].mean()))
+        yr = p.groupby("group")["c"].mean() if "group" in p else pd.Series(dtype=float)
+        ys = {f"y{i + 1}_click": float(v) for i, v in enumerate(yr.sort_index().values)}
+        return dict(top_source=r.idxmax(), vtriad_click=float(r.get(HL, np.nan)), vtriad_rank=rank, **ys,
+                    within_delta=float((pv_[pv_.columns.max()] - pv_[pv_.columns.min()]).mean()), FPR=float(1 - d[d.actual_class == 0]["c"].mean()))
 
     rows = []
     for s in [42, 1, 7]:
         rows.append({"test": f"seed={s}", **_run(seed=s)})
     for K in [1.0, 3.0]:
         rows.append({"test": f"drift K={K}", **_run(THRESHOLD_DRIFT_K=K)})
-    for lp in [0.5, 0.9]:
+    for lp in [0.3, 0.5, 0.7]:   # 0.7 is the main-run value; listed explicitly for the sweep
         rows.append({"test": f"lambda_PV={lp}", **_run(FPL_LAMBDA_PV=lp)})
     return pd.DataFrame(rows)
 
@@ -109,7 +117,7 @@ def main():
     t3 = per_source(res)
     rho = t3.avg_cues.rank().corr(t3.click_rate.rank())
     piv = ph.pivot_table("clicked", "agent_id", "workday_hour")
-    delta = piv[16.0] - piv[8.0]
+    delta = piv[piv.columns.max()] - piv[piv.columns.min()]   # first vs last hour of the day
     tert = ph.assign(f=pd.qcut(ph.total_fatigue, 3, labels=["Low", "Medium", "High"])).groupby("f", observed=True)["clicked"].mean()
     boot, top_share, _ = bootstrap(res)
 

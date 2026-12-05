@@ -29,7 +29,7 @@ fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 4.6))
 hrs = by_hour.index
 ax1.plot(hrs, by_hour.click * 100, marker="o", color="#c0392b", lw=2.5, label="click rate (%)")
 ax1.set_xlabel("hour of the workday"); ax1.set_ylabel("phishing click rate (%)", color="#c0392b")
-ax1.set_xticks(hrs); ax1.set_xticklabels(["8am", "10am", "12pm", "2pm", "4pm"])
+ax1.set_xticks(hrs); ax1.set_xticklabels([f"{int(h) % 12 or 12}{'am' if h < 12 else 'pm'}" for h in hrs])
 ax1b = ax1.twinx()
 ax1b.plot(hrs, by_hour.fatigue, marker="s", color="#2c3e50", lw=2, ls="--", label="total fatigue (0-1)")
 ax1b.plot(hrs, by_hour.jp, marker="^", color="#16a085", lw=2, ls=":", label="job performance (0-1)")

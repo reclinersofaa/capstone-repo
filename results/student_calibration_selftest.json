@@ -1,0 +1,29 @@
+{
+ "fitted": {
+  "threshold_frac": 0.425,
+  "perceived_vulnerability": {
+   "Year 1 (Freshers)": 0.3,
+   "Year 2 (Sophomores)": 0.38,
+   "Year 3 (Pre-final)": 0.47,
+   "Year 4 (Final-year)": 0.55
+  }
+ },
+ "prior": {
+  "threshold_frac": 0.5,
+  "perceived_vulnerability": {
+   "Year 1 (Freshers)": 0.3,
+   "Year 2 (Sophomores)": 0.38,
+   "Year 3 (Pre-final)": 0.47,
+   "Year 4 (Final-year)": 0.55
+  }
+ },
+ "rmse_train_fitted": 0.059662437776891765,
+ "rmse_heldout_fitted": 0.07465584619017034,
+ "rmse_heldout_prior": 0.125,
+ "participants": {
+  "train": 16,
+  "heldout": 16
+ },
+ "fit_pv": false,
+ "adopt": true
+}

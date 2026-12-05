@@ -304,11 +304,15 @@ def results_checks():
     r = pd.read_csv(RESULTS_V3)
     v3 = pd.read_csv(V3, keep_default_na=False)
     per = r.groupby("email_id").size()
-    check("results: exactly 150 decisions per email", (per == 150).all() and len(per) == len(v3), f"min={per.min()} max={per.max()} emails={len(per)}")
-    check("results: 239,250 rows", len(r) == 239250, f"{len(r):,}")
+    n_ag, n_h = r.agent_id.nunique(), r.workday_hour.nunique()
+    check("results: 32 student agents x 5 hours (8am-4pm)", n_ag == 32 and sorted(r.workday_hour.unique()) == [8.0, 10.0, 12.0, 14.0, 16.0],
+          f"{n_ag} agents, hours {sorted(r.workday_hour.unique())}")
+    check(f"results: exactly {n_ag * n_h} decisions per email", (per == n_ag * n_h).all() and len(per) == len(v3), f"min={per.min()} max={per.max()} emails={len(per)}")
+    check(f"results: {len(v3) * n_ag * n_h:,} rows", len(r) == len(v3) * n_ag * n_h, f"{len(r):,}")
     j = r.drop_duplicates("email_id").set_index("email_id")[["source", "actual_class"]].join(v3.set_index("email_id")[["source", "actual_class"]], rsuffix="_c")
     check("results: source/label per email match corpus", (j.source == j.source_c).all() and (j.actual_class == j.actual_class_c).all())
-    check("results: perceived_vulnerability constant", r.perceived_vulnerability.nunique() == 1, str(r.perceived_vulnerability.unique()[:3]))
+    pvg = r.groupby("group").perceived_vulnerability.nunique()
+    check("results: perceived_vulnerability constant within each year group", (pvg == 1).all() and len(pvg) == 4, str(r.groupby("group").perceived_vulnerability.first().to_dict()))
     check("results: base_suspicion_threshold constant", r.base_suspicion_threshold.nunique() == 1, str(r.base_suspicion_threshold.unique()[:3]))
 
 

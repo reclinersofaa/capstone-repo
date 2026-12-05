@@ -6,11 +6,13 @@ how to prove that in under a minute — before touching any other file.
 ## What this is
 
 An agent-based simulation of phishing susceptibility (PES University capstone
-PW26_SVM_01). Synthetic employees with cognitive traits (fatigue, motivation,
-vigilance) "read" a 1,595-email corpus and click or report each one. Headline finding:
+PW26_SVM_01). 32 simulated B.Tech CS students (4 years × 8, `src/scenarios.py` YEAR_GROUPS,
+8am–4pm, 9 formula traits per agent) with cognitive traits (fatigue, self-efficacy, vigilance) "read" a 1,595-email corpus and
+click or report each one. The earlier 30-employee corporate roster is archived
+(`data/simulation_results_v3_corporate.csv`); see `docs/STUDENT_COHORT.md`. Headline finding:
 persuasion-guided AI phishing ranks SECOND of seven phishing sources by simulated click
 rate, behind CEAS-08 and ahead of the other real and synthetic sources. Not parity with
-the top source (CEAS-08 is first in 99.8% of bootstrap resamples, v3.1 run) and not superiority
+the top source (CEAS-08 is first in 99.8% of bootstrap resamples, student run) and not superiority
 over all real phishing (earlier versions of this claim overstated both; see
 `notebooks/07_vtriad_validity_fix.ipynb`). Full narrative: [`README.md`](README.md). Deep
 technical reference: [`SYSTEM.md`](SYSTEM.md).
@@ -35,7 +37,7 @@ Do not assume the project works from reading code. Run the check.
 
 | | Needs a model? | What it is |
 |---|---|---|
-| **The simulation** (`src/agent_v2.py`, `notebooks/06_agent_simulation_v2.ipynb`) | No — reads the committed cue cache | The actual research: 239,250 decisions, all the headline numbers |
+| **The simulation** (`src/agent_v2.py`, `notebooks/06_agent_simulation_v2.ipynb`) | No — reads the committed cue cache | The actual research: 255,200 decisions (32 students), all the headline numbers |
 | **Live extraction** (`server/scorer.py: extract_cues()`) | Yes, but auto-swaps | The ONLY part of the whole project that calls a model live |
 
 The swapper (`extract_cues` in `server/scorer.py`) tries local Ollama (`gemma4:12b`)

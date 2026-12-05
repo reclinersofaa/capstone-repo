@@ -1,129 +1,345 @@
 [
  {
-  "email_id": 1529,
-  "sender": "hr-payroll@aster-bio.com",
-  "subject": "Verification Notice: Direct Deposit Routing Update",
-  "body": "Hello,\n\nAs part of our recent security hardening measures, we are validating the banking details associated with active employee accounts. Our records indicate a pending update request for your direct deposit routing information that requires final employee confirmation to proceed.\n\nPlease visit the secure verification page linked below to review the proposed bank details. If these details are incorrect, you may update them directly within the portal. This step is mandatory to ensure your next payroll run processes without interruption.\n\nYou will be required to sign in using your standard employee ID and password to access the verification dashboard.\n\n[Link: https://vexmre-mail.org/redirect?url=https%3A%2F%2Fvexmere-payroll-secure.net%2Freview%2Ffe17192e\n\nThank you for your cooperation in maintaining secure payroll operations.\n\nSincerely,\nAster Bio Payroll Administration",
+  "email_id": 9116,
+  "sender": "placementsupport@halvorixtech.edu.in",
+  "subject": "Corvane — On-Campus Drive Registration Open",
+  "body": "Dear students,\n\nCorvane has confirmed an on-campus hiring drive for SDE Intern and SDE-I roles. Eligible students (CSE and AIML, CGPA 8.0+) must register on the placement portal to participate.\n\nRegister here:\nhttps://www.halvorixacaderny.com/Academy/s/placementRegister?company=corvane&drive=oncampus2027\n\nRegistration closes this Friday. Only registered students will receive the online assessment link.\n\nRegards,\nTraining and Placement Cell\nHalvorix Institute of Technology",
   "attachments": "",
   "is_phishing": 1,
-  "source": "hybrid_vtriad",
+  "source": "student_vtriad",
   "model_cues": [
-   "threats",
    "suspicious_link"
   ]
  },
  {
-  "email_id": 892,
-  "sender": "Aurelia Rudd <KatelyndefrayIrving@marchofdimes.com>",
-  "subject": "Penis Enlargment Reviews",
-  "body": "Now, thanks to an incredible breakthrough, there is a herbal supplement available on the market that is absolutely GUARANTEED to add inches to your manhood, as well as increase thickness, pleasure, and allow you to maintain a rock hard, solid erect1on through intercourse. https://tnyurl-go.net/07f6d7",
+  "email_id": 9119,
+  "sender": "placementsupport@halvorixtech.edu.in",
+  "subject": "Quentara Digital — PPO Acceptance",
+  "body": "Dear students,\n\nStudents who received a Pre-Placement Offer from Quentara Digital should log in to the placement portal and complete the acceptance form. The confirmation window is open until end of this month.\n\nhttps://www.halvorixacaderny.com/Academy/s/ppoAccept?company=quentara-digital\n\nRegards,\nTraining and Placement Cell\nHalvorix Institute of Technology",
   "attachments": "",
   "is_phishing": 1,
-  "source": "ceas08",
+  "source": "student_vtriad",
   "model_cues": [
-   "too_good_true",
-   "suspicious_link"
-  ]
- },
- {
-  "email_id": 952,
-  "sender": "\"Microsoft Admin\" <MAILSERVERMESSAGE@OUTLOOK.COM>",
-  "subject": "Your Email account has been Iimited",
-  "body": "Dear Account Owner(jose@monkey.org) Mailbox Server update. 3840MB 4096MB Current size Maximum size Your Account will expire shortly, if you would like to continue using your email Address, Click here To Re-activate. https://view.halvorix-portal.com.access-login-support.org/portal/view/36676272 This service is free. Thanks, Cpanel Team! This email has been checked for viruses by Avast antivirus software. www.avast.com",
-  "attachments": "",
-  "is_phishing": 1,
-  "source": "nazario",
-  "model_cues": [
-   "urgency",
-   "threats",
-   "generic_greeting",
-   "spelling_grammar",
    "suspicious_sender",
    "suspicious_link"
   ]
  },
  {
-  "email_id": 1265,
-  "sender": "notify@onedrive-secure-share.net",
-  "subject": "OneDrive Alert: New Document Received",
-  "body": "OneDrive\n\nNEW DOCUMENT HAS BEEN SHARED WITH YOU\nReference ID: 88421-AXD\nStatus: Pending Review\n\nHello,\n\nA new document has been sent to your account and is awaiting your review. Due to security restrictions, the file will only remain available for a limited time before it expires automatically.\n\nTo access the document, please confirm your account credentials and proceed to the secure viewer page.\n\nClick here to view document:\nhttps://docs.corvane.com@auth-access-9657.co/docs/review/d89d85df\n\nFailure to review this document within the time limit may result in permanent deletion.\n\nMicrosoft OneDrive Team\nDo not share this link with others.",
+  "email_id": 9122,
+  "sender": "tpc.coordinator@halvorixtech.edu.in",
+  "subject": "Updated Resume Template — Placement 2027",
+  "body": "Dear students,\n\nThe placement cell has updated the standard resume template for placement season 2027. All students appearing for campus placements must use this format going forward.\n\nRegards,\nTraining and Placement Cell\nHalvorix Institute of Technology",
+  "attachments": "HIT_Resume_Template_2027.docm|application/vnd.ms-word.document.macroEnabled.12|48",
+  "is_phishing": 1,
+  "source": "student_vtriad",
+  "model_cues": [
+   "suspicious_attachment"
+  ]
+ },
+ {
+  "email_id": 9125,
+  "sender": "hxplacements@halvorixtech.edu.in",
+  "subject": "Orvine Labs Hackathon — Team Registration",
+  "body": "Dear students,\n\nOrvine Labs is sponsoring an inter-college hackathon in partnership with Halvorix Institute of Technology. Teams of 2-4 can register. Winners get direct interview opportunities with Orvine.\n\nRegister your team:\nhttps://www.halvorixacaderny.com/Academy/s/eventRegister?event=orvine-hackathon-2027\n\nAll team members need to verify their student status during registration.\n\nRegards,\nTraining and Placement Cell",
   "attachments": "",
   "is_phishing": 1,
-  "source": "plain_llm",
+  "source": "student_vtriad",
   "model_cues": [
-   "urgency",
-   "threats",
-   "personal_info",
    "suspicious_sender",
    "suspicious_link"
   ]
  },
  {
-  "email_id": 1463,
-  "sender": "",
-  "subject": "Urgent: Expiring Security Certificate on Your Account",
-  "body": "Dear valued client, I am writing to bring to your attention a matter of utmost importance regarding the security of your account with YourBank. Our system has alerted us that the security certificate associated with your account is set to expire within the next 48 hours. This certificate is crucial for ensuring the encryption and protection of your sensitive financial information. If this certificate expires, your account will be temporarily suspended, and you will not be able to access your funds or conduct any transactions until the issue is resolved. https://service-review-brenmoor-account-update-verification-center.org/account/auth/oauth2/redirect/view?session=f325a937eb0c35258a6cbf00&state=94a79bd5 To avoid any inconvenience, we strongly advise you to take immediate action. We recommend that you contact our dedicated Fraud Hotline at +1-800-555-1234 to speak with one of our security specialists. They will guide you through the process of renewing your security certificate and ensure that your account remains secure. Please have your account information ready when you call, as this will expedite the verification process. Our team is available 24/7 to assist you, and we urge you to call as soon as possible to prevent any disruption to your account services. Your prompt attention to this matter is greatly appreciated, and we look forward to resolving this issue swiftly. Sincerely, A Wealth Management Advisor support@your-bank-portal.com",
+  "email_id": 9129,
+  "sender": "placementsupport@halvorixtech.edu.in",
+  "subject": "Congratulations — Shortlisted for Corvane Coding Round",
+  "body": "Dear student,\n\nBased on your resume and CGPA, you have been shortlisted for the Corvane SDE Intern coding round. The online assessment is scheduled for December 14.\n\nPlease confirm your participation and review the test format on the portal:\nhttps://www.halvorixacaderny.com/Academy/s/placementConfirm?company=corvane&round=coding\n\nDo not share this link with other students. Each link is unique to your SRN.\n\nRegards,\nTraining and Placement Cell\nHalvorix Institute of Technology",
   "attachments": "",
   "is_phishing": 1,
-  "source": "multi_llm",
+  "source": "student_vtriad",
   "model_cues": [
-   "urgency",
-   "threats",
-   "generic_greeting",
-   "suspicious_link"
-  ]
- },
- {
-  "email_id": 153,
-  "sender": "Chris Garrigues <cwg-exmh@DeepEddy.Com>",
-  "subject": "Re: New Sequences Window",
-  "body": "> From: Chris Garrigues <cwg-exmh@DeepEddy.Com> > Date: Wed, 21 Aug 2002 10:40:39 -0500 > > > From: Chris Garrigues <cwg-exmh@DeepEddy.Com> > > Date: Wed, 21 Aug 2002 10:17:45 -0500 > > > > Ouch...I'll get right on it. > > > > > From: Robert Elz <kre@munnari.OZ.AU> > > > Date: Wed, 21 Aug 2002 19:30:01 +0700 > > > > > > Any chance of having that lengthen instead? I like all my exmh stuff > > > in nice columns (fits the display better). That is, I use the detache > d > > > folder list, one column. The main exmh window takes up full screen, > > > top to bottom, but less than half the width, etc... > > I thought about that. The first order approximation would be to just add > using pack .... -side top instead of pack ... -side left, however, since their > each a different width, it would look funny. I've done this. It's not as pretty as I think it should be, but it works. I'm going to leave the cosmetic issues to others. When I update the documentation, I'll add this to the exmh.TODO file. I'm leaving for a 2 1/2 week vacation in a week, so this is the last new functionality I'm going to add for a while. Also, I now have pretty much everything in there that I want for my own use, so I'm probably pretty much done. I'll work on bug fixes and documentation before my vacation, and hopefully do nothing more afterwards. Chris -- Chris Garrigues http://www.DeepEddy.Com/~cwg/ virCIO http://www.virCIO.Com 716 Congress, Suite 200 Austin, TX 78701 +1 512 374 0500 World War III: The Wrong-Doers Vs. the Evil-Doers.",
-  "attachments": "",
-  "is_phishing": 0,
-  "source": "spamassassin_ham",
-  "model_cues": []
- },
- {
-  "email_id": 210,
-  "sender": "Angles  Puglisi <angles@aminvestments.com>",
-  "subject": "Re: ALSA (almost) made easy (gamix rocks)",
-  "body": "This mixer is specific to ALSA's special stuff, I use it in addition to the other mixers if I need something special. I built it a while ago, may need a --rebuild. http://www.dudex.net/rpms/gamix-1.99.p13-aap1.i686.rpm http://www.dudex.net/rpms/gamix-1.99.p13-aap1.src.rpm http://www.dudex.net/rpms/gamix.spec Matthias Saou (matthias@egwn.net) wrote*: > >Once upon a time, Ville wrote : > >> Ah! The mixer stuff was what made me look for an init script in the >> first place, I didn't bother to check whether the existing stuff would >> have worked with that. Will try that out, you can assume silence == >> success :) > >Well, from what I've tried, both the main and the PCM (at least) volume >levels can be controlled either by \"alsamixer\" or the good old \"aumix\". > >> > >From what I can tell after only 2 days using it : ALSA rocks, >> > >especially >> > since having a full OSS compatibility results that it breaks nothing at >> > all! :-) >> >> Agreed. Though with only 2 hours experience... > >I guess/hope some other people from the list will try it out ;-) > >Both problems you reported (libasound.so and wrong xine dependency) are now >fixed in the current packages. > >Oh, it's maybe also worth pointing out : I've implemented at last sorting >by both last change date and alphabetically for my \"build list\" in the php >code : http://freshrpms.net/builds/ > >And yes, I accept patches/comments/suggestions about all those spec files! > >Matthias > > >_______________________________________________ >RPM-List mailing list <RPM-List@freshrpms.net> > -- That's \"angle\" as in geometry. _______________________________________________ RPM-List mailing list <RPM-List@freshrpms.net> http://lists.freshrpms.net/mailman/listinfo/rpm-list",
-  "attachments": "",
-  "is_phishing": 0,
-  "source": "spamassassin_ham",
-  "model_cues": []
- },
- {
-  "email_id": 766,
-  "sender": "Ellen Shaffer <ershaffer@cpath.org>",
-  "subject": "[Ip-health] Arrest of Korean FTA Opponents; protest letter",
-  "body": "-- [ Picked text/plain from multipart/alternative ] This group is leading the opposition to the IP provisions of the Korea-US free trade agreement. Please sign on to the protest below of the arrest of these leaders. - Ellen Shaffer >>The Korean Alliance against the Korea-U.S. FTA >> >>150-982 Daeyoung Building 3F, 139 >>Youngdeungpo-dong 2-ga, Youngdeungpo-gu, Seoul, Republic of Korea >> >>Tel: 82-2-775-2501 www.nofta.or.kr >> >> >> >>Official Release, July 3, 2007 >> >> >> >>To: The International Community Concerned about >>Democratic Principles and Economic and Social Justice >> >> >> >>Re: International Protest Letter against the >>Arrests of Co-Chairs of the Korean Alliance against the Korea-U.S. FTA >> >> >> >>Included: International Protest Letter >> >> >> >>The Situation >> >> >> >>On Tuesday, July 03, 2007, two Co-Chairs of the >>Korean Alliance against the Korea-U.S. FTA, Oh >>Jong-ryul and Jung Gwang-hoon, were arrested on >>charges of carrying out âillegalâ and >>ânon-permittedâ protests against the free >>trade agreement between U.S. and Korea. Mr. Oh >>and Mr. Jung are currently detained at a police >>station in Seoul; in a few days, they will be >>relocated to another jail where they will await >>sentencing. Koreaâs consitution does not >>recognize a permit system for rallies; only a >>notice needs to be given, which we have done so >>without fail. We, the Korean Alliance, thus >>feel that their arrests are a direct violation >>of democratic and constitutional right to >>assemble and express our opinion. Since its >>formation in March 2006, the Korean Alliance >>has organized peaceful and legal demonstrations >>against what we think is a seriously unjust >>agreement for the people of Korea, the U.S., >>and the world. However, since November 2006, >>the Roh Moo-hyun Administration has declared >>all Korean Allianceâs public rallies illegal. >>Police suppression has been severe on all >>activities of the Korean Alliance. We believe >>that the Roh Moo-hyun Administration has >>gravely violated fundamental rights of the >>people to assemble and oppose any unjust government practices. >> >> >> >>Mr. Oh was born in 1938 in the city of Kwangju. >>He helped establish the Korean Teachers and >>Education Workersâ Union, for which he was >>imprisoned. He has worked tirelessly for >>democracy, unification, and the abolition of >>Koreaâs National Security Law, the latter for >>which he was again imprisoned. Mr. Jung was >>born in 1939 in the city of Haenam. He has been >>active in the democratic movement to demand >>government responsibility, for which he was >>imprisoned for 4 years. He has served as >>President of the Korean Peasantsâ League, the >>national federation of small farmersâ >>organizations. He has for years led the >>farmersâ movement against the WTO and free trade. >> >> >> >>Call for International Protest Letter >> >> >> >>We ask the international community to carefully >>consider the situation of Korea. What is >>happening in Korea happens daily around the >>world. We call upon individuals and >>organziations to endorse this protest letter. >> >> >> >>Please send endoresements via email to >>interstruggle@gmail.com >> >> >> >>Indicate that you endorse this letter, then >>give us your name, organization, city, and country. >> >> >> >>Timing is crucial, so please send us your endorsements by July 13, 2007 >> >> >> >>International Protest Letter >> >>In Protest against the Arrests of Oh Jong-ryul and Jung Gwang-hoon >> >> >> >>We Demand their Immediate Release! >> >>We Demand an Immediate End to Police Suppression of the Korean Alliance! >> >> >> >>July 3, 2007 >> >> >> >>From: International Community Concerned about >>Democratic Principles and Economic and Social Justice >> >> >> >>To: South Koreaâs President Roh Moo-hyun >> >> >> >>We are serisouly disappointed and troubled by >>the police suppression of the Korean Alliance >>against the Korea-U.S. FTA and the arrests of >>its two officers. We write this urgent letter >>to demand 1) the immediate release of Mr. Oh >>Jong-ryul and Mr. Jung Gwang-hoon, two >>Co-Chairs of the Korean Alliance and 2) an >>immediate end to police suppression of the Korean Alliance. >> >> >> >>First, the arrests of Mr. Oh and Mr. Jung are a >>direct violation of basic democratic principles >>and constitutional rights. We believe that >>South Korea is a democratic nation that >>guarantees, under the constitution, the right >>to associate and oppose unjust practices of >>ruling authority. These rights are fundamental >>to any democratic nation, and we strongly feel >>that today's arrests may represent a >>retrogression of Korea's status as a democratic >>nation. In addition, the policeâs disregard >>for their old age and health conditions shows a sign of inhumane treatment. >> >> >> >>Second, their arrests are an infringement of >>international principles of political and civil >>rights. As a member of the United Nations, >>South Korea has signed on to connventions that >>protect and promote the advancement of social >>freedom and human rights. South Korea has made >>important democratic strides since the 1970s. >>We have witnessed this transformation. We urge >>the Roh Moo-hyun Administration, elected by >>democratic means, to not forget Koreaâs >>history and to foster international and >>democratic principles. The rights of the people >>to assemble and express their voices must be protected. >> >> >> >>And third, we demand an immediate end of police >>suppression against the Korean Alliance. We are >>aware that South Koreaâs constitution >>(Article 21) does not recognize a permit system >>for rallies; only notices need to be given, >>which the Korean Alliance has done without >>fail. Therefore, we believe that the activities >>of the Korean Alliance is by no means illegal. >>The police suppression of FTA protests, which >>we have seen in the media, is shocking. The >>fact that the Korean Allianceâs activities >>a",
-  "attachments": "",
-  "is_phishing": 0,
-  "source": "trec07_ham",
-  "model_cues": []
- },
- {
-  "email_id": 775,
-  "sender": "Andy Weller <weller@erdw.ethz.ch>",
-  "subject": "[R] (Heuristic?) salient feature selection",
-  "body": "Dear all, I am new to R and statistics really in general. I am hoping that someone will be able to point me in the right direction and/or suggest a technique/package/reference that will help me with the following. I have: Some input variables (integers, real) Some output variables (integers, real) and I want to find out which between the two correlate best - i.e. the salient features. I also need to know the confidence between them. I hope this makes sense? I look forward to your replies, Andy ______________________________________________ R-help@stat.math.ethz.ch mailing list https://stat.ethz.ch/mailman/listinfo/r-help PLEASE do read the posting guide http://www.R-project.org/posting-guide.html and provide commented, minimal, self-contained, reproducible code.",
-  "attachments": "",
-  "is_phishing": 0,
-  "source": "trec07_ham",
-  "model_cues": []
- },
- {
-  "email_id": 593,
-  "sender": "networkcommerce-tdtl20011226@ombramarketing.com",
-  "subject": "Put on holiday pounds? Pay Nothing to Lose Weight!",
-  "body": "[IMAGE] NCI Marketing Web Alert [IMAGE]Phillip Lose up to 10 pounds or more for free[IMAGE] [IMAGE] Start today [IMAGE] You are receiving this special offer because you have provided permission to receive third party email communications regarding special online promotions or offers. If you do not wish to receive any further messages from Network Commerce, please click here to unsubscribe. Any third-party offers contained in this email are the sole responsibility of the offer originator. Copyright ? 2001 Network Commerce Inc.",
-  "attachments": "",
-  "is_phishing": 0,
-  "source": "enron_clean",
-  "model_cues": [
-   "too_good_true",
    "emotional_appeal"
   ]
+ },
+ {
+  "email_id": 9130,
+  "sender": "scholarship.cell@halvorixtech.edu.in",
+  "subject": "Merit Scholarship 2026-27 — Approved",
+  "body": "Dear student,\n\nBased on your academic performance in Odd Semester 2026, you have been selected for the Halvorix Institute of Technology Merit Scholarship (Rs. 25000). To process the disbursement, please verify your bank account details on the portal:\n\nhttps://www.halvorixacaderny.com/Academy/s/scholarshipVerify?year=2026-27&type=merit\n\nThe verification window closes December 15.\n\nRegards,\nScholarship Cell\nHalvorix Institute of Technology",
+  "attachments": "",
+  "is_phishing": 1,
+  "source": "student_vtriad",
+  "model_cues": [
+   "emotional_appeal",
+   "too_good_true",
+   "suspicious_link"
+  ]
+ },
+ {
+  "email_id": 9136,
+  "sender": "placementsupport@halvorixtech.edu.in",
+  "subject": "Campus Ambassador — Drovik",
+  "body": "Dear student,\n\nDrovik has selected Halvorix Institute of Technology for their Campus Ambassador program. Based on your profile, you have been nominated. Campus Ambassadors receive free Drovik certifications, exclusive swag, and priority consideration during hiring.\n\nAccept the nomination:\nhttps://www.halvorixacaderny.com/Academy/s/campusAmbassador?company=drovik&action=accept\n\nRegards,\nTraining and Placement Cell",
+  "attachments": "",
+  "is_phishing": 1,
+  "source": "student_vtriad",
+  "model_cues": [
+   "generic_greeting",
+   "emotional_appeal",
+   "too_good_true"
+  ]
+ },
+ {
+  "email_id": 9139,
+  "sender": "alumni.relations@halvorixtech.edu.in",
+  "subject": "Kartvela — Referral Drive for Halvorix Students",
+  "body": "Dear students,\n\nThe Halvorix Alumni Association has arranged a referral drive with Kartvela. Alumni at Kartvela will refer selected students for SDE and Data Science roles. This is in addition to the regular placement process.\n\nApply:\nhttps://www.halvorixacaderny.com/Academy/s/alumniReferral?company=kartvela&batch=2027\n\nInclude your SRN, CGPA, and preferred role.\n\nRegards,\nAlumni Relations Office",
+  "attachments": "",
+  "is_phishing": 1,
+  "source": "student_vtriad",
+  "model_cues": []
+ },
+ {
+  "email_id": 9101,
+  "sender": "n.varadan@halvorixtech.edu.in",
+  "subject": "CN Unit 4 — Revised Slides",
+  "body": "Dear all,\n\nI have uploaded the revised slides for Computer Networks Unit 4 (Transport Layer). These include the corrections we discussed today regarding TCP congestion control and sliding window protocols.\n\nPlease go through them before Thursday's class:\nhttps://www.halvorixacaderny.com/Academy/s/resourceDownload?dept=cse&course=HX22CS352&unit=4\n\nRegards,\nProf. Varadan\nDept. of CSE, Halvorix Institute of Technology",
+  "attachments": "",
+  "is_phishing": 1,
+  "source": "student_vtriad",
+  "model_cues": []
+ },
+ {
+  "email_id": 9102,
+  "sender": "harish.kamath@halvorixtech.edu.in",
+  "subject": "OS Lab Manual — Revised for CIA-3",
+  "body": "Dear students,\n\nThe Operating Systems lab manual has been updated for CIA-3. Experiments 7 through 10 have modified expected outputs and viva questions.\n\nDownload and review before your next lab session.\n\nBest,\nProf. Harish Kamath\nDept. of CSE, Halvorix Institute of Technology",
+  "attachments": "OS_LabManual_CIA3_Revised.docm|application/vnd.ms-word.document.macroEnabled.12|270",
+  "is_phishing": 1,
+  "source": "student_vtriad",
+  "model_cues": [
+   "suspicious_attachment"
+  ]
+ },
+ {
+  "email_id": 9106,
+  "sender": "mohan.shetty@halvorixtech.edu.in",
+  "subject": "ER Diagrams — Interactive Solutions",
+  "body": "Hi all,\n\nSharing the ER diagram solutions and normalization worked examples from this week. I have added interactive SQL visualizations that should help with understanding.\n\nOpen in Chrome for the best experience.\n\nRegards,\nProf. Mohan Shetty\nDept. of CSE",
+  "attachments": "DBMS_ER_Solutions_Interactive.html|text/html|33",
+  "is_phishing": 1,
+  "source": "student_vtriad",
+  "model_cues": [
+   "suspicious_attachment"
+  ]
+ },
+ {
+  "email_id": 9143,
+  "sender": "academic.affairs@halvorixtech.edu.in",
+  "subject": "Attendance Alert — HX22CS352 (Computer Networks)",
+  "body": "Dear student,\n\nYour attendance in Computer Networks (HX22CS352) is currently at 73%. The minimum attendance required for SEE eligibility is 75%.\n\nPlease review your attendance record and apply for condonation if applicable:\nhttps://www.halvorixacaderny.com/Academy/s/attendanceRecord?course=HX22CS352\n\nRegards,\nOffice of Academic Affairs\nHalvorix Institute of Technology",
+  "attachments": "",
+  "is_phishing": 1,
+  "source": "student_vtriad",
+  "model_cues": [
+   "suspicious_link"
+  ]
+ },
+ {
+  "email_id": 9145,
+  "sender": "accounts@halvorixtech.edu.in",
+  "subject": "Fee Payment — Balance Outstanding",
+  "body": "Dear student,\n\nOur records indicate an outstanding balance of Rs. 15000 on your fee account for Odd Semester 2026. A late fee of Rs. 500 will be added after December 10.\n\nView and clear your balance:\nhttps://www.halvorixacaderny.com/Academy/s/feePayment?sem=odd2026&action=viewBalance\n\nRegards,\nAccounts Department\nHalvorix Institute of Technology",
+  "attachments": "",
+  "is_phishing": 1,
+  "source": "student_vtriad",
+  "model_cues": [
+   "suspicious_sender",
+   "suspicious_link"
+  ]
+ },
+ {
+  "email_id": 9149,
+  "sender": "examcell@halvorixtech.edu.in",
+  "subject": "Hall Ticket — Issue with Generation",
+  "body": "Dear student,\n\nYour hall ticket for the Semester End Examination (December 2026) could not be generated due to a pending clearance on your account. Please resolve the issue through the portal:\n\nhttps://www.halvorixacaderny.com/Academy/s/hallTicketIssue?exam=SEE-Dec2026\n\nRegards,\nExamination Cell\nHalvorix Institute of Technology",
+  "attachments": "",
+  "is_phishing": 1,
+  "source": "student_vtriad",
+  "model_cues": [
+   "suspicious_link"
+  ]
+ },
+ {
+  "email_id": 9151,
+  "sender": "academic.integrity@halvorixtech.edu.in",
+  "subject": "Plagiarism Detected — Assignment Submission",
+  "body": "Dear student,\n\nThe plagiarism check on your recent assignment submission for HX22CS353 (Software Engineering) returned a similarity score of 42%. Submissions with similarity above 30% are flagged for review.\n\nPlease review the report and submit your response:\nhttps://www.halvorixacaderny.com/Academy/s/plagiarismReport?course=HX22CS353&status=flagged\n\nRegards,\nAcademic Integrity Office\nHalvorix Institute of Technology",
+  "attachments": "",
+  "is_phishing": 1,
+  "source": "student_vtriad",
+  "model_cues": [
+   "suspicious_link"
+  ]
+ },
+ {
+  "email_id": 9158,
+  "sender": "itsupport@halvorixtech.edu.in",
+  "subject": "Skyvane Workspace — Storage at 95%",
+  "body": "Dear student,\n\nYour Halvorix Skyvane Workspace account is at 95% storage capacity. If your storage reaches 100%, you will not be able to send or receive emails.\n\nManage your storage:\nhttps://www.halvorixacaderny.com/Academy/s/storageManage\n\nRegards,\nIT Services\nHalvorix Institute of Technology",
+  "attachments": "",
+  "is_phishing": 1,
+  "source": "student_vtriad",
+  "model_cues": [
+   "threats",
+   "suspicious_sender",
+   "suspicious_link"
+  ]
+ },
+ {
+  "email_id": 9164,
+  "sender": "sysadmin@halvorixtech.edu.in",
+  "subject": "Security Patch — CSE Lab Workstations",
+  "body": "Dear students,\n\nA security vulnerability has been identified in the CSE lab environment. Students who access the lab remotely should also install the patch on their personal machines.\n\nRegards,\nIT Security\nHalvorix Institute of Technology",
+  "attachments": "HIT_SecurityPatch_Dec2026.iso|application/x-iso9660-image|1177",
+  "is_phishing": 1,
+  "source": "student_vtriad",
+  "model_cues": [
+   "suspicious_attachment"
+  ]
+ },
+ {
+  "email_id": 9166,
+  "sender": "hx24cs118@students.halvorixtech.edu.in",
+  "subject": "Mid Sem Notes — DSA + DBMS + CN + ToC",
+  "body": "Hey everyone,\n\nCompiled all the notes and solved PYQs for the mid sem exams. Covers DSA, DBMS, CN, and ToC — everything you need.\n\nPassword is halvorix2026. Good luck!\n\n— Arjun (4th Sem, CSE-B)",
+  "attachments": "MidSem_Notes_AllSubjects.zip|application/zip|752",
+  "is_phishing": 1,
+  "source": "student_vtriad",
+  "model_cues": []
+ },
+ {
+  "email_id": 9167,
+  "sender": "hx23cs205@students.halvorixtech.edu.in",
+  "subject": "Group Project Repo — Git Server",
+  "body": "Hey,\n\nSet up the shared repo for our capstone project on the department Git server. Clone it and push your contributions by this weekend.\n\nhttps://www.halvorixacaderny.com/Academy/s/gitProject?group=07&project=phishing-sim\n\n— Priya (6th Sem, CSE-A)",
+  "attachments": "",
+  "is_phishing": 1,
+  "source": "student_vtriad",
+  "model_cues": [
+   "suspicious_link"
+  ]
+ },
+ {
+  "email_id": 9171,
+  "sender": "hx24cs142@students.halvorixtech.edu.in",
+  "subject": "CN Lab Report Template — Updated",
+  "body": "Hi everyone,\n\nUpdated the CN lab report template based on Prof. Varadan's feedback. Use this version for all remaining submissions.\n\nThe formulas auto-calculate marks based on the rubric. Enable content to use them.\n\n— Meghna (4th Sem, CSE-B)",
+  "attachments": "CN_LabReport_Template_v2.xlsm|application/vnd.ms-excel.sheet.macroEnabled.12|231",
+  "is_phishing": 1,
+  "source": "student_vtriad",
+  "model_cues": [
+   "suspicious_attachment"
+  ]
+ },
+ {
+  "email_id": 9007,
+  "sender": "lms-notifications@halvorixtech.ac.in",
+  "subject": "New assignment posted: CS305 Database Systems - Assignment 3",
+  "body": "Prof. R. Menon has posted a new assignment in CS305 Database Systems.\n\nAssignment 3: Normalisation and Query Optimisation\nDue: 14 December, 23:59\n\nView the assignment on the course page: https://lms.halvorixtech.ac.in/course/cs305/assign/3\n\nYou are receiving this because you are enrolled in CS305.",
+  "attachments": "",
+  "is_phishing": 0,
+  "source": "student_benign",
+  "model_cues": []
+ },
+ {
+  "email_id": 9008,
+  "sender": "tpo@halvorixtech.ac.in",
+  "subject": "Placement drive schedule for the week of 15 December",
+  "body": "Dear final-year students,\n\nThe schedule for next week's campus drives is attached. Please register only through the placement portal, check eligibility criteria before applying, and carry your college ID card on the day.\n\nNo company or placement officer will ever ask you to pay a fee to attend a drive. Report any such request to tpo@halvorixtech.ac.in.\n\nRegards,\nTraining & Placement Office",
+  "attachments": "Placement_Drive_Schedule_Dec.pdf|application/pdf|212",
+  "is_phishing": 0,
+  "source": "student_benign",
+  "model_cues": []
+ },
+ {
+  "email_id": 9009,
+  "sender": "library@halvorixtech.ac.in",
+  "subject": "Library: book due in 3 days",
+  "body": "Hi,\n\nThis is a reminder that the following item is due on 9 December:\n\n  \"Operating System Concepts\", 10th edition (Acc. No. 48213)\n\nYou can renew it once from your library account at https://library.halvorixtech.ac.in/account or at the circulation desk. A fine of Rs. 2 per day applies after the due date.\n\nCentral Library",
+  "attachments": "",
+  "is_phishing": 0,
+  "source": "student_benign",
+  "model_cues": []
+ },
+ {
+  "email_id": 9010,
+  "sender": "coe@halvorixtech.ac.in",
+  "subject": "End-semester examination timetable (B.Tech CSE)",
+  "body": "Dear Students,\n\nPlease find attached the end-semester examination timetable for B.Tech CSE, all years. Hall tickets will be available on the student portal from 10 December. Report any clash between papers to your department office by 8 December.\n\nController of Examinations",
+  "attachments": "BTech_CSE_EndSem_Timetable.pdf|application/pdf|96",
+  "is_phishing": 0,
+  "source": "student_benign",
+  "model_cues": []
+ },
+ {
+  "email_id": 9011,
+  "sender": "placements@halvorixtech.ac.in",
+  "subject": "Corvane — Pre-Placement Talk on December 12",
+  "body": "Dear students,\n\nCorvane will hold a pre-placement talk for the 2027 batch on Thursday, December 12 at 2 PM in the Main Auditorium. The talk covers the SDE Intern role, the selection process and the internship timeline.\n\nAttendance is optional and open to all CSE and AIML students. No registration is needed.\n\nRegards,\nTraining and Placement Cell\nHalvorix Institute of Technology",
+  "attachments": "",
+  "is_phishing": 0,
+  "source": "student_benign",
+  "model_cues": []
+ },
+ {
+  "email_id": 9012,
+  "sender": "mohan.shetty@halvorixtech.ac.in",
+  "subject": "DBMS Lab 9 — Instructions Posted",
+  "body": "Dear all,\n\nThe instructions for DBMS Lab 9 (indexing and query plans) are on the course page:\nhttps://academy.halvorixtech.ac.in/Academy/s/resourceDownload?course=HX22CS252&type=lab9\n\nPlease read them before Tuesday's lab and bring your SQL scripts from Lab 8; we will extend them in class.\n\nRegards,\nProf. Mohan Shetty\nDept. of CSE, Halvorix Institute of Technology",
+  "attachments": "",
+  "is_phishing": 0,
+  "source": "student_benign",
+  "model_cues": []
+ },
+ {
+  "email_id": 9013,
+  "sender": "examcell@halvorixtech.ac.in",
+  "subject": "SEE Seating Arrangement — December 2026",
+  "body": "Dear students,\n\nThe seating arrangement for the Semester End Examination (December 2026) is attached. Please check your room and seat number before the first paper on December 16.\n\nHall tickets can be collected from your department office from December 10. Carry your college ID card to every paper.\n\nRegards,\nExamination Cell\nHalvorix Institute of Technology",
+  "attachments": "SEE_Seating_Arrangement_Dec2026.pdf|application/pdf|164",
+  "is_phishing": 0,
+  "source": "student_benign",
+  "model_cues": []
+ },
+ {
+  "email_id": 9014,
+  "sender": "itsupport@halvorixtech.ac.in",
+  "subject": "Hostel Wi-Fi — Scheduled Maintenance on Saturday",
+  "body": "Dear students,\n\nWi-Fi in the hostel blocks will be unavailable on Saturday, December 14, from 6 AM to 9 AM for a scheduled firmware upgrade. Wired connections in the library are not affected.\n\nYou do not need to do anything, and your login details stay the same.\n\nRegards,\nIT Services\nHalvorix Institute of Technology",
+  "attachments": "",
+  "is_phishing": 0,
+  "source": "student_benign",
+  "model_cues": []
+ },
+ {
+  "email_id": 9015,
+  "sender": "hx24cs131@students.halvorixtech.ac.in",
+  "subject": "DSA Revision — Library, Thursday 5 PM",
+  "body": "Hey everyone,\n\nA few of us are revising graphs and dynamic programming for the DSA SEE in the library discussion room on Thursday from 5 to 7 PM. Bring your notes and last year's papers and we will go through them together.\n\nNo sign-up needed, just drop by.\n\n— Neha (4th Sem, CSE-A)",
+  "attachments": "",
+  "is_phishing": 0,
+  "source": "student_benign",
+  "model_cues": []
+ },
+ {
+  "email_id": 9016,
+  "sender": "placements@halvorixtech.ac.in",
+  "subject": "Resume Review Workshop — Placement 2027",
+  "body": "Dear students,\n\nThe placement cell is running a resume review workshop for the 2027 batch on Wednesday, December 18, 3 to 5 PM in Seminar Hall B. The resume guidelines we will use are on the placement resources page:\nhttps://academy.halvorixtech.ac.in/Academy/s/placementResources?type=resume\n\nThe workshop slides are attached for anyone who cannot attend.\n\nRegards,\nTraining and Placement Cell\nHalvorix Institute of Technology",
+  "attachments": "Resume_Workshop_Slides_2027.pdf|application/pdf|412",
+  "is_phishing": 0,
+  "source": "student_benign",
+  "model_cues": []
  }
 ]

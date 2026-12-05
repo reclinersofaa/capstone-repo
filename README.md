@@ -1,15 +1,15 @@
-# AI Phishing Simulation via Hybrid Simulated employee-Based Modeling
+# AI Phishing Simulation with a Simulated Student Cohort
 
 PES University Capstone · Project ID `PW26_SVM_01`
 Adithya Kallaje · B. Thanav Reddy · Dattatreya K A · Krishna Venkatesh — guide: Dr. Sapna V M
 
-A simulated employee-based simulation of **how an employee's cognitive state — fatigue, motivation, vigilance — changes whether they fall for a phishing email**, and whether AI-crafted phishing evades human detection better than real, human-authored phishing. Live phishing tests on staff are unethical and illegal, so we simulate synthetic employees reading a labelled corpus.
+An agent-based simulation of **how a reader's cognitive state — fatigue, self-efficacy, vigilance — changes whether they fall for a phishing email**, and whether AI-crafted phishing evades detection better than real, human-authored phishing. Live phishing tests on people are unethical without consent, so we simulate readers working through a labelled corpus. Since December 2026 the simulated readers are **32 B.Tech Computer Science students (4 years × 8)**, matching the human Turing-test cohort the simulation will be compared with; the earlier 30-employee corporate roster is archived for comparison. Parameters and sources: [`docs/STUDENT_COHORT.md`](docs/STUDENT_COHORT.md).
 
 ---
 
 ## The headline result (v3.1 run)
 
-**1,595 emails · 10 segregated sources · 239,250 decisions · 10 cue rules**
+**1,595 emails · 10 segregated sources · 32 simulated students · 255,200 decisions · 10 cue rules**
 Cues extracted locally by `gemma4:12b` (Ollama), one model across the whole corpus, using the
 v3 rules (`src/cue_rules_v3.py`). v3 = fictional suspicious phishing links (11 techniques),
 attachment **metadata** where an email says it carries a file, and a new `suspicious_attachment`
@@ -21,19 +21,21 @@ brands (DHL, DocuSign) became fictional. Full output: [`results/v3_comparison.md
 
 | Source | avg detectable cues | click rate | 95% CI (email bootstrap) | |
 |---|---:|---:|---:|---|
-| ceas08 (real phishing) | 2.10 | 95.8% | 92.5–98.6 | top in 99.8% of resamples |
-| **hybrid_vtriad** (AI, V-Triad-guided) | **2.73** | **87.6%** | 82.4–92.6 | ← second of seven, behind ceas08 |
-| phishbowl (real phishing) | 2.63 | 83.7% | 76.8–90.3 | CI overlaps V-Triad's |
-| nazario (real phishing) | 3.51 | 56.7% | 48.7–64.6 | |
-| multi_llm (modern AI, 3 models) | 3.77 | 44.7% | 38.1–51.8 | |
-| nigerian_fraud (real 419) | 4.54 | 33.4% | 24.5–42.3 | |
-| plain_llm (naive AI) | 4.65 | 27.1% | 20.1–34.8 | most cues, fewest clicks |
+| ceas08 (real phishing) | 2.10 | 95.5% | 92.1–98.6 | top in 99.8% of resamples |
+| **hybrid_vtriad** (AI, V-Triad-guided) | **2.73** | **87.0%** | 81.6–92.3 | ← second of seven, behind ceas08 |
+| phishbowl (real phishing) | 2.63 | 82.8% | 75.6–89.7 | CI overlaps V-Triad's |
+| nazario (real phishing) | 3.51 | 54.7% | 46.7–62.8 | |
+| multi_llm (modern AI, 3 models) | 3.77 | 43.2% | 36.5–50.3 | |
+| nigerian_fraud (real 419) | 4.54 | 32.5% | 23.6–41.6 | |
+| plain_llm (naive AI) | 4.65 | 25.7% | 18.7–33.6 | most cues, fewest clicks |
+
+Student cohort (9 formula traits per agent), 8am–4pm. The ranking is identical to the archived 30-employee run (V-Triad 87.6%, `results/v3_comparison_corporate.md`). **By year of study:** Year 1 62.2%, Year 2 61.5%, Year 3 60.3%, Year 4 58.6% phishing click rate. Perceived-vulnerability weight λ = 0.30 / 0.50 / 0.70 moves each year by under one point. On the 30-email Student & Placement slice (`results/student_eval_summary.md`): 64.4% phishing click rate, 0% false positives, Year 1 67.2% → Year 4 62.0%. On the 110-email Turing-test set the quiz now serves (100 sanitized student V-Triad phishing + 10 genuine campus emails, `results/turing_eval_summary.md`): 99.2% phishing click rate in every year, 0% false positives. That is a ceiling: about one cue per email against a four-cue bar, so the human answers carry the information there (`docs/STUDENT_COHORT.md` §9).
 
 - **Spearman(cues, click rate) = −0.96** across the seven phishing sources (phishbowl has slightly fewer cues than hybrid_vtriad but a lower click rate).
 - **hybrid_vtriad ranks 2nd of seven**, behind ceas08 and ahead of phishbowl (their confidence intervals overlap), in the main run and in all 7 robustness configurations (3 seeds, drift K 1/3, λ_PV 0.5/0.9). The top five places match v3.0; `nigerian_fraud` and `plain_llm` swapped 6th and 7th because 39 reply-only 419 emails lost the link that had only been appended. Against v2: `multi_llm` 6→5, `nigerian_fraud` 5→6. CEAS-08 also contains spam-like mail (pharmacy and designer-goods adverts labelled phishing), so "strongest real phishing" needs that caveat. A September 2026 review found a labelling-validity defect in an earlier version of this corpus (documented in `notebooks/07_vtriad_validity_fix.ipynb`); all numbers here are post-fix. Cross-extractor replication (`llama-4-scout-17b`, hosted) was run pre-fix and is pending re-verification; treat it as stale until re-run.
-- **How the result arises (state this first):** every employee's threshold starts at 3.25, so a report needs four noticed cues. Emails with 0–3 cues are clicked 100% of the time, with 4 cues 24.0%, with 5 cues 3.6%. A source's click rate is therefore close to its share of emails with fewer than four cues (CEAS-08 94.6%, V-Triad 84.2%). No benign email has more than 3 cues, so the 0.0% false-positive rate is guaranteed by construction.
+- **How the result arises (state this first):** every student's threshold starts at 3.25, so a report needs four noticed cues (none passes 4.0 by 4pm, so years differ only in how often they miss a cue). Emails with 0–3 cues are clicked 100% of the time, with 4 cues 24.0%, with 5 cues 3.6%. A source's click rate is therefore close to its share of emails with fewer than four cues (CEAS-08 94.6%, V-Triad 84.2%). No benign email has more than 3 cues, so the 0.0% false-positive rate is guaranteed by construction.
 - **Benign false-positive rate: 0.0%.** 13.7% of benign emails carry at least one cue (at most 3), but none reaches the reporting threshold.
-- **Workday fatigue effect: +3.4 points** (same simulated employee, 4pm vs 8am, 60.7% → 64.1%, positive for 30/30 agents). This is the fixed six-department scenario population, where every simulated employee shares the same perceived-vulnerability and suspicion-threshold starting values by design (see `src/scenarios.py`), which is why it is modest. With drift K=3 it rises to +21 points on the robustness subsample. The reporting bar moves in whole cues: at K=2 only 2 of 30 employees pass a threshold of 4 by 4pm, and a larger K pushes more of them past it.
+- **Within-day fatigue effect: +2.4 points** (same simulated student, 4pm vs 8am, 59.8% → 62.1%, positive for 31/32). Every student shares the same starting threshold, which is why it is modest. With drift K=3 it rises to +21 points on the robustness subsample. The reporting bar moves in whole cues: at K=2 no student passes a threshold of 4 by 4pm (highest 3.999). (Archived corporate run: +3.4 points, 30/30.)
 - **Known construction caveat:** only phishing emails carry synthetic links (benign links are the corpora's own), so `suspicious_link` fires on 57–100% of phishing per source (sources with reply-only scams lowest) and 2–13% of benign emails. It separates the classes by construction and does not rank sources; the ranking comes from the other cues. Attachments are content-driven: 77 phishing and 22 benign emails reference one.
 
 <details><summary>Previous v2 run (example.com placeholder links, 9 cues), kept for comparison</summary>
@@ -124,9 +126,9 @@ Both live in the repo side by side — **v1 is untouched and still runs.**
 | Threshold | fixed 2–6 | **partly dynamic** (base + F_dynamic drift) |
 | Simulated employees | independent traits | **copula-correlated** |
 | Workday curve | **flat / slightly falling** | **rises (+3.6%)** |
-| Decisions | 37,500 | **239,250** |
+| Decisions | 37,500 | **239,250** (corporate) · **255,200** (student cohort, current) |
 
-**The simulated workforce (six department scenarios).** The 30 simulated employees are fixed, not sampled: five each in Finance & Accounts Payable, IT Service Desk, Human Resources, Regional Sales, Operations & Logistics (shift), and Customer Support (contact centre). Each department has a baseline profile in `src/scenarios.py`, and the five employees sit at fixed offsets around it. These baselines are modelling assumptions, not measured data. Randomness only enters the per-cue decision loop, and the robustness analysis varies seeds and coefficients. The quiz asks participants which department they work in, so their answers can be compared with the matching scenario.
+**The simulated population (four year groups).** The 32 simulated students are fixed, not sampled: eight per year of a B.Tech CS degree, each year with a baseline in `src/scenarios.py` (`YEAR_GROUPS`) and eight fixed offsets around it. Each `StudentAgent` carries only the nine traits that enter a formula: year of study, course load, sleep hours and quality, academic self-efficacy, study engagement, perceived vulnerability, starting threshold and cue limit. Self-efficacy is scaled from a 4-year panel (Luo, Gao & Liu, 2022); the perceived-vulnerability gradient and the extra first-year miss penalty on link/sender/attachment cues follow Broadhurst et al. (2020) and Diaz et al. (2020); course load and engagement are modelling choices. The day is 8am–4pm (PES timetable start; identical span to the corporate model). The quiz asks participants their year of study and runs blind (answers revealed only at the end), and `scripts/calibrate_student_priors.py` fits the starting threshold to their answers with a 50/50 held-out check. Full specification, theory (signal detection, dual-process) and sources: [`docs/STUDENT_COHORT.md`](docs/STUDENT_COHORT.md). The earlier six-department, 30-employee roster is kept in `src/scenarios.py` (`DEPARTMENTS`) only to reproduce the archived corporate run.
 
 **Why v2 exists:** in v1, click rate correlated **+0.98 with the fixed suspicion threshold** but only **−0.06 with fatigue** (and −0.05 with FPL — the wrong sign). The Åkerstedt circadian term peaks at 4:48pm, making simulated employees *more* alert late in the day, cancelling fatigue accumulation and flattening the workday curve. v2 rebuilds the model on a single `[0,1]` scale so fatigue is monotone and actually moves outcomes.
 

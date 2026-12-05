@@ -1,6 +1,11 @@
-"""Build showcase/quiz_items.json: 10 corpus emails (5 phishing, 5 legitimate) for the
-human phishing quiz. Deterministic (fixed seed). Each item carries the cue list the
-extractor assigned, so the post-answer reveal matches what the simulation saw.
+"""Build showcase/quiz_items.json: 30 emails for the blind human Turing-test quiz. Deterministic.
+
+Dec 2026: the quiz serves the sanitized student V-Triad set (scripts/build_turing_set.py):
+20 of its 100 phishing emails, hand-picked to spread across V-Triad tactic (10 tribal, 6 danger,
+4 visceral) and pretext (placement, coursework, fees/exams, peer messages, IT; 6 with an
+attachment), plus the 10 genuine contrasts. All 110 emails are simulated
+(scripts/run_turing_eval.py); the quiz is the subset humans answer. Each item carries the cue
+list the extractor assigned, shown only on the final screen.
 
 Run from the repo root:  .venv/Scripts/python.exe scripts/build_quiz_items.py
 """
@@ -17,7 +22,13 @@ sys.path.insert(0, str(ROOT))
 from src.ollama_extractor import OllamaExtractorV3  # noqa: E402
 from src import synthetic_iocs as ioc  # noqa: E402
 
-CACHE = ROOT / "data" / "cue_cache_v3" / "gemma4-12b"
+CACHE = ROOT / "data" / "cue_cache_turing" / "gemma4-12b"   # Turing-test set cache (scripts/run_turing_eval.py)
+SET = ROOT / "data" / "processed" / "turing_eval_set.csv"
+# raw ids 16 19 22 25 29 30 36 39 (placement / rewards), 1 2 6 (coursework), 43 45 49 51 (fees, exams,
+# integrity), 58 64 (IT), 66 67 71 (peer messages); +9100 = email_id
+QUIZ_PHISH = [9116, 9119, 9122, 9125, 9129, 9130, 9136, 9139, 9101, 9102, 9106,
+              9143, 9145, 9149, 9151, 9158, 9164, 9166, 9167, 9171]
+GENUINE = [9007, 9008, 9009, 9010, 9011, 9012, 9013, 9014, 9015, 9016]   # all Halvorix campus emails
 OUT = ROOT / "showcase" / "quiz_items.json"
 SEED = 2026
 _X = OllamaExtractorV3(cache_dir=str(CACHE))
@@ -29,20 +40,9 @@ def cues_for(row):
 
 
 def main():
-    m = pd.read_csv(ROOT / "data" / "processed" / "master_emails_v3.csv", keep_default_na=False)
-    phish_sources = ["hybrid_vtriad", "ceas08", "nazario", "plain_llm", "multi_llm"]
-
-    # One item per phishing source (hybrid_vtriad included, it is the headline condition),
-    # and five distinct legitimate emails drawn across the three benign sources.
-    picks = []
-    for i, src in enumerate(phish_sources[:5]):
-        pool = m[(m.source == src) & (m.actual_class == 1)]
-        picks.append(pool.sample(n=1, random_state=SEED + i).iloc[0])
-    benign_plan = [("spamassassin_ham", 2), ("trec07_ham", 2), ("enron_clean", 1)]
-    for j, (src, k) in enumerate(benign_plan):
-        pool = m[(m.source == src) & (m.actual_class == 0)]
-        for t in range(k):
-            picks.append(pool.sample(n=1, random_state=SEED + 50 + j * 10 + t).iloc[0])
+    df = pd.read_csv(SET, keep_default_na=False).set_index("email_id", drop=False)
+    picks = [r for _, r in df.loc[QUIZ_PHISH + GENUINE].iterrows()]
+    assert sum(int(r.actual_class) for r in picks) == 20 and len(picks) == 30
 
     items = []
     for r in picks:

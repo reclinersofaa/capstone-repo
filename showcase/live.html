@@ -149,7 +149,7 @@
           <div class="kv"><span class="k">Click rate at 8am</span><span class="v" id="ex-8am">-</span></div>
           <div class="kv"><span class="k">Click rate at 4pm</span><span class="v" id="ex-4pm">-</span></div>
           <div class="kv"><span class="k">Workday fatigue effect</span><span class="v" id="ex-delta">-</span></div>
-          <p class="note">A relative, within-model susceptibility score (30 generic simulated agents), not a real-world click rate or the department-scenario numbers used elsewhere on this site. Fewer detectable cues means a higher score by construction.</p>
+          <p class="note">A relative, within-model susceptibility score for the 32 simulated B.Tech CS students (4 years × 8), not a real-world click rate. Fewer detectable cues means a higher score by construction.</p>
         </div>
         <figure style="margin:0"><svg id="ex-chart" viewBox="0 0 320 200" role="img" aria-label="Click rate by hour for the selected example"></svg></figure>
       </div>
@@ -412,7 +412,7 @@
     $('score-btn').disabled = true;
     fetch('/api/score', {
       method: 'POST', headers: {'Content-Type':'application/json'},
-      body: JSON.stringify({subject:subject, sender:sender, body:body, attachments:att, n_agents:30})
+      body: JSON.stringify({subject:subject, sender:sender, body:body, attachments:att, n_agents:32})
     }).then(function(r){ return r.json().then(function(d){ return {ok:r.ok, d:d}; }); })
       .then(function(res){
         if (myToken !== renderToken) return;

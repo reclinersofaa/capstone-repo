@@ -38,6 +38,7 @@ so src/decision_loop.simulate_email works with an AgentV2 with no changes.
 import math
 import random
 from dataclasses import dataclass, field
+from typing import ClassVar
 
 # ---------------------------------------------------------------------------
 # Cue salience — how hard each cue is to MISS. Higher strength -> lower miss prob.
@@ -134,6 +135,10 @@ def _sigmoid(x: float) -> float:
 
 @dataclass
 class AgentV2:
+    # Start of the simulated day (hour). The demand ramps and F_dynamic integrate over the
+    # 8 hours from here. 8.0 = the corporate 8am-4pm workday; StudentAgent uses 9.0.
+    DAY_START: ClassVar[float] = 8.0
+
     # --- Identity ---
     agent_id: str
 
@@ -332,7 +337,7 @@ class AgentV2:
     # -------------------------------------------------------------------------
     def _ramps_at(self, hour: float):
         """Workload and TimePressure at a given hour, both in [0,1]."""
-        p = _clamp((hour - 8.0) / 8.0, 0.0, 1.0)   # 0 at 8am, 1 at 4pm (8-hour day)
+        p = _clamp((hour - self.DAY_START) / 8.0, 0.0, 1.0)   # 0 at day start, 1 eight hours later
         w = WORKLOAD_LO + (WORKLOAD_HI - WORKLOAD_LO) * p
         tp = TIMEPRES_LO + (TIMEPRES_HI - TIMEPRES_LO) * p
         return w, tp
@@ -352,7 +357,7 @@ class AgentV2:
         ts = self.task_switching
 
         fd = 0.0
-        t = 8.0
+        t = self.DAY_START
         while t < hour - 1e-9:                       # ticks: 8->10, 10->12, ... up to `hour`
             w, tp = self._ramps_at(t)                # demands at the tick's start
             ed = _clamp(
@@ -376,8 +381,13 @@ class AgentV2:
         )
 
     def reset_workday(self):
-        """Reset to the start of a fresh day (F_dynamic == 0 at 8am)."""
-        self.advance_workday(8.0)
+        """Reset to the start of a fresh day (F_dynamic == 0 at DAY_START)."""
+        self.advance_workday(self.DAY_START)
+
+    @classmethod
+    def day_hours(cls) -> list:
+        """The five sampled hours: DAY_START, +2, +4, +6, +8."""
+        return [cls.DAY_START + 2.0 * k for k in range(5)]
 
     # -------------------------------------------------------------------------
     # Factory — independent draw (for spot-checks; correlated batch is preferred)
@@ -589,9 +599,6 @@ def run_simulation_v2(
     import pandas as pd
     from .decision_loop import simulate_email
 
-    if workday_hours is None:
-        workday_hours = [8.0, 10.0, 12.0, 14.0, 16.0]
-
     emails = pd.read_csv(emails_csv)
     if extractor == "ollama_v3":
         from .ollama_extractor import OllamaExtractorV3
@@ -612,6 +619,10 @@ def run_simulation_v2(
         from .scenarios import build_scenario_agents
         agents = build_scenario_agents()
         n_agents = len(agents)
+    elif population == "students":
+        from .scenarios import build_student_agents
+        agents = build_student_agents()
+        n_agents = len(agents)
     elif correlated:
         agents = build_correlated_agents(n_agents, seed=seed)
     else:
@@ -619,6 +630,8 @@ def run_simulation_v2(
         agents = [AgentV2.random_agent(f"agentv2_{i:03d}", seed=base.randint(0, 10_000))
                   for i in range(n_agents)]
 
+    if workday_hours is None:
+        workday_hours = type(agents[0]).day_hours()   # 8am-4pm for both AgentV2 and StudentAgent
     total = n_agents * len(workday_hours) * len(emails)
     print(f"Step 3 — simulating {n_agents} x {len(workday_hours)} x {len(emails)} = {total} decisions...")
     master_rng = random.Random(seed)
@@ -644,17 +657,196 @@ def run_simulation_v2(
                     "base_suspicion_threshold": agent.base_suspicion_threshold,
                     "suspicion_threshold": round(agent.suspicion_threshold, 3),
                     "max_cues_processed": agent.max_cues_processed,
-                    "age": round(agent.age, 1),
-                    "education_level": round(agent.education_level, 1),
-                    "job_complexity": round(agent.job_complexity, 1),
+                    "age": round(getattr(agent, "age", float("nan")), 1),
+                    "education_level": round(getattr(agent, "education_level", getattr(agent, "academic_year", float("nan"))), 1),
+                    "job_complexity": round(getattr(agent, "job_complexity", getattr(agent, "course_load", float("nan"))), 1),
                     "perceived_vulnerability": round(pv, 3),
                     "energy_depletion": round(ed, 3),
                     "f_dynamic": round(agent.f_dynamic, 3),
                     "p_click": round(p_click, 3),
                     "cues_extracted": len(cues),
+                    "group": getattr(agent, "department", ""),
                     **result,
                 })
     df = pd.DataFrame(records)
     print(f"  Done. {len(df):,} rows.")
     return df
 
+
+
+# ===========================================================================
+# B.Tech CS student cohort (Dec 2026 pivot; spec: docs/STUDENT_COHORT.md)
+# ===========================================================================
+# A standalone agent with ONLY the 9 traits that enter a formula. It reuses every v2
+# constant (ED weights, F_base, noisy-OR, exponents, lambda_PV, threshold drift, cue
+# strengths, floor/cap) and the same 8am-4pm day, so it is directly comparable with the
+# archived corporate AgentV2 run. Student-specific changes, and only these:
+#   * course_load fills the job-complexity slot in ED; task switching is computed inline
+#     from it (TS = 0.25 + 0.40*(course_load-1)/4, the v2 derivation minus job_type);
+#   * academic performance AP uses academic self-efficacy and study engagement in the two
+#     trait slots of the v2 geometric mean (same 0.50/0.30/0.20 exponents);
+#   * technical cues get ONE year-of-study penalty, YEAR_PENALTY*(1 - year01), replacing
+#     the age and education penalties; the desk-worker exposure bonus is removed.
+YEAR_PENALTY = 0.12                 # same value as v2 URL_AGE_PENALTY (modelling choice)
+STUDENT_SLEEP_RANGE = (5.0, 8.5)    # hours; low end 5.0 (typical day, not exam week)
+_TECHNICAL_CUES = ("suspicious_link", "suspicious_sender", "suspicious_attachment")
+
+
+@dataclass
+class StudentAgent:
+    DAY_START: ClassVar[float] = 8.0
+
+    agent_id: str
+    # --- the 9 traits ---
+    academic_year: int                 # 1-4
+    course_load: float                 # 1-5
+    sleep_quality: float               # 1-5
+    total_sleep_time: float            # hours, 5.0-8.5
+    academic_self_efficacy: float      # 1-5
+    study_engagement: float            # 1-5
+    perceived_vulnerability: float     # 0-1
+    base_suspicion_threshold: float    # 1.0-5.5
+    max_cues_processed: int = 9        # 7-12
+    # --- day state (set by advance_workday) ---
+    current_hour: float = 8.0
+    workload: float = WORKLOAD_LO      # academic load ramp
+    time_pressure: float = TIMEPRES_LO  # deadline pressure ramp
+    f_dynamic: float = 0.0
+    suspicion_threshold: float = 4.0
+    department: str = ""               # year-group label, for reporting only
+
+    @classmethod
+    def day_hours(cls) -> list:
+        return [cls.DAY_START + 2.0 * k for k in range(5)]
+
+    def _cl_norm(self) -> float:
+        return _clamp((self.course_load - 1.0) / 4.0, 0.0, 1.0)
+
+    def _ed(self, al: float, dp: float) -> float:
+        """ED = 0.30*AL + 0.25*DP + 0.15*TS + 0.10*CL + 0.20*AL*DP, TS = 0.25 + 0.40*CL."""
+        cl = self._cl_norm()
+        ts = 0.25 + 0.40 * cl
+        return _clamp(ED_W_WORKLOAD * al + ED_W_TIMEPRESSURE * dp + ED_W_TASKSWITCH * ts
+                      + ED_W_JOBCOMPLEXITY * cl + ED_W_INTERACTION * (al * dp), 0.0, 1.0)
+
+    def compute_energy_depletion(self) -> float:
+        return self._ed(self.workload, self.time_pressure)
+
+    def compute_f_base(self) -> float:
+        sleep = _clamp((SLEEP_GOOD_HRS - self.total_sleep_time) / (SLEEP_GOOD_HRS - SLEEP_BAD_HRS), 0.0, 1.0)
+        quality = 1.0 - (self.sleep_quality - 1.0) / 4.0
+        return _clamp(FBASE_W_DURATION * sleep + FBASE_W_QUALITY * quality, 0.0, 1.0)
+
+    def compute_total_fatigue(self) -> float:
+        fb, fd = self.compute_f_base(), self.f_dynamic
+        return _clamp(fb + fd - fb * fd, 0.0, 1.0)
+
+    def compute_job_performance(self) -> float:
+        """Academic performance AP = (1-Fat)^0.50 * (0.1+0.9*ASE)^0.30 * (0.1+0.9*SE)^0.20.
+        (Method name kept so the unchanged decision loop can call it.)"""
+        fat = self.compute_total_fatigue()
+        ase = _clamp((self.academic_self_efficacy - 1.0) / 4.0, 0.0, 1.0)
+        se = _clamp((self.study_engagement - 1.0) / 4.0, 0.0, 1.0)
+        vit = max(0.0, 1.0 - fat) ** JP_EXP_FATIGUE
+        m = (JP_TRAIT_FLOOR + (1 - JP_TRAIT_FLOOR) * ase) ** JP_EXP_MOTIV
+        r = (JP_TRAIT_FLOOR + (1 - JP_TRAIT_FLOOR) * se) ** JP_EXP_ROLECLAR
+        return _clamp(vit * m * r, 0.0, 1.0)
+
+    def compute_flawed_perception_level(self) -> float:
+        fpl = self.compute_total_fatigue() * (1.0 - self.compute_job_performance()) \
+            * (1.0 - FPL_LAMBDA_PV * self.perceived_vulnerability)
+        return _clamp(fpl, 0.0, 1.0)
+
+    def get_cue_fpl(self, cue: str) -> float:
+        """miss(cue) = FPL*(1-strength) [+ YEAR_PENALTY*(1-year01) on technical cues], in [0.02, 0.90]."""
+        adjusted = self.compute_flawed_perception_level() * (1.0 - _CUE_STRENGTH.get(cue, 0.5))
+        if cue in _TECHNICAL_CUES:
+            year01 = _clamp((self.academic_year - 1.0) / 3.0, 0.0, 1.0)
+            adjusted += YEAR_PENALTY * (1.0 - year01)
+        return _clamp(adjusted, CUE_FPL_FLOOR, CUE_FPL_CAP)
+
+    def compute_agent_fpl(self) -> float:
+        return _clamp(self.compute_total_fatigue() * (1.0 - self.compute_job_performance()), 0.0, 1.0)
+
+    def compute_p_click(self) -> float:
+        """Reporting index only (does not drive the decision), as in AgentV2."""
+        return _sigmoid(PCLICK_SLOPE * (self.compute_agent_fpl() - PCLICK_CENTER))
+
+    def _ramps_at(self, hour: float):
+        p = _clamp((hour - self.DAY_START) / 8.0, 0.0, 1.0)
+        return (WORKLOAD_LO + (WORKLOAD_HI - WORKLOAD_LO) * p,
+                TIMEPRES_LO + (TIMEPRES_HI - TIMEPRES_LO) * p)
+
+    def advance_workday(self, hour: float):
+        """Same integration as AgentV2.advance_workday (2-hour left-Riemann ticks from DAY_START)."""
+        self.current_hour = hour
+        fd, t = 0.0, self.DAY_START
+        while t < hour - 1e-9:
+            al, dp = self._ramps_at(t)
+            ed = self._ed(al, dp)
+            recovery = min(RECOVERY_RATE * (1.0 - al) * (1.0 - fd), ed)
+            fd = _clamp(fd + FDYN_DT * (ed - recovery), 0.0, 1.0)
+            t += 2.0
+        self.f_dynamic = fd
+        self.workload, self.time_pressure = self._ramps_at(hour)
+        self.suspicion_threshold = _clamp(self.base_suspicion_threshold + THRESHOLD_DRIFT_K * self.f_dynamic,
+                                          THRESHOLD_MIN, THRESHOLD_MAX)
+
+    def reset_workday(self):
+        self.advance_workday(self.DAY_START)
+
+
+# ---------------------------------------------------------------------------
+# Random student population: Gaussian copula over the 6 continuous active traits.
+# (The 17-trait corporate copula above is unchanged, so earlier v2 runs still reproduce.)
+# ---------------------------------------------------------------------------
+_STUDENT_COPULA_TRAITS = ["course_load", "sleep_quality", "total_sleep_time",
+                          "academic_self_efficacy", "study_engagement", "perceived_vulnerability"]
+_STUDENT_COPULA_RANGES = {"course_load": (1, 5), "sleep_quality": (1, 5), "total_sleep_time": STUDENT_SLEEP_RANGE,
+                          "academic_self_efficacy": (1, 5), "study_engagement": (1, 5),
+                          "perceived_vulnerability": (0, 1)}
+# Direct correlations (docs/STUDENT_COHORT.md section 5); unlisted pairs are 0.
+_STUDENT_COPULA_CORR = {
+    ("sleep_quality", "total_sleep_time"): 0.50,
+    ("sleep_quality", "academic_self_efficacy"): 0.20,
+    ("sleep_quality", "study_engagement"): 0.15,
+    ("academic_self_efficacy", "study_engagement"): 0.40,
+    ("academic_self_efficacy", "course_load"): 0.15,
+    ("perceived_vulnerability", "academic_self_efficacy"): 0.25,
+    ("course_load", "sleep_quality"): -0.20,
+    ("course_load", "total_sleep_time"): -0.15,
+}
+
+
+def build_student_correlation_matrix():
+    import numpy as np
+    k = len(_STUDENT_COPULA_TRAITS)
+    idx = {t: i for i, t in enumerate(_STUDENT_COPULA_TRAITS)}
+    R = np.eye(k)
+    for (a, b), v in _STUDENT_COPULA_CORR.items():
+        R[idx[a], idx[b]] = R[idx[b], idx[a]] = v
+    if np.linalg.eigvalsh(R).min() <= 0:
+        raise ValueError("student correlation matrix is not positive definite")
+    return list(_STUDENT_COPULA_TRAITS), R
+
+
+def build_correlated_students(n: int, seed: int = 42, academic_year: int = None) -> list:
+    """n random students: the 6 continuous traits via the copula, year uniform 1-4 unless
+    given, threshold uniform in [BASE_THRESHOLD_LO, BASE_THRESHOLD_HI], max cues 7-12."""
+    import numpy as np
+    from math import erf, sqrt
+    names, R = build_student_correlation_matrix()
+    rng = np.random.default_rng(seed)
+    z = rng.multivariate_normal(np.zeros(len(names)), R, size=n)
+    u = 0.5 * (1.0 + np.vectorize(erf)(z / sqrt(2.0)))
+    out = []
+    for i in range(n):
+        v = {t: lo + (hi - lo) * u[i, j] for j, (t, (lo, hi)) in
+             enumerate((t, _STUDENT_COPULA_RANGES[t]) for t in names)}
+        a = StudentAgent(agent_id=f"rstu_{i:03d}",
+                         academic_year=int(academic_year or rng.integers(1, 5)),
+                         base_suspicion_threshold=float(rng.uniform(BASE_THRESHOLD_LO, BASE_THRESHOLD_HI)),
+                         max_cues_processed=int(rng.integers(7, 13)), **{k: float(x) for k, x in v.items()})
+        a.reset_workday()
+        out.append(a)
+    return out

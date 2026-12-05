@@ -107,3 +107,65 @@ def build_scenario_agents() -> list:
             agent.reset_workday()
             agents.append(agent)
     return agents
+
+
+# ===========================================================================
+# B.Tech Computer Science student cohort (Dec 2026 pivot) -- the CURRENT headline population.
+# 4 academic years x 8 students = 32 agents, matching an 8-per-year human Turing-test target.
+# DEPARTMENTS above is the legacy corporate roster, kept only so the archived corporate run
+# (data/simulation_results_v3_corporate.csv) stays reproducible.
+#
+# Only the formula-active traits are set. Year-wise values and their sources are in
+# docs/STUDENT_COHORT.md section 4 (self-efficacy scaled from Luo et al., 2022; perceived
+# vulnerability direction from Broadhurst et al., 2020 and Diaz et al., 2020; course load and
+# engagement are modelling choices). threshold_frac (and, weakly, perceived vulnerability) are
+# the values meant to be fitted to the human responses (scripts/calibrate_student_priors.py).
+# ===========================================================================
+from .agent_v2 import StudentAgent, STUDENT_SLEEP_RANGE  # noqa: E402
+
+YEAR_GROUPS = {
+    "Year 1 (Freshers)": dict(
+        academic_year=1, course_load=3.0, sleep_quality=3.2, total_sleep_time=7.0,
+        academic_self_efficacy=3.8, study_engagement=3.2, perceived_vulnerability=0.30,
+        threshold_frac=0.50, max_cues=9),
+    "Year 2 (Sophomores)": dict(
+        academic_year=2, course_load=3.8, sleep_quality=3.0, total_sleep_time=6.8,
+        academic_self_efficacy=3.6, study_engagement=3.2, perceived_vulnerability=0.38,
+        threshold_frac=0.50, max_cues=9),
+    "Year 3 (Pre-final)": dict(
+        academic_year=3, course_load=4.0, sleep_quality=2.7, total_sleep_time=6.5,
+        academic_self_efficacy=3.5, study_engagement=3.2, perceived_vulnerability=0.47,
+        threshold_frac=0.50, max_cues=9),
+    "Year 4 (Final-year)": dict(
+        academic_year=4, course_load=3.2, sleep_quality=3.0, total_sleep_time=6.8,
+        academic_self_efficacy=3.6, study_engagement=3.2, perceived_vulnerability=0.55,
+        threshold_frac=0.50, max_cues=9),
+}
+
+# Eight fixed within-year offsets (no RNG): student k gets baseline + off * range/4.
+STUDENT_OFFSETS = [-0.4, -0.2, -0.1, 0.0, 0.1, 0.2, 0.3, 0.4]
+_STUDENT_SPREAD = ["course_load", "sleep_quality", "academic_self_efficacy", "study_engagement"]   # 1-5 scales
+
+
+def build_student_agents(year_groups: dict = None) -> list:
+    """Return the 32 fixed student agents (4 years x 8), in stable order, ids stu_<year><k>.
+
+    Perceived vulnerability and the threshold are fixed per year (no within-year offset), so a
+    calibration can fit them directly; the other continuous traits get the fixed offsets.
+    """
+    groups = year_groups or YEAR_GROUPS
+    lo_h, hi_h = STUDENT_SLEEP_RANGE
+    agents = []
+    for name, p in groups.items():
+        y = int(p["academic_year"])
+        for k, off in enumerate(STUDENT_OFFSETS):
+            v = {t: _clamp(p[t] + off, 1.0, 5.0) for t in _STUDENT_SPREAD}      # off * (5-1)/4 == off
+            a = StudentAgent(
+                agent_id=f"stu_{y}{k + 1}", academic_year=y,
+                total_sleep_time=_clamp(p["total_sleep_time"] + off * (hi_h - lo_h) / 4.0, lo_h, hi_h),
+                perceived_vulnerability=p["perceived_vulnerability"],
+                base_suspicion_threshold=BASE_THRESHOLD_LO + p["threshold_frac"] * (BASE_THRESHOLD_HI - BASE_THRESHOLD_LO),
+                max_cues_processed=p["max_cues"], department=name, **v)
+            a.reset_workday()
+            agents.append(a)
+    return agents

@@ -13,18 +13,18 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from src.scenarios import DEPARTMENTS  # noqa: E402
+from src.scenarios import YEAR_GROUPS  # noqa: E402
 
 RESULTS = ROOT / "data" / "simulation_results_v3.csv"
 EVIDENCE = ROOT / "showcase" / "evidence_items.json"
 OUT = ROOT / "showcase" / "email_timeline.json"
-HOURS = [8.0, 10.0, 12.0, 14.0, 16.0]
 PHISHING_SOURCES = ["ceas08", "phishbowl", "hybrid_vtriad", "nazario",
                     "nigerian_fraud", "multi_llm", "plain_llm"]
 
-# agent_id "sim_<dept-index><within-dept-index>" -- see src/scenarios.py build_scenario_agents().
-# DEPARTMENTS is an insertion-ordered dict, so index 1..6 matches dept_idx+1 there exactly.
-DEPT_NAMES = list(DEPARTMENTS.keys())
+# agent_id "stu_<year><student>" -- see src/scenarios.py build_student_agents(). YEAR_GROUPS is
+# insertion-ordered Year 1..4, so the first digit maps straight to a group name. ("dept" in the
+# JSON keys is kept for page compatibility; it now holds the year group.)
+DEPT_NAMES = list(YEAR_GROUPS.keys())
 
 # Not shown on a public page: adult/pharmacy spam (CEAS-08 is mostly this).
 EXPLICIT = re.compile(r"f\W*u\W*c\W*k|\bsex|penis|viagra|cialis|erect|manhood|enlarg|love (?:muscle|wand)|"
@@ -54,6 +54,7 @@ def main():
 
     df = pd.read_csv(RESULTS)
     df = df[df["actual_class"] == 1].copy()
+    HOURS = sorted(float(h) for h in df["workday_hour"].unique())   # 9am-5pm for the student cohort
     df["clicked"] = (df["decision"] == "clicked").astype(int)
     evidence = {str(e.get("email_id")): e for e in json.loads(EVIDENCE.read_text(encoding="utf-8"))}
 
@@ -100,7 +101,7 @@ def main():
                 })
             agents.append({"id": aid, "dept": department_of(aid), "steps": steps})
 
-        # Per-department click rate at each hour (5 agents per dept x 6 depts = 30).
+        # Per-year-group click rate at each hour (8 students per year x 4 years = 32).
         dept_hourly = {d: [] for d in DEPT_NAMES}
         for h in HOURS:
             hs = sub[sub["workday_hour"] == h].copy()

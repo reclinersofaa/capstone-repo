@@ -18,50 +18,50 @@
     "n_cues": 3,
     "engine": "gemma4:12b",
     "mode": "cached",
-    "overall_click_rate": 64.7,
+    "overall_click_rate": 100.0,
     "per_hour": [
      {
       "hour": 8.0,
       "label": "8am",
-      "click_rate": 50.0,
-      "clicked": 15,
-      "reported": 15,
-      "mean_p_click": 18.6
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 16.1
      },
      {
       "hour": 10.0,
       "label": "10am",
-      "click_rate": 63.3,
-      "clicked": 19,
-      "reported": 11,
-      "mean_p_click": 19.8
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 17.2
      },
      {
       "hour": 12.0,
       "label": "12pm",
-      "click_rate": 60.0,
-      "clicked": 18,
-      "reported": 12,
-      "mean_p_click": 22.3
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 19.3
      },
      {
       "hour": 14.0,
       "label": "2pm",
-      "click_rate": 73.3,
-      "clicked": 22,
-      "reported": 8,
-      "mean_p_click": 26.8
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 23.3
      },
      {
       "hour": 16.0,
       "label": "4pm",
-      "click_rate": 76.7,
-      "clicked": 23,
-      "reported": 7,
-      "mean_p_click": 34.9
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 30.9
      }
     ],
-    "workday_delta": 26.7
+    "workday_delta": 0.0
    },
    {
     "email_id": 1578,
@@ -78,50 +78,50 @@
     "n_cues": 2,
     "engine": "gemma4:12b",
     "mode": "cached",
-    "overall_click_rate": 86.0,
+    "overall_click_rate": 100.0,
     "per_hour": [
      {
       "hour": 8.0,
       "label": "8am",
-      "click_rate": 86.7,
-      "clicked": 26,
-      "reported": 4,
-      "mean_p_click": 18.6
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 16.1
      },
      {
       "hour": 10.0,
       "label": "10am",
-      "click_rate": 83.3,
-      "clicked": 25,
-      "reported": 5,
-      "mean_p_click": 19.8
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 17.2
      },
      {
       "hour": 12.0,
       "label": "12pm",
-      "click_rate": 76.7,
-      "clicked": 23,
-      "reported": 7,
-      "mean_p_click": 22.3
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 19.3
      },
      {
       "hour": 14.0,
       "label": "2pm",
-      "click_rate": 93.3,
-      "clicked": 28,
-      "reported": 2,
-      "mean_p_click": 26.8
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 23.3
      },
      {
       "hour": 16.0,
       "label": "4pm",
-      "click_rate": 90.0,
-      "clicked": 27,
-      "reported": 3,
-      "mean_p_click": 34.9
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 30.9
      }
     ],
-    "workday_delta": 3.3
+    "workday_delta": 0.0
    },
    {
     "email_id": 1569,
@@ -139,50 +139,50 @@
     "n_cues": 3,
     "engine": "gemma4:12b",
     "mode": "cached",
-    "overall_click_rate": 64.7,
+    "overall_click_rate": 100.0,
     "per_hour": [
      {
       "hour": 8.0,
       "label": "8am",
-      "click_rate": 50.0,
-      "clicked": 15,
-      "reported": 15,
-      "mean_p_click": 18.6
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 16.1
      },
      {
       "hour": 10.0,
       "label": "10am",
-      "click_rate": 56.7,
-      "clicked": 17,
-      "reported": 13,
-      "mean_p_click": 19.8
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 17.2
      },
      {
       "hour": 12.0,
       "label": "12pm",
-      "click_rate": 63.3,
-      "clicked": 19,
-      "reported": 11,
-      "mean_p_click": 22.3
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 19.3
      },
      {
       "hour": 14.0,
       "label": "2pm",
-      "click_rate": 76.7,
-      "clicked": 23,
-      "reported": 7,
-      "mean_p_click": 26.8
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 23.3
      },
      {
       "hour": 16.0,
       "label": "4pm",
-      "click_rate": 76.7,
-      "clicked": 23,
-      "reported": 7,
-      "mean_p_click": 34.9
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 30.9
      }
     ],
-    "workday_delta": 26.7
+    "workday_delta": 0.0
    }
   ]
  },
@@ -205,50 +205,50 @@
     "n_cues": 3,
     "engine": "gemma4:12b",
     "mode": "cached",
-    "overall_click_rate": 64.7,
+    "overall_click_rate": 100.0,
     "per_hour": [
      {
       "hour": 8.0,
       "label": "8am",
-      "click_rate": 50.0,
-      "clicked": 15,
-      "reported": 15,
-      "mean_p_click": 18.6
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 16.1
      },
      {
       "hour": 10.0,
       "label": "10am",
-      "click_rate": 56.7,
-      "clicked": 17,
-      "reported": 13,
-      "mean_p_click": 19.8
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 17.2
      },
      {
       "hour": 12.0,
       "label": "12pm",
-      "click_rate": 63.3,
-      "clicked": 19,
-      "reported": 11,
-      "mean_p_click": 22.3
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 19.3
      },
      {
       "hour": 14.0,
       "label": "2pm",
-      "click_rate": 76.7,
-      "clicked": 23,
-      "reported": 7,
-      "mean_p_click": 26.8
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 23.3
      },
      {
       "hour": 16.0,
       "label": "4pm",
-      "click_rate": 76.7,
-      "clicked": 23,
-      "reported": 7,
-      "mean_p_click": 34.9
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 30.9
      }
     ],
-    "workday_delta": 26.7
+    "workday_delta": 0.0
    },
    {
     "email_id": 1217,
@@ -266,50 +266,50 @@
     "n_cues": 3,
     "engine": "gemma4:12b",
     "mode": "cached",
-    "overall_click_rate": 64.7,
+    "overall_click_rate": 100.0,
     "per_hour": [
      {
       "hour": 8.0,
       "label": "8am",
-      "click_rate": 50.0,
-      "clicked": 15,
-      "reported": 15,
-      "mean_p_click": 18.6
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 16.1
      },
      {
       "hour": 10.0,
       "label": "10am",
-      "click_rate": 56.7,
-      "clicked": 17,
-      "reported": 13,
-      "mean_p_click": 19.8
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 17.2
      },
      {
       "hour": 12.0,
       "label": "12pm",
-      "click_rate": 63.3,
-      "clicked": 19,
-      "reported": 11,
-      "mean_p_click": 22.3
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 19.3
      },
      {
       "hour": 14.0,
       "label": "2pm",
-      "click_rate": 76.7,
-      "clicked": 23,
-      "reported": 7,
-      "mean_p_click": 26.8
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 23.3
      },
      {
       "hour": 16.0,
       "label": "4pm",
-      "click_rate": 76.7,
-      "clicked": 23,
-      "reported": 7,
-      "mean_p_click": 34.9
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 30.9
      }
     ],
-    "workday_delta": 26.7
+    "workday_delta": 0.0
    },
    {
     "email_id": 1240,
@@ -327,50 +327,50 @@
     "n_cues": 3,
     "engine": "gemma4:12b",
     "mode": "cached",
-    "overall_click_rate": 65.3,
+    "overall_click_rate": 100.0,
     "per_hour": [
      {
       "hour": 8.0,
       "label": "8am",
-      "click_rate": 50.0,
-      "clicked": 15,
-      "reported": 15,
-      "mean_p_click": 18.6
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 16.1
      },
      {
       "hour": 10.0,
       "label": "10am",
-      "click_rate": 60.0,
-      "clicked": 18,
-      "reported": 12,
-      "mean_p_click": 19.8
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 17.2
      },
      {
       "hour": 12.0,
       "label": "12pm",
-      "click_rate": 63.3,
-      "clicked": 19,
-      "reported": 11,
-      "mean_p_click": 22.3
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 19.3
      },
      {
       "hour": 14.0,
       "label": "2pm",
-      "click_rate": 76.7,
-      "clicked": 23,
-      "reported": 7,
-      "mean_p_click": 26.8
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 23.3
      },
      {
       "hour": 16.0,
       "label": "4pm",
-      "click_rate": 76.7,
-      "clicked": 23,
-      "reported": 7,
-      "mean_p_click": 34.9
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 30.9
      }
     ],
-    "workday_delta": 26.7
+    "workday_delta": 0.0
    }
   ]
  },
@@ -395,41 +395,41 @@
       "hour": 8.0,
       "label": "8am",
       "click_rate": 100.0,
-      "clicked": 30,
+      "clicked": 32,
       "reported": 0,
-      "mean_p_click": 18.6
+      "mean_p_click": 16.1
      },
      {
       "hour": 10.0,
       "label": "10am",
       "click_rate": 100.0,
-      "clicked": 30,
+      "clicked": 32,
       "reported": 0,
-      "mean_p_click": 19.8
+      "mean_p_click": 17.2
      },
      {
       "hour": 12.0,
       "label": "12pm",
       "click_rate": 100.0,
-      "clicked": 30,
+      "clicked": 32,
       "reported": 0,
-      "mean_p_click": 22.3
+      "mean_p_click": 19.3
      },
      {
       "hour": 14.0,
       "label": "2pm",
       "click_rate": 100.0,
-      "clicked": 30,
+      "clicked": 32,
       "reported": 0,
-      "mean_p_click": 26.8
+      "mean_p_click": 23.3
      },
      {
       "hour": 16.0,
       "label": "4pm",
       "click_rate": 100.0,
-      "clicked": 30,
+      "clicked": 32,
       "reported": 0,
-      "mean_p_click": 34.9
+      "mean_p_click": 30.9
      }
     ],
     "workday_delta": 0.0
@@ -452,41 +452,41 @@
       "hour": 8.0,
       "label": "8am",
       "click_rate": 100.0,
-      "clicked": 30,
+      "clicked": 32,
       "reported": 0,
-      "mean_p_click": 18.6
+      "mean_p_click": 16.1
      },
      {
       "hour": 10.0,
       "label": "10am",
       "click_rate": 100.0,
-      "clicked": 30,
+      "clicked": 32,
       "reported": 0,
-      "mean_p_click": 19.8
+      "mean_p_click": 17.2
      },
      {
       "hour": 12.0,
       "label": "12pm",
       "click_rate": 100.0,
-      "clicked": 30,
+      "clicked": 32,
       "reported": 0,
-      "mean_p_click": 22.3
+      "mean_p_click": 19.3
      },
      {
       "hour": 14.0,
       "label": "2pm",
       "click_rate": 100.0,
-      "clicked": 30,
+      "clicked": 32,
       "reported": 0,
-      "mean_p_click": 26.8
+      "mean_p_click": 23.3
      },
      {
       "hour": 16.0,
       "label": "4pm",
       "click_rate": 100.0,
-      "clicked": 30,
+      "clicked": 32,
       "reported": 0,
-      "mean_p_click": 34.9
+      "mean_p_click": 30.9
      }
     ],
     "workday_delta": 0.0
@@ -509,41 +509,41 @@
       "hour": 8.0,
       "label": "8am",
       "click_rate": 100.0,
-      "clicked": 30,
+      "clicked": 32,
       "reported": 0,
-      "mean_p_click": 18.6
+      "mean_p_click": 16.1
      },
      {
       "hour": 10.0,
       "label": "10am",
       "click_rate": 100.0,
-      "clicked": 30,
+      "clicked": 32,
       "reported": 0,
-      "mean_p_click": 19.8
+      "mean_p_click": 17.2
      },
      {
       "hour": 12.0,
       "label": "12pm",
       "click_rate": 100.0,
-      "clicked": 30,
+      "clicked": 32,
       "reported": 0,
-      "mean_p_click": 22.3
+      "mean_p_click": 19.3
      },
      {
       "hour": 14.0,
       "label": "2pm",
       "click_rate": 100.0,
-      "clicked": 30,
+      "clicked": 32,
       "reported": 0,
-      "mean_p_click": 26.8
+      "mean_p_click": 23.3
      },
      {
       "hour": 16.0,
       "label": "4pm",
       "click_rate": 100.0,
-      "clicked": 30,
+      "clicked": 32,
       "reported": 0,
-      "mean_p_click": 34.9
+      "mean_p_click": 30.9
      }
     ],
     "workday_delta": 0.0
@@ -566,41 +566,41 @@
       "hour": 8.0,
       "label": "8am",
       "click_rate": 100.0,
-      "clicked": 30,
+      "clicked": 32,
       "reported": 0,
-      "mean_p_click": 18.6
+      "mean_p_click": 16.1
      },
      {
       "hour": 10.0,
       "label": "10am",
       "click_rate": 100.0,
-      "clicked": 30,
+      "clicked": 32,
       "reported": 0,
-      "mean_p_click": 19.8
+      "mean_p_click": 17.2
      },
      {
       "hour": 12.0,
       "label": "12pm",
       "click_rate": 100.0,
-      "clicked": 30,
+      "clicked": 32,
       "reported": 0,
-      "mean_p_click": 22.3
+      "mean_p_click": 19.3
      },
      {
       "hour": 14.0,
       "label": "2pm",
       "click_rate": 100.0,
-      "clicked": 30,
+      "clicked": 32,
       "reported": 0,
-      "mean_p_click": 26.8
+      "mean_p_click": 23.3
      },
      {
       "hour": 16.0,
       "label": "4pm",
       "click_rate": 100.0,
-      "clicked": 30,
+      "clicked": 32,
       "reported": 0,
-      "mean_p_click": 34.9
+      "mean_p_click": 30.9
      }
     ],
     "workday_delta": 0.0

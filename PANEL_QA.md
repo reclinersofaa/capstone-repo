@@ -115,9 +115,10 @@ around it — stated directly in the code comments, not hidden.
    morning-dip artifact that total fatigue (which includes the static sleep term)
    would introduce.
 
-**Current measured size of the effect (say this if asked for a number):** +3.4
-percentage points, 8am→4pm (60.7% → 64.1%), averaged over all 30 agents, positive for 30 of 30
-(v3.1 run, showcase/index.html section 03; v3.0 was +3.3, 28/30; v2 was +3.6, 30/30). With drift K=3 it
+**Current measured size of the effect (say this if asked for a number):** +2.4
+percentage points, 8am→4pm (59.8% → 62.1%), averaged over all 32 simulated students, positive
+for 31 of 32 (student cohort, showcase/index.html section 03; archived corporate v3.1 run was
++3.4, 30/30; v3.0 +3.3, 28/30; v2 +3.6, 30/30). With drift K=3 it
 rises to +21 points, so the effect is mostly the threshold-drift constant K. This is **smaller than an earlier reported
 effect**; the earlier, larger effect traced to a roster bug (threshold/perceived-
 vulnerability values were inverted in one run) — see the honest framing already on
@@ -177,6 +178,12 @@ that's a structural consequence of the model, not a tuned result.
 ---
 
 ## 4. "Why is perceived vulnerability and the suspicion threshold the SAME for everyone?"
+
+**Update (Dec 2026, student cohort):** the starting threshold is still the same for all 32
+students (3.25). Perceived vulnerability now differs by year (0.30, 0.38, 0.47, 0.55), following
+the direction of Broadhurst et al. (2020) and Diaz et al. (2020), but it is a prior, not a
+measurement, and our calibration self-test shows 32 participants cannot pin it down (the
+threshold they can). The answer below describes the archived 30-employee run.
 
 **A:** A deliberate control, not an oversight — and worth stating before it's
 challenged. `src/scenarios.py:10-12` (module docstring): "Suspicion threshold and
@@ -282,7 +289,7 @@ held and multi_llm and nigerian_fraud swapped 5th and 6th. The v3.1 clean-up (li
 where the email asks for the click instead of an appended sentence, doubled bodies collapsed,
 ordinary-TLD domains) kept the top five and swapped nigerian_fraud and plain_llm (6th/7th).
 V-Triad stayed 2nd of 7 and CEAS-08 1st, in the main run and all 7 robustness configurations.
-CEAS-08 is top in 99.8% of email-level bootstrap resamples (`results/v3_comparison.md`). Earlier, the
+CEAS-08 is top in 99.8% of email-level bootstrap resamples (student cohort; `results/v3_comparison.md`). Earlier, the
 `.test` → `example.com` change was checked with a decomposition run
 (`results/decomposition_v2.csv`). That one found the corpus fix, not the population
 choice, drove V-Triad's rank between those two versions.
@@ -299,8 +306,9 @@ live network calls can and can't apply. Its rules are applied in v3 as sub-rules
 ## 7. "What's the actual headline number, and what can't you claim from it?"
 
 **A:** Persuasion-guided AI phishing (hybrid_vtriad) ranks **second of seven**
-sources by simulated click rate (87.6%, 95% CI 82.4–92.6 by email-level bootstrap),
-behind the strongest real-phishing source (ceas08, 95.8%) and ahead of naive/multi-model
+sources by simulated click rate (87.0%, 95% CI 81.6–92.3 by email-level bootstrap, 32-student
+cohort; 87.6% in the archived 30-employee run), behind the strongest real-phishing source
+(ceas08, 95.8%) and ahead of naive/multi-model
 AI phishing (v3.1 run; showcase/index.html section 01, 08; Spearman cues↔click −0.96).
 Phish Bowl (83.7%, CI 76.8–90.3) overlaps V-Triad, so say "second in this run", not a clear gap.
 **What this is not:** a claim that AI phishing beats ALL real phishing, or that
@@ -321,7 +329,7 @@ numbers") specifically so it isn't a surprise when the panel pushes on it.
 - The V-Triad emails were not regenerated in v3; their generation prompt mislabels the
   framework as visceral/tribal/danger (the real V-Triad is Vishwanath's
   credibility/compatibility/customizability). Disclosed in DATA_PROVENANCE.md.
-- The workday/fatigue effect (+3.4 pts in v3.1, +3.3 in v3.0, +3.6 in v2) is **smaller** than an earlier internal
+- The within-day fatigue effect (+2.4 pts for students, +3.4 in the corporate v3.1 run, +3.3 in v3.0, +3.6 in v2) is **smaller** than an earlier internal
   version of this result; the larger effect traced to a roster bug, not a genuine
   finding — already corrected, see Q2/Q4.
 - Cue extraction coverage on the highlighted-email showcase view is **partial**
@@ -350,8 +358,12 @@ numbers") specifically so it isn't a surprise when the panel pushes on it.
 
 | Ask | File : line |
 |---|---|
-| The 30 fixed simulated employees | `src/scenarios.py:72` `build_scenario_agents()` |
-| Department baseline traits | `src/scenarios.py:18` `DEPARTMENTS` |
+| The 32 fixed simulated students | `src/scenarios.py:150` `build_student_agents()` |
+| Year-group baseline traits | `src/scenarios.py:126` `YEAR_GROUPS` |
+| Student agent (9 traits; self-efficacy/engagement, year-of-study penalty) | `src/agent_v2.py:696` `StudentAgent` |
+| Random student population (6-trait copula) | `src/agent_v2.py:833` `build_correlated_students()` |
+| Fitting threshold to the human quiz | `scripts/calibrate_student_priors.py` |
+| Archived corporate roster | `src/scenarios.py:18` `DEPARTMENTS`, `:72` `build_scenario_agents()` |
 | Energy depletion (rises across the day) | `src/agent_v2.py:183` |
 | Sleep-debt baseline | `src/agent_v2.py:206` |
 | Total fatigue (noisy-OR) | `src/agent_v2.py:223` |
@@ -369,3 +381,37 @@ numbers") specifically so it isn't a surprise when the panel pushes on it.
 | V-Triad labeling validator | `src/phishing_validator.py: has_attack_path()` |
 | Link / attachment corpus rewrites | `DATA_PROVENANCE.md` ("Corpus transforms") |
 | Demo-only team roster (separate from the above) | `src/demo_roster.py`, `DEMO_NOTES.md` |
+
+
+---
+
+## 10. "Why students instead of employees? Is the student cohort evidence-based?"
+
+**A:** The simulation has to be compared with real people, and the people we can test are
+B.Tech CS students, so the simulated population now matches them: 32 students, 4 years × 8,
+on an 8am–4pm day. Each agent carries only the 9 traits that enter a formula (year, course load,
+sleep hours and quality, self-efficacy, engagement, perceived vulnerability, threshold, cue limit).
+
+**Be exact about evidence.** The literature supports the *direction* of each year difference
+(first-years fall for more scams: Broadhurst et al., 2020; susceptibility falls with academic
+year: Diaz et al., 2020, *Cryptologia*; self-efficacy dips mid-degree: Luo, Gao & Liu, 2022, and
+predicts performance: Richardson et al., 2012; performance declines later in the day: Sievertsen
+et al., 2016; an hour of lost sleep raised phishing clicks in a 2026 PNAS field study). Only the
+self-efficacy values are scaled from published means; **the rest are priors**. Theory: the
+threshold is the signal-detection response criterion c (Canfield et al., 2016) and the per-cue
+miss probability is heuristic System 1 processing (Kahneman, 2011; Vishwanath et al., 2011).
+Full table: `docs/STUDENT_COHORT.md`.
+
+**What changed in the results:** the source ranking is identical (V-Triad 2nd, 87.0%). By year,
+phishing click rate falls from 62.2% (Year 1) to 58.6% (Year 4). The gradient is small because
+everyone needs four noticed cues to report; years differ only in how often they miss a cue, mostly
+through the year-of-study penalty on link/sender/attachment cues. Perceived vulnerability barely
+matters: λ = 0.30/0.50/0.70 moves each year by under one point.
+
+**How it will be validated:** the quiz records each participant's year; the calibration script
+fits the starting threshold on half the participants and tests on the other half. The self-test
+shows the threshold is recoverable from 32 people but per-year perceived vulnerability is not.
+
+**Watch out:** in the quiz, the model's cues are revealed after each answer, so later answers can
+be influenced by earlier reveals. For a clean human baseline, consider hiding the reveal until the
+end.

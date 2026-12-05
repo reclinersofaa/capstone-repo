@@ -284,7 +284,7 @@
   </section>
 
   <section id="timeline" class="tl-root">
-    <div class="sec-head"><span class="sec-num">02</span><div><h2>Click rate through the day, email by email</h2><p class="sec-note">One phishing email per source, chosen at the median click rate of its source so the examples are typical, not the most dramatic. The chart shows the share of the 30 simulated employees who clicked at each hour. The table shows each employee's decision and the reason: a report happens when the cues they noticed pushed suspicion past their threshold; a click happens when they stayed under it.</p></div></div>
+    <div class="sec-head"><span class="sec-num">02</span><div><h2>Click rate through the day, email by email</h2><p class="sec-note">One phishing email per source, chosen at the median click rate of its source so the examples are typical, not the most dramatic. The chart shows the share of the 32 simulated B.Tech CS students (4 years × 8) who clicked at each hour of the 8am–4pm day. The table shows each student's decision and the reason: a report happens when the cues they noticed pushed suspicion past their threshold; a click happens when they stayed under it.</p></div></div>
     <div class="tl-ctl">
       <div class="tl-chips" id="tl-chips"></div>
     </div>
@@ -305,14 +305,14 @@
             <div class="mw-body" id="tl-body"></div>
           </div>
         </div>
-        <figure class="tl-chart"><svg id="tl-svg" viewBox="0 0 420 240" role="img" aria-label="Line chart of percent of simulated employees who clicked, by hour of the workday"></svg></figure>
+        <figure class="tl-chart"><svg id="tl-svg" viewBox="0 0 420 240" role="img" aria-label="Line chart of percent of simulated students who clicked, by hour of the day"></svg></figure>
       </div>
     </div>
     <div class="card">
       <div class="tl-hourbar" id="tl-hourbar"></div>
       <div class="tl-deptbar" id="tl-deptbar"></div>
-      <div class="table-wrap"><table aria-label="Simulated employee decisions for the selected email">
-        <thead><tr><th>Simulated employee</th><th>Department</th><th class="num">Threshold</th><th>Decision at selected hour</th><th>Why</th></tr></thead>
+      <div class="table-wrap"><table aria-label="Simulated student decisions for the selected email">
+        <thead><tr><th>Simulated student</th><th>Year group</th><th class="num">Threshold</th><th>Decision at selected hour</th><th>Why</th></tr></thead>
         <tbody id="tl-rows"></tbody>
       </table></div>
       <figcaption id="tl-summary" class="tl-summary"></figcaption>
@@ -497,7 +497,7 @@
     personal_info:'asks for sensitive details', suspicious_sender:'sender looks mismatched', suspicious_link:'link looks suspicious',
     suspicious_attachment:'attachment looks dangerous'
   };
-  var HOUR_LABEL = {8:'8am',10:'10am',12:'12pm',14:'2pm',16:'4pm'};
+  var HOUR_LABEL = {8:'8am',9:'9am',10:'10am',11:'11am',12:'12pm',13:'1pm',14:'2pm',15:'3pm',16:'4pm',17:'5pm'};
   var data = null, si = 0, hi = 0;
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
@@ -562,7 +562,7 @@
       svg.appendChild(el('text', {x:px(i), y:py(v)-10, 'text-anchor':'middle', 'class':'pt-label', 'font-weight':'700'}, v.toFixed(0) + '%'));
       svg.appendChild(el('text', {x:px(i), y:H-m.b+16, 'text-anchor':'middle', 'class':'tick'}, HOUR_LABEL[h] || h));
     });
-    svg.appendChild(el('text', {x:(m.l+W-m.r)/2, y:H-4, 'text-anchor':'middle', 'class':'axis-label'}, 'WORKDAY (click a point to select hour)'));
+    svg.appendChild(el('text', {x:(m.l+W-m.r)/2, y:H-4, 'text-anchor':'middle', 'class':'axis-label'}, 'DAY, 8AM-4PM (click a point to select hour)'));
   }
 
   function renderHours(e){
@@ -600,8 +600,8 @@
       body.appendChild(tr);
     });
     var n = e.agents.length;
-    $('tl-summary').textContent = HOUR_LABEL[h] + ': ' + clicked + ' of ' + n + ' simulated employees clicked. ' +
-      clickedNoCue + ' of those noticed no red flag at all. Reports came from cue-driven suspicion crossing each employee\'s threshold.';
+    $('tl-summary').textContent = HOUR_LABEL[h] + ': ' + clicked + ' of ' + n + ' simulated students clicked. ' +
+      clickedNoCue + ' of those noticed no red flag at all. Reports came from cue-driven suspicion crossing each student\'s threshold.';
   }
 
   function renderDeptBar(e){
