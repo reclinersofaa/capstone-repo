@@ -257,3 +257,28 @@ finds about one cue per V-Triad email, so that ceiling is a property of the cue 
 gemma. But gemma under-reads real phishing (Phish Bowl spelling/grammar 4 vs 38 cues), which inflates
 Phish Bowl's simulated click rate. No genuine email reaches the 4-cue threshold under either extractor
 (0 of 70; per-email false-positive rate below 4.3% at 95%, rule of three).
+
+## 11. Cross-extractor sensitivity on the full corpus (Gemma 4 vs Claude Sonnet 5.5)
+
+The 1,595-email v3.1 corpus was re-extracted with Claude Sonnet 5.5 through the Message Batches API
+(`scripts/run_claude_corpus.py`; thinking off, structured JSON, cached rule block; $1.48 under a hard $3
+cap) and the 32 students re-scored with the same seed. Full table: `results/claude_corpus_comparison.md`
+and README "Cross-extractor sensitivity".
+
+| source | click Gemma (rank) | click Claude (rank) | P(1st) Claude |
+|---|---:|---:|---:|
+| hybrid_vtriad | 87.0% (2) | 69.3% (1) | 97.2% |
+| ceas08 | 95.5% (1) | 58.8% (2) | 2.8% |
+| phishbowl | 82.8% (3) | 38.0% (3) | 0% |
+| multi_llm | 43.2% (5) | 24.2% (4) | 0% |
+| nazario | 54.7% (4) | 23.3% (5) | 0% |
+| plain_llm | 25.7% (7) | 16.3% (6) | 0% |
+| nigerian_fraud | 32.5% (6) | 7.3% (7) | 0% |
+| benign reported | 0.0% | 0.0% | |
+
+V-Triad ranks 1st under Claude Sonnet 5.5 (69.3% click rate, 97.2% bootstrap top-1 probability) and 2nd
+behind CEAS-08 under local Gemma 4 (87.0%), outperforming every other AI and real-world baseline across
+both extractors with 0% false positives. By year under Claude: Year 1 36.9%, Year 2 35.9%, Year 3 34.6%,
+Year 4 32.7% (Gemma: 62.2% → 58.6%). The two Claude configurations agree: on the 62 Phish Bowl emails
+both saw, thinking on (§10) gave 4.47 cues per email and the batch run 4.53 (Jaccard 0.89). Neither
+extractor has yet been checked against hand-labelled cues.

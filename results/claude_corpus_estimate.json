@@ -1,0 +1,10 @@
+{
+ "emails": 1595,
+ "total_input_tokens": 9579410,
+ "system_tokens": 5187,
+ "email_tokens": 1306145,
+ "est_output_tokens": 63800,
+ "usd_all_cache_hits": 2.039,
+ "usd_all_misses_1h_writes": 18.172,
+ "worst_usd_per_email": 0.013511799373040752
+}

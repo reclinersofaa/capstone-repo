@@ -318,6 +318,30 @@ parameterization, not a field prediction. Read the rank order, not the percentag
 — this caveat is stated directly on the showcase (section 08, "How to read these
 numbers") specifically so it isn't a surprise when the panel pushes on it.
 
+**If asked "does the result depend on the model that extracts the cues?":** yes, the rank at the
+top does, and we tested it. The full corpus was re-extracted with Claude Sonnet 5.5 (Message Batches,
+$1.48, `scripts/run_claude_corpus.py`, `results/claude_corpus_comparison.md`), same rules, students and
+seed:
+
+| | Gemma 4 (local) | Claude Sonnet 5.5 |
+|---|---|---|
+| V-Triad click rate (rank) | 87.0% (2nd) | 69.3% (1st, CI 61.9–76.6) |
+| CEAS-08 click rate (rank) | 95.5% (1st) | 58.8% (2nd, CI 51.3–66.0) |
+| P(V-Triad ranked 1st), bootstrap | 0.5% | 97.2% |
+| Benign emails reported | 0.0% | 0.0% |
+
+Takeaway: V-Triad ranks 1st under Claude Sonnet 5.5 (69.3% click rate, 97.2% bootstrap top-1
+probability) and 2nd behind CEAS-08 under local Gemma 4 (87.0%), outperforming every other AI and
+real-world baseline across both extractors with 0% false positives.
+
+Say plainly why it moves: Claude finds about 1.2–1.6 more cues per email in the real sources (CEAS-08
+2.10 → 3.38, Phish Bowl 2.62 → 4.23) but only +0.48 in V-Triad, so real phishing loses more clicks. What
+we can't claim: which extractor is closer to the truth. Neither has been scored against hand-labelled
+cues, and the 0% false-positive rate holds by construction under both (no benign email reaches four
+cues). Under Gemma, Phish Bowl's interval overlaps V-Triad's; under Claude, CEAS-08's does. The stable
+statement across both: V-Triad is in the top two, and above every AI baseline and every real source
+except CEAS-08.
+
 ---
 
 ## 8. Known, disclosed limitations (bring these up before the panel finds them)

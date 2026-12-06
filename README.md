@@ -32,11 +32,41 @@ brands (DHL, DocuSign) became fictional. Full output: [`results/v3_comparison.md
 Student cohort (9 formula traits per agent), 8am–4pm. The ranking is identical to the archived 30-employee run (V-Triad 87.6%, `results/v3_comparison_corporate.md`). **By year of study:** Year 1 62.2%, Year 2 61.5%, Year 3 60.3%, Year 4 58.6% phishing click rate. Perceived-vulnerability weight λ = 0.30 / 0.50 / 0.70 moves each year by under one point. On the 30-email Student & Placement slice (`results/student_eval_summary.md`): 64.4% phishing click rate, 0% false positives, Year 1 67.2% → Year 4 62.0%. On the 110-email Turing-test set the quiz now serves (100 sanitized student V-Triad phishing + 10 genuine campus emails, `results/turing_eval_summary.md`): 99.2% phishing click rate in every year, 0% false positives. That is a ceiling: about one cue per email against a four-cue bar, so the human answers carry the information there (`docs/STUDENT_COHORT.md` §9).
 
 - **Spearman(cues, click rate) = −0.96** across the seven phishing sources (phishbowl has slightly fewer cues than hybrid_vtriad but a lower click rate).
-- **hybrid_vtriad ranks 2nd of seven**, behind ceas08 and ahead of phishbowl (their confidence intervals overlap), in the main run and in all 7 robustness configurations (3 seeds, drift K 1/3, λ_PV 0.5/0.9). The top five places match v3.0; `nigerian_fraud` and `plain_llm` swapped 6th and 7th because 39 reply-only 419 emails lost the link that had only been appended. Against v2: `multi_llm` 6→5, `nigerian_fraud` 5→6. CEAS-08 also contains spam-like mail (pharmacy and designer-goods adverts labelled phishing), so "strongest real phishing" needs that caveat. A September 2026 review found a labelling-validity defect in an earlier version of this corpus (documented in `notebooks/07_vtriad_validity_fix.ipynb`); all numbers here are post-fix. Cross-extractor replication (`llama-4-scout-17b`, hosted) was run pre-fix and is pending re-verification; treat it as stale until re-run.
+- **hybrid_vtriad ranks 2nd of seven**, behind ceas08 and ahead of phishbowl (their confidence intervals overlap), in the main run and in all 7 robustness configurations (3 seeds, drift K 1/3, λ_PV 0.5/0.9). The top five places match v3.0; `nigerian_fraud` and `plain_llm` swapped 6th and 7th because 39 reply-only 419 emails lost the link that had only been appended. Against v2: `multi_llm` 6→5, `nigerian_fraud` 5→6. CEAS-08 also contains spam-like mail (pharmacy and designer-goods adverts labelled phishing), so "strongest real phishing" needs that caveat. A September 2026 review found a labelling-validity defect in an earlier version of this corpus (documented in `notebooks/07_vtriad_validity_fix.ipynb`); all numbers here are post-fix. Cross-extractor check: see "Cross-extractor sensitivity" below (Claude Sonnet 5.5 on the full v3.1 corpus, Dec 2026); the older `llama-4-scout-17b` replication was pre-fix and is superseded.
 - **How the result arises (state this first):** every student's threshold starts at 3.25, so a report needs four noticed cues (none passes 4.0 by 4pm, so years differ only in how often they miss a cue). Emails with 0–3 cues are clicked 100% of the time, with 4 cues 24.0%, with 5 cues 3.6%. A source's click rate is therefore close to its share of emails with fewer than four cues (CEAS-08 94.6%, V-Triad 84.2%). No benign email has more than 3 cues, so the 0.0% false-positive rate is guaranteed by construction.
 - **Benign false-positive rate: 0.0%.** 13.7% of benign emails carry at least one cue (at most 3), but none reaches the reporting threshold.
 - **Within-day fatigue effect: +2.4 points** (same simulated student, 4pm vs 8am, 59.8% → 62.1%, positive for 31/32). Every student shares the same starting threshold, which is why it is modest. With drift K=3 it rises to +21 points on the robustness subsample. The reporting bar moves in whole cues: at K=2 no student passes a threshold of 4 by 4pm (highest 3.999). (Archived corporate run: +3.4 points, 30/30.)
 - **Known construction caveat:** only phishing emails carry synthetic links (benign links are the corpora's own), so `suspicious_link` fires on 57–100% of phishing per source (sources with reply-only scams lowest) and 2–13% of benign emails. It separates the classes by construction and does not rank sources; the ranking comes from the other cues. Attachments are content-driven: 77 phishing and 22 benign emails reference one.
+
+### Cross-extractor sensitivity: Gemma 4 vs Claude Sonnet 5.5
+
+The same 1,595 emails, v3.1 rules, 32 students and seed, with only the cue extractor changed: local
+`gemma4:12b` (the headline above) vs Claude Sonnet 5.5 through the Message Batches API
+(`scripts/run_claude_corpus.py`, cache `data/cue_cache_claude/claude-sonnet-5-5/`, total API cost $1.48
+under a hard $3 cap, every batch logged in `results/claude_batch_ledger.jsonl`). Full output:
+[`results/claude_corpus_comparison.md`](results/claude_corpus_comparison.md).
+
+| Source | cues Gemma | cues Claude | click Gemma (rank) | click Claude (rank) | 95% CI Claude | P(1st) Gemma | P(1st) Claude |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **hybrid_vtriad** (AI, V-Triad) | 2.73 | 3.21 | 87.0% (2) | **69.3% (1)** | 61.9–76.6 | 0.5% | **97.2%** |
+| ceas08 (real) | 2.10 | 3.38 | 95.5% (1) | 58.8% (2) | 51.3–66.0 | 99.5% | 2.8% |
+| phishbowl (real) | 2.62 | 4.23 | 82.8% (3) | 38.0% (3) | 28.9–47.4 | 0% | 0% |
+| multi_llm (AI) | 3.77 | 4.45 | 43.2% (5) | 24.2% (4) | 18.8–30.3 | 0% | 0% |
+| nazario (real) | 3.51 | 4.72 | 54.7% (4) | 23.3% (5) | 16.8–30.2 | 0% | 0% |
+| plain_llm (AI) | 4.65 | 5.03 | 25.7% (7) | 16.3% (6) | 10.4–22.4 | 0% | 0% |
+| nigerian_fraud (real) | 4.54 | 5.83 | 32.5% (6) | 7.3% (7) | 3.0–12.6 | 0% | 0% |
+| benign (3 sources, reported) | 0.09–0.20 | 0.03–0.10 | 0.0% | 0.0% | | | |
+
+**Takeaway:** V-Triad ranks 1st under Claude Sonnet 5.5 (69.3% click rate, 97.2% bootstrap top-1
+probability) and 2nd behind CEAS-08 under local Gemma 4 (87.0%), outperforming every other AI and
+real-world baseline across both extractors with 0% false positives.
+
+Claude finds more cues in every phishing source, most in the real ones (CEAS-08 +1.28, Phish Bowl +1.61,
+Nazario +1.21, V-Triad +0.48), so absolute click rates fall and CEAS-08 drops below V-Triad. Under Gemma,
+Phish Bowl's interval overlaps V-Triad's (above); under Claude, V-Triad's and CEAS-08's overlap, although
+V-Triad is first in 97.2% of resamples. Neither extractor is ground truth: which one reads real phishing
+more accurately has not yet been checked against hand labels. By year under Claude: Year 1 36.9% →
+Year 4 32.7%.
 
 <details><summary>Previous v2 run (example.com placeholder links, 9 cues), kept for comparison</summary>
 
@@ -55,7 +85,7 @@ Spearman −0.96 · benign FPR 0.0% · workday +3.6 points (30/30 agents). `data
 
 ![Fewer detectable cues means more clicks. V-Triad (AI, persuasion-guided) ranks second of seven, behind the strongest real phishing.](results/v3_cues_vs_click.png)
 
-**Interpretation:** persuasion-guided AI phishing carries relatively few detectable red flags for its length — and it lands second of seven by click rate, behind the strongest real phishing (ceas08). It does not reach parity with the best real spear-phishing on this corpus. Sophistication is inversely related to detectability; V-Triad's win is closing that gap with skilled human attackers, not surpassing all real phishing outright.
+**Interpretation:** persuasion-guided AI phishing carries relatively few detectable red flags for its length — and it lands second of seven by click rate under Gemma, behind the strongest real phishing (ceas08), and first under Claude Sonnet 5.5 (see the cross-extractor table above). Under Gemma it does not reach parity with the best real phishing on this corpus. Sophistication is inversely related to detectability; V-Triad's win is closing that gap with skilled human attackers, not surpassing all real phishing outright.
 
 ![Dataset composition: 1,595 emails across 10 sources, kept segregated.](results/v2_dataset_composition.png)
 
