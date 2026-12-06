@@ -34,6 +34,8 @@ pyarrow==25.0.0
 # --- hosted LLM extraction (optional; local Ollama needs neither) ---
 python-dotenv==1.2.2
 groq==1.5.0
+# Claude cue extraction (src/claude_extractor.py, robustness check only; key ANTHROPIC_API_KEY in .env)
+anthropic==2.17.0
 
 # --- notebooks (06_agent_simulation_v2.ipynb) ---
 ipykernel==7.2.0

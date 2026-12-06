@@ -3,3 +3,5 @@ data/processed/master_emails_v3.csv -text
 # Same for the student evaluation sets: cue-cache keys hash the email text, so newlines must not change.
 data/processed/student_eval_set.csv -text
 data/processed/turing_eval_set.csv -text
+data/processed/student_matched_sets.csv -text
+data/processed/student_trials_set.csv -text
