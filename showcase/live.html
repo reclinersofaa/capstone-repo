@@ -122,11 +122,11 @@
     <span>CAPSTONE PW26_SVM_01</span>
   </div>
   <h1>Live phishing scorer.</h1>
-  <p class="dek">Cue extraction and the simulated workforce, running for real. Cycle a preloaded example for an instant result, or paste your own text to trigger a fresh extraction.</p>
+  <p class="dek">Red-flag extraction and the 32 simulated students, running for real. Cycle a preloaded example for an instant result, or paste your own text to trigger a fresh extraction.</p>
   <div class="badge"><span class="led" id="engine-led"></span><span id="engine-text">checking extractor...</span></div>
 
   <section>
-    <div class="sec-head"><span class="sec-num">01</span><div><h2>Try an example</h2><p class="sec-note">Each button cycles through real corpus emails, already extracted and simulated, so results show instantly with no model call. The examples are hand-picked as the clearest of each type, not a random sample. Cues are highlighted the same way as the full corpus view. These are academic research samples: every URL is an inert, non-clickable research artifact shown as plain text, and attachments are file names only. See the Phishing Emails page for where each email comes from.</p></div></div>
+    <div class="sec-head"><span class="sec-num">01</span><div><h2>Try an example</h2><p class="sec-note">Placement-cell emails at a fictional college (Halvorix Institute of Technology), written in the layout real placement mail uses: OA shortlists and final-select lists as Excel sheets, PPT and test schedules, drive-details blocks. Each button cycles through the phishing versions, the genuine versions and one crude scam. Red flags were already extracted by gemma4:12b with the same rules as the corpus, so results show instantly. Every name, company and domain is invented and none resolve; URLs are plain text and attachments are file names only.</p></div></div>
     <div class="chips" id="cat-chips"></div>
     <p class="counter" id="ex-counter">Loading...</p>
     <div class="card">
@@ -144,16 +144,9 @@
         <div class="mw-body" id="ex-body"></div>
       </div>
       <div class="legend" id="ex-legend"></div>
-      <div class="two-col">
-        <div>
-          <div class="scorebox"><span class="big" id="ex-rate">-</span></div>
-          <div class="kv"><span class="k">Click rate at 8am</span><span class="v" id="ex-8am">-</span></div>
-          <div class="kv"><span class="k">Click rate at 4pm</span><span class="v" id="ex-4pm">-</span></div>
-          <div class="kv"><span class="k">Workday fatigue effect</span><span class="v" id="ex-delta">-</span></div>
-          <p class="note">A relative, within-model susceptibility score for the 32 simulated B.Tech CS students (4 years × 8), not a real-world click rate. Fewer detectable cues means a higher score by construction.</p>
-        </div>
-        <figure style="margin:0"><svg id="ex-chart" viewBox="0 0 320 200" role="img" aria-label="Click rate by hour for the selected example"></svg></figure>
-      </div>
+      <div class="scorebox"><span class="k">Click-through rate</span> <span class="big" id="ex-rate">-</span></div>
+      <p class="note" id="ex-read"></p>
+      <p class="note">Share of the 32 simulated B.Tech CS students (4 years × 8) who click, across the 8am–4pm day. A relative, within-model score, not a real-world click rate: fewer detectable red flags means a higher score by construction.</p>
     </div>
   </section>
 
@@ -171,6 +164,7 @@
     </div>
   </section>
 
+  <p class="note" style="margin-top:40px; padding-top:12px; border-top:1px solid var(--line)"><strong>Illustrative only.</strong> The emails on this page are fictional demo emails, and the click-through rates shown here do not reflect the study's results. For the actual findings on the 1,595-email corpus, see the <a href="index.html">Results</a> page.</p>
   <footer>corpus 1,595 &middot; 10 sources &middot; extractor gemma4:12b (Ollama, local) or hosted fallback</footer>
 </div>
 
@@ -355,16 +349,11 @@
 
   function renderScore(prefix, res){
     $(prefix + '-rate').textContent = res.overall_click_rate + '%';
-    $(prefix + '-8am').textContent = res.per_hour[0].click_rate + '%';
-    $(prefix + '-4pm').textContent = res.per_hour[res.per_hour.length-1].click_rate + '%';
-    $(prefix + '-delta').textContent = (res.workday_delta >= 0 ? '+' : '') + res.workday_delta + ' pts';
-    chart(prefix + '-chart', res.per_hour);
   }
 
   // ---- example cycling ----
   var DATA = null, catIndex = {};
-  var CATS = [['vtriad','V-Triad style'], ['naive','naive phish'], ['benign','benign']];
-  var curCat = 'vtriad';
+  var CATS = [], curCat = null;   // built from live_examples.json keys and labels
 
   function renderExample(){
     var group = DATA && DATA[curCat];
@@ -373,7 +362,13 @@
     var ex = group.examples[i];
     renderMail('ex', ex.sender, ex.subject, ex.body, ex.cues, ex.attachments, ex.link_technique);
     renderScore('ex', ex);
-    $('ex-counter').textContent = 'Showing ' + group.label + ' example ' + (i+1) + ' of ' + group.examples.length + ' (source: ' + ex.source + ')';
+    var READ = {
+      phish: 'Too few red flags for students to notice, so it looks like a normal placement mail and most of them click.',
+      genuine: 'No red flags, so students trust it. Clicking is the right response here.',
+      obvious: 'So many red flags that students spot it and report it instead of clicking.'
+    };
+    $('ex-read').textContent = READ[curCat] || '';
+    $('ex-counter').textContent = 'Showing ' + group.label + ' ' + (i+1) + ' of ' + group.examples.length;
   }
 
   function renderChips(){
@@ -393,7 +388,10 @@
   }
 
   fetch('live_examples.json').then(function(r){ return r.json(); }).then(function(d){
-    DATA = d; renderChips(); renderExample();
+    DATA = d;
+    CATS = Object.keys(d).map(function(k){ return [k, d[k].label]; });
+    curCat = CATS.length ? CATS[0][0] : null;
+    renderChips(); renderExample();
   }).catch(function(){ $('ex-counter').textContent = 'Could not load the preloaded examples.'; });
 
   // ---- health badge ----
@@ -431,14 +429,8 @@
             '<div class="mw-body" id="own-body"></div>' +
           '</div>' +
           '<div class="legend" id="own-legend"></div>' +
-          '<div class="two-col">' +
-            '<div><div class="scorebox"><span class="big" id="own-rate"></span></div>' +
-            '<div class="kv"><span class="k">Click rate at 8am</span><span class="v" id="own-8am"></span></div>' +
-            '<div class="kv"><span class="k">Click rate at 4pm</span><span class="v" id="own-4pm"></span></div>' +
-            '<div class="kv"><span class="k">Workday fatigue effect</span><span class="v" id="own-delta"></span></div>' +
-            '<p class="note">Extracted by ' + esc(res.d.engine || 'the extractor') + ' (' + esc(res.d.mode || '') + ').</p></div>' +
-            '<figure style="margin:0"><svg id="own-chart" viewBox="0 0 320 200" role="img" aria-label="Click rate by hour"></svg></figure>' +
-          '</div>';
+          '<div class="scorebox"><span class="k">Click-through rate</span> <span class="big" id="own-rate"></span></div>' +
+          '<p class="note">Extracted by ' + esc(res.d.engine || 'the extractor') + ' (' + esc(res.d.mode || '') + ').</p>';
         renderMail('own', sender, subject, body, res.d.cues, att);
         renderScore('own', res.d);
       })

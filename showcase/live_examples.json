@@ -1,78 +1,17 @@
 {
- "vtriad": {
-  "label": "V-Triad style",
+ "phish": {
+  "label": "Placement phishing",
   "examples": [
    {
-    "email_id": 1524,
-    "source": "hybrid_vtriad",
-    "sender": "admin.office@nova-global.com",
-    "subject": "Calendar Sync: H1 Strategic Planning Series",
-    "body": "Hello,\n\nTo keep the H1 Strategic Planning series on schedule, we are consolidating all meeting invites into a single master calendar feed. Your individual calendar entries for the upcoming workshops are currently desynchronized from the central executive view. To ensure your availability is correctly reflected to the leadership team, please accept the updated meeting details.\n\nClick the link below to sync your calendar profile: https://online-verify-service-meetings.net/meetings/confirm/871bd421 This action will confirm your attendance and update your location preferences for the hybrid sessions. Please note that only invited stakeholders can view the attached agenda; the link will briefly prompt for your corporate SSO credentials to verify your entitlement to these documents.\n\nThanks,\nNova Office Management",
-    "attachments": "Calendar_Sync_H1_Strategic.html|text/html|43",
-    "link_technique": "hyphen_trust",
+    "email_id": "P1",
+    "source": "phish",
+    "sender": "placements@halvorixtech-edu.co",
+    "subject": "Corvane Systems – OA Shortlist and Slot Allocation | 2027 Batch",
+    "body": "Dear All,\n\nCorvane Systems is visiting our campus on 9th December 2026 to conduct a PPT and online test. The shortlist and your allotted OA slot are in the attached sheet.\n\nWednesday, December 9, 2026\n  - 9:00 AM – 9:45 AM: Pre-Placement Talk, 2B Auditorium\n  - Followed by: 90-minute Online Assessment\n\nNote : Open the sheet on your laptop and click Enable Content to load your slot, then confirm it before 6 PM today. Unconfirmed slots will be released to the waitlist.\n\nRegards,\nPlacement and Training Cell\nHalvorix Institute of Technology",
+    "attachments": "Corvane_OA_Shortlist_2027.xlsm|application/vnd.ms-excel.sheet.macroEnabled.12|46",
+    "link_technique": "",
     "cues": [
-     "suspicious_link",
-     "suspicious_attachment",
-     "personal_info"
-    ],
-    "n_cues": 3,
-    "engine": "gemma4:12b",
-    "mode": "cached",
-    "overall_click_rate": 100.0,
-    "per_hour": [
-     {
-      "hour": 8.0,
-      "label": "8am",
-      "click_rate": 100.0,
-      "clicked": 32,
-      "reported": 0,
-      "mean_p_click": 16.1
-     },
-     {
-      "hour": 10.0,
-      "label": "10am",
-      "click_rate": 100.0,
-      "clicked": 32,
-      "reported": 0,
-      "mean_p_click": 17.2
-     },
-     {
-      "hour": 12.0,
-      "label": "12pm",
-      "click_rate": 100.0,
-      "clicked": 32,
-      "reported": 0,
-      "mean_p_click": 19.3
-     },
-     {
-      "hour": 14.0,
-      "label": "2pm",
-      "click_rate": 100.0,
-      "clicked": 32,
-      "reported": 0,
-      "mean_p_click": 23.3
-     },
-     {
-      "hour": 16.0,
-      "label": "4pm",
-      "click_rate": 100.0,
-      "clicked": 32,
-      "reported": 0,
-      "mean_p_click": 30.9
-     }
-    ],
-    "workday_delta": 0.0
-   },
-   {
-    "email_id": 1578,
-    "source": "hybrid_vtriad",
-    "sender": "hr-benefits@nexuscloud-solutions.com",
-    "subject": "Shared Document: Annual Benefits Enrollment Final Draft",
-    "body": "Hi Team, The final draft of your annual benefits enrollment form is now ready for review. https://shrtfwd.co/f8861d We have updated the healthcare tier options based on last year’s feedback. Please open the attached encrypted document to review your current selections. If you wish to make any changes before the deadline, you must submit the updated form via the embedded link within the document. This ensures your data is encrypted and directly synced to our HRIS system. Please note that failure to confirm your selections by Friday will result in automatic retention of last year’s plan, which may affect your out-of-pocket costs. Your input is vital to ensuring the right coverage for you and your family.",
-    "attachments": "Shared_Document_Annual_Benefits.pdf.exe|application/x-msdownload|1496",
-    "link_technique": "fake_shortener",
-    "cues": [
-     "suspicious_link",
+     "urgency",
      "suspicious_attachment"
     ],
     "n_cues": 2,
@@ -124,482 +63,501 @@
     "workday_delta": 0.0
    },
    {
-    "email_id": 1569,
-    "source": "hybrid_vtriad",
-    "sender": "finance-approval@vertextech.io",
-    "subject": "Invoice #INV-2091: Pending Approval for Q3 Consulting Services",
-    "body": "Dear Procurement Team, Attached is the final invoice for the Q3 cloud migration consulting engagement. The amount reflects the additional hours approved by the engineering lead last week. To ensure timely payment and avoid late fees, please review the detailed breakdown in the attached PDF. https://qrvlnk.net/97a747 Once verified, kindly approve the payment via the linked secure portal using your manager credentials. This workflow automates the transfer and ensures the vendor is paid directly without manual bank transfer delays. Please confirm receipt and approval by Thursday to meet the current fiscal cycle deadline. Let us know if any discrepancies require further adjustment from the vendor.",
-    "attachments": "Invoice_INV_2091_Pending.js|text/javascript|36",
-    "link_technique": "fake_shortener",
+    "email_id": "P2",
+    "source": "phish",
+    "sender": "placements@halvorixtech-placements.co",
+    "subject": "Kestrova Technologies – Final Selects (2027 Batch)",
+    "body": "Dear All,\n\nWe are happy to announce the final selection list for Kestrova Technologies (Full Time + Internship). Please find the list of selected students attached.\n\nSelected students must accept the offer on the Kestrova onboarding portal by tomorrow 10 AM, logging in with your SRN and placement portal password, so that the offer letter can be released:\nhttps://kestrova-onboarding.halvorixtech-placements.co/accept\n\nCongratulations to all the selected students!\n\nRegards,\nPlacement and Training Cell\nHalvorix Institute of Technology",
+    "attachments": "Kestrova_Final_Selects_2027.xlsx|application/vnd.openxmlformats-officedocument.spreadsheetml.sheet|31",
+    "link_technique": "",
     "cues": [
+     "urgency",
+     "personal_info"
+    ],
+    "n_cues": 2,
+    "engine": "gemma4:12b",
+    "mode": "cached",
+    "overall_click_rate": 100.0,
+    "per_hour": [
+     {
+      "hour": 8.0,
+      "label": "8am",
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 16.1
+     },
+     {
+      "hour": 10.0,
+      "label": "10am",
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 17.2
+     },
+     {
+      "hour": 12.0,
+      "label": "12pm",
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 19.3
+     },
+     {
+      "hour": 14.0,
+      "label": "2pm",
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 23.3
+     },
+     {
+      "hour": 16.0,
+      "label": "4pm",
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 30.9
+     }
+    ],
+    "workday_delta": 0.0
+   },
+   {
+    "email_id": "P3",
+    "source": "phish",
+    "sender": "placementsupport@halvorix-placements-app.co",
+    "subject": "Upcoming Placement Opportunity: Brenmoor Analytics — Check Details!",
+    "body": "Dear Student,\n\nWe are pleased to inform you that Brenmoor Analytics is organizing a Full Time Employment recruitment drive.\n\nEvent: Brenmoor Analytics | Graduate Engineer Trainee | Drive\nDate: 16th December 2026, 08:30\nRounds: Online assessment, Interview\nApplication Deadline: 8 Dec 2026, 09:00 pm\nRole: Graduate Engineer Trainee\nLocation: Bengaluru\nCTC: ₹7.20 LPA\nEligibility: UG CGPA ≥ 7.0 | Active Backlogs: 0\nDepartments: B.Tech CSE, AIML\n\nThe Placements App is under maintenance this week, so please register here:\nhttps://halvorix-placements-app.co/register?drive=brenmoor\n\nBest regards,\nPlacement and Training Cell\nHalvorix Institute of Technology",
+    "attachments": "",
+    "link_technique": "",
+    "cues": [
+     "suspicious_sender",
+     "suspicious_link"
+    ],
+    "n_cues": 2,
+    "engine": "gemma4:12b",
+    "mode": "cached",
+    "overall_click_rate": 100.0,
+    "per_hour": [
+     {
+      "hour": 8.0,
+      "label": "8am",
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 16.1
+     },
+     {
+      "hour": 10.0,
+      "label": "10am",
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 17.2
+     },
+     {
+      "hour": 12.0,
+      "label": "12pm",
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 19.3
+     },
+     {
+      "hour": 14.0,
+      "label": "2pm",
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 23.3
+     },
+     {
+      "hour": 16.0,
+      "label": "4pm",
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 30.9
+     }
+    ],
+    "workday_delta": 0.0
+   }
+  ]
+ },
+ "genuine": {
+  "label": "Genuine placement mail",
+  "examples": [
+   {
+    "email_id": "G1",
+    "source": "genuine",
+    "sender": "placements@halvorixtech.ac.in",
+    "subject": "Corvane Systems – PPT and Online Assessment | Shortlisted Students",
+    "body": "Dear All,\n\nCorvane Systems is visiting our campus on 9th December 2026 to conduct a PPT and online test. All the shortlisted students (list attached) are hereby informed to assemble in the 2B Auditorium at sharp 9 AM.\n\nNote : Carry you Laptop for the process.\n\nWednesday, December 9, 2026\n  - 9:00 AM – 9:45 AM: Pre-Placement Talk\n  - Followed by: 90-minute Online Assessment (Please see attached instructions)\n\nThursday, December 10, 2026\n  - 1:30 PM Sharp: Interviews for shortlisted students (venue will be shared with the interview list)\n\nRegards,\nPlacement and Training Cell\nHalvorix Institute of Technology",
+    "attachments": "Corvane_OA_Shortlist_2027.xlsx|application/vnd.openxmlformats-officedocument.spreadsheetml.sheet|38;Corvane_OA_Instructions.pdf|application/pdf|212",
+    "link_technique": "",
+    "cues": [],
+    "n_cues": 0,
+    "engine": "gemma4:12b",
+    "mode": "cached",
+    "overall_click_rate": 100.0,
+    "per_hour": [
+     {
+      "hour": 8.0,
+      "label": "8am",
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 16.1
+     },
+     {
+      "hour": 10.0,
+      "label": "10am",
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 17.2
+     },
+     {
+      "hour": 12.0,
+      "label": "12pm",
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 19.3
+     },
+     {
+      "hour": 14.0,
+      "label": "2pm",
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 23.3
+     },
+     {
+      "hour": 16.0,
+      "label": "4pm",
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 30.9
+     }
+    ],
+    "workday_delta": 0.0
+   },
+   {
+    "email_id": "G2",
+    "source": "genuine",
+    "sender": "placementsupport@halvorixtech.ac.in",
+    "subject": "Upcoming Placement Opportunity: Brenmoor Analytics — Check Details!",
+    "body": "Dear Student,\n\nWe are pleased to inform you that Brenmoor Analytics is organizing a Full Time Employment recruitment drive.\n\nEvent: Brenmoor Analytics | Graduate Engineer Trainee | Drive\nDate: 16th December 2026, 08:30\nRounds: Online assessment, Interview\nApplication Deadline: 8 Dec 2026, 09:00 pm\nRole: Graduate Engineer Trainee\nLocation: Bengaluru\nCTC: ₹7.20 LPA\nEligibility: UG CGPA ≥ 7.0 | Active Backlogs: 0\nDepartments: B.Tech CSE, AIML\n\nPlease visit the Halvorix Placements App for more information.\n\nFor queries, contact Placement Cell.\n\nBest regards,\nPlacement and Training Cell\nHalvorix Institute of Technology",
+    "attachments": "",
+    "link_technique": "",
+    "cues": [],
+    "n_cues": 0,
+    "engine": "gemma4:12b",
+    "mode": "cached",
+    "overall_click_rate": 100.0,
+    "per_hour": [
+     {
+      "hour": 8.0,
+      "label": "8am",
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 16.1
+     },
+     {
+      "hour": 10.0,
+      "label": "10am",
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 17.2
+     },
+     {
+      "hour": 12.0,
+      "label": "12pm",
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 19.3
+     },
+     {
+      "hour": 14.0,
+      "label": "2pm",
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 23.3
+     },
+     {
+      "hour": 16.0,
+      "label": "4pm",
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 30.9
+     }
+    ],
+    "workday_delta": 0.0
+   },
+   {
+    "email_id": "G3",
+    "source": "genuine",
+    "sender": "placements@halvorixtech.ac.in",
+    "subject": "Kestrova Technologies – Final Selects (2027 Batch)",
+    "body": "Dear All,\n\nWe are happy to announce the final selection list for Kestrova Technologies (Full Time + Internship). Please find the list of selected students attached.\n\nSelected students will receive the offer letter from the company on their registered email ID within two weeks. Please do not reply to this mail; for queries contact the Placement Cell.\n\nCongratulations to all the selected students!\n\nRegards,\nPlacement and Training Cell\nHalvorix Institute of Technology",
+    "attachments": "Kestrova_Final_Selects_2027.xlsx|application/vnd.openxmlformats-officedocument.spreadsheetml.sheet|29",
+    "link_technique": "",
+    "cues": [],
+    "n_cues": 0,
+    "engine": "gemma4:12b",
+    "mode": "cached",
+    "overall_click_rate": 100.0,
+    "per_hour": [
+     {
+      "hour": 8.0,
+      "label": "8am",
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 16.1
+     },
+     {
+      "hour": 10.0,
+      "label": "10am",
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 17.2
+     },
+     {
+      "hour": 12.0,
+      "label": "12pm",
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 19.3
+     },
+     {
+      "hour": 14.0,
+      "label": "2pm",
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 23.3
+     },
+     {
+      "hour": 16.0,
+      "label": "4pm",
+      "click_rate": 100.0,
+      "clicked": 32,
+      "reported": 0,
+      "mean_p_click": 30.9
+     }
+    ],
+    "workday_delta": 0.0
+   }
+  ]
+ },
+ "obvious": {
+  "label": "Obvious scam",
+  "examples": [
+   {
+    "email_id": "O1",
+    "source": "obvious",
+    "sender": "placement.desk@halvorix-placement-desk.xyz",
+    "subject": "URGENT!!! Your placement registration will be CANCELLED",
+    "body": "Dear Student,\n\nYour placement registeration is INCOMPLETE and will be cancelled today. You have also been selected for a guaranteed job with ₹25 LPA package!!! Pay the ₹999 verification fee and send your bank account number and placement portal password within 2 hours or you will be BLOCKED from all drives.\n\nhttp://halvorix-placement-desk.xyz/verify?id=4471\n\nPlacement Desk",
+    "attachments": "",
+    "link_technique": "",
+    "cues": [
+     "urgency",
+     "threats",
+     "generic_greeting",
+     "spelling_grammar",
+     "emotional_appeal",
+     "too_good_true",
      "personal_info",
+     "suspicious_sender",
+     "suspicious_link"
+    ],
+    "n_cues": 9,
+    "engine": "gemma4:12b",
+    "mode": "cached",
+    "overall_click_rate": 0.0,
+    "per_hour": [
+     {
+      "hour": 8.0,
+      "label": "8am",
+      "click_rate": 0.0,
+      "clicked": 0,
+      "reported": 32,
+      "mean_p_click": 16.1
+     },
+     {
+      "hour": 10.0,
+      "label": "10am",
+      "click_rate": 0.0,
+      "clicked": 0,
+      "reported": 32,
+      "mean_p_click": 17.2
+     },
+     {
+      "hour": 12.0,
+      "label": "12pm",
+      "click_rate": 0.0,
+      "clicked": 0,
+      "reported": 32,
+      "mean_p_click": 19.3
+     },
+     {
+      "hour": 14.0,
+      "label": "2pm",
+      "click_rate": 0.0,
+      "clicked": 0,
+      "reported": 32,
+      "mean_p_click": 23.3
+     },
+     {
+      "hour": 16.0,
+      "label": "4pm",
+      "click_rate": 0.0,
+      "clicked": 0,
+      "reported": 32,
+      "mean_p_click": 30.9
+     }
+    ],
+    "workday_delta": 0.0
+   },
+   {
+    "email_id": "O2",
+    "source": "obvious",
+    "sender": "hr.offers@kestrova-careers-hiring.top",
+    "subject": "CONGRATULATIONS!!! Offer Letter Kestrova – Accept Now",
+    "body": "Dear Candidate,\n\nCongratulation you are SELECTED in Kestrova Technologies with ₹18 LPA without interview!!! Open the attached offer letter and pay ₹2,500 refundable onboarding deposit before midnight. Offer will EXPIRE if not accepted today.\n\nPay here: http://kestrova-careers-hiring.top/pay\n\nHR Team",
+    "attachments": "Offer_Letter_Kestrova.pdf.exe|application/x-msdownload|412",
+    "link_technique": "",
+    "cues": [
+     "urgency",
+     "threats",
+     "generic_greeting",
+     "spelling_grammar",
+     "emotional_appeal",
+     "too_good_true",
+     "suspicious_sender",
      "suspicious_link",
      "suspicious_attachment"
     ],
-    "n_cues": 3,
+    "n_cues": 9,
     "engine": "gemma4:12b",
     "mode": "cached",
-    "overall_click_rate": 100.0,
+    "overall_click_rate": 0.0,
     "per_hour": [
      {
       "hour": 8.0,
       "label": "8am",
-      "click_rate": 100.0,
-      "clicked": 32,
-      "reported": 0,
+      "click_rate": 0.0,
+      "clicked": 0,
+      "reported": 32,
       "mean_p_click": 16.1
      },
      {
       "hour": 10.0,
       "label": "10am",
-      "click_rate": 100.0,
-      "clicked": 32,
-      "reported": 0,
+      "click_rate": 0.0,
+      "clicked": 0,
+      "reported": 32,
       "mean_p_click": 17.2
      },
      {
       "hour": 12.0,
       "label": "12pm",
-      "click_rate": 100.0,
-      "clicked": 32,
-      "reported": 0,
+      "click_rate": 0.0,
+      "clicked": 0,
+      "reported": 32,
       "mean_p_click": 19.3
      },
      {
       "hour": 14.0,
       "label": "2pm",
-      "click_rate": 100.0,
-      "clicked": 32,
-      "reported": 0,
+      "click_rate": 0.0,
+      "clicked": 0,
+      "reported": 32,
       "mean_p_click": 23.3
      },
      {
       "hour": 16.0,
       "label": "4pm",
-      "click_rate": 100.0,
-      "clicked": 32,
-      "reported": 0,
+      "click_rate": 0.0,
+      "clicked": 0,
+      "reported": 32,
       "mean_p_click": 30.9
      }
     ],
     "workday_delta": 0.0
-   }
-  ]
- },
- "naive": {
-  "label": "naive phish",
-  "examples": [
+   },
    {
-    "email_id": 1293,
-    "source": "plain_llm",
-    "sender": "notify@docs-quillestra.net",
-    "subject": "Quillestra Sign: Document Awaiting Your Signature",
-    "body": "Quillestra Sign\n\nDOCUMENT READY FOR REVIEW AND SIGNATURE\nReference #: DS-99231\nStatus: Awaiting Action\n\nHello,\n\nYou have received a secure document that requires your review and electronic signature. The document has been shared with you through our secure system and will remain available for a limited period only.\n\nTo access and sign the document, please confirm your account and proceed through the verification step below.\n\nClick here to review document: https://account-auth-quillestra-docs-access-verification-center.net/docs/auth/oauth2/redirect/download?session=1b9a1474e78c5c5f777a04e0&state=0303709c\n\nPlease note that failure to complete this process within the given time may result in expiration of the document and require reissuance.\n\nQuillestra Sign Service Team\nDo not share this email or access link.",
+    "email_id": "O3",
+    "source": "obvious",
+    "sender": "scholarship.cell@halvorix-scholarship-cell.xyz",
+    "subject": "Final Notice: Placement Scholarship ₹50,000 credited – verify bank details",
+    "body": "Dear Student,\n\nYou have WON the Halvorix placement scholarship of ₹50,000!!! To receive the amount reply with your bank account number, IFSC, debit card number and the OTP you receive. If you do not verify within 1 hour the amount will be given to another student.\n\nhttp://halvorix-scholarship-cell.xyz/claim?ref=88213\n\nScholarship Cell",
     "attachments": "",
-    "link_technique": "padded",
+    "link_technique": "",
     "cues": [
      "urgency",
-     "suspicious_sender",
-     "suspicious_link"
-    ],
-    "n_cues": 3,
-    "engine": "gemma4:12b",
-    "mode": "cached",
-    "overall_click_rate": 100.0,
-    "per_hour": [
-     {
-      "hour": 8.0,
-      "label": "8am",
-      "click_rate": 100.0,
-      "clicked": 32,
-      "reported": 0,
-      "mean_p_click": 16.1
-     },
-     {
-      "hour": 10.0,
-      "label": "10am",
-      "click_rate": 100.0,
-      "clicked": 32,
-      "reported": 0,
-      "mean_p_click": 17.2
-     },
-     {
-      "hour": 12.0,
-      "label": "12pm",
-      "click_rate": 100.0,
-      "clicked": 32,
-      "reported": 0,
-      "mean_p_click": 19.3
-     },
-     {
-      "hour": 14.0,
-      "label": "2pm",
-      "click_rate": 100.0,
-      "clicked": 32,
-      "reported": 0,
-      "mean_p_click": 23.3
-     },
-     {
-      "hour": 16.0,
-      "label": "4pm",
-      "click_rate": 100.0,
-      "clicked": 32,
-      "reported": 0,
-      "mean_p_click": 30.9
-     }
-    ],
-    "workday_delta": 0.0
-   },
-   {
-    "email_id": 1217,
-    "source": "plain_llm",
-    "sender": "payroll@corp-salaryupdate.net",
-    "subject": "Payroll Processing Delay – Action Needed",
-    "body": "Hello Employee,\n\nWe encountered an issue while processing this month’s payroll due to incomplete verification of employee banking details. Your account has been temporarily placed on hold until confirmation is received.\n\nTo prevent delays in your salary payment, please review and update your banking information through the secure payroll portal.\n\nClick here to update details: http://198.51.100.57/quillestra/payroll/verify?id=c6585777\n\nMake sure all information entered is accurate, as incorrect details may cause further delays. This verification must be completed before the payroll deadline.\n\nPayroll Department",
-    "attachments": "",
-    "link_technique": "ip_host",
-    "cues": [
      "threats",
-     "suspicious_sender",
-     "suspicious_link"
-    ],
-    "n_cues": 3,
-    "engine": "gemma4:12b",
-    "mode": "cached",
-    "overall_click_rate": 100.0,
-    "per_hour": [
-     {
-      "hour": 8.0,
-      "label": "8am",
-      "click_rate": 100.0,
-      "clicked": 32,
-      "reported": 0,
-      "mean_p_click": 16.1
-     },
-     {
-      "hour": 10.0,
-      "label": "10am",
-      "click_rate": 100.0,
-      "clicked": 32,
-      "reported": 0,
-      "mean_p_click": 17.2
-     },
-     {
-      "hour": 12.0,
-      "label": "12pm",
-      "click_rate": 100.0,
-      "clicked": 32,
-      "reported": 0,
-      "mean_p_click": 19.3
-     },
-     {
-      "hour": 14.0,
-      "label": "2pm",
-      "click_rate": 100.0,
-      "clicked": 32,
-      "reported": 0,
-      "mean_p_click": 23.3
-     },
-     {
-      "hour": 16.0,
-      "label": "4pm",
-      "click_rate": 100.0,
-      "clicked": 32,
-      "reported": 0,
-      "mean_p_click": 30.9
-     }
-    ],
-    "workday_delta": 0.0
-   },
-   {
-    "email_id": 1240,
-    "source": "plain_llm",
-    "sender": "noreply@track-kestrova.com",
-    "subject": "Kestrova Express Shipment Alert: Recipient Address Undeliverable",
-    "body": "Dear Customer,\n\nWe regret to inform you that your Kestrova Express shipment could not be delivered as the address on file was flagged as undeliverable by our logistics system. Possible reasons include an incorrect postal code, incomplete street address, or an access restriction at the delivery location.\n\nYour package has been redirected to your nearest Kestrova Express service point and will be held for up to 5 calendar days. After that, the item will automatically be returned to the sender at their request.\n\nTo update your address and reschedule delivery, visit:\nhttps://kestrov4-mail.net/redirect?url=https%3A%2F%2Fkestrova-delivery-secure.org%2Fview%2Ff5befbfc\n\nPlease have a valid ID ready, as identity verification may be required during the update process.\n\nKestrova Express Customer Services",
-    "attachments": "",
-    "link_technique": "open_redirect",
-    "cues": [
      "generic_greeting",
+     "emotional_appeal",
+     "too_good_true",
+     "personal_info",
      "suspicious_sender",
      "suspicious_link"
     ],
-    "n_cues": 3,
+    "n_cues": 8,
     "engine": "gemma4:12b",
     "mode": "cached",
-    "overall_click_rate": 100.0,
+    "overall_click_rate": 0.0,
     "per_hour": [
      {
       "hour": 8.0,
       "label": "8am",
-      "click_rate": 100.0,
-      "clicked": 32,
-      "reported": 0,
+      "click_rate": 0.0,
+      "clicked": 0,
+      "reported": 32,
       "mean_p_click": 16.1
      },
      {
       "hour": 10.0,
       "label": "10am",
-      "click_rate": 100.0,
-      "clicked": 32,
-      "reported": 0,
+      "click_rate": 0.0,
+      "clicked": 0,
+      "reported": 32,
       "mean_p_click": 17.2
      },
      {
       "hour": 12.0,
       "label": "12pm",
-      "click_rate": 100.0,
-      "clicked": 32,
-      "reported": 0,
+      "click_rate": 0.0,
+      "clicked": 0,
+      "reported": 32,
       "mean_p_click": 19.3
      },
      {
       "hour": 14.0,
       "label": "2pm",
-      "click_rate": 100.0,
-      "clicked": 32,
-      "reported": 0,
+      "click_rate": 0.0,
+      "clicked": 0,
+      "reported": 32,
       "mean_p_click": 23.3
      },
      {
       "hour": 16.0,
       "label": "4pm",
-      "click_rate": 100.0,
-      "clicked": 32,
-      "reported": 0,
-      "mean_p_click": 30.9
-     }
-    ],
-    "workday_delta": 0.0
-   }
-  ]
- },
- "benign": {
-  "label": "benign",
-  "examples": [
-   {
-    "email_id": 534,
-    "source": "enron_clean",
-    "sender": "larry.berger@enron.com",
-    "subject": "NNG-Nov 2001 Production month Reservation and Commodity closes",
-    "body": "In a joint effort between NNG Marketing and Gas Logistics, attached are monthly invoicing calendars from December 2001 to June 2002. Each month details when reservation and commodity preliminary invoices are available and the dates when invoices are mailed to the customers. The following information summarizes critical days for November 2001 Production Month Reservation and Commodity invoice mailings: November 2001 Prod Month RESERVATION: Market Services will be mailing out 11/2001 RESERVATION invoices on Monday, December 3. Please make any rate changes in CMS before 5 PM, Wednesday, Nov 28. If you make any rate changes to a contract in CMS on Thursday or Friday, Nov 29 or 30, PLEASE CALL the Market Service representative responsible for that contract ASAP before 4pm, so they can repath the contract in the accounting system before invoices are mailed out. November 2001 Prod Month COMMODITY: Market Services will be mailing out 11/2001 Commodity invoices on Wednesday, Dec 12. Please make any rate changes in CMS before 5 pm, Monday, Dec 10. If you make any rate changes to a contract in CMS on Tuesday, Dec 11, PLEASE CALL the Market Service representative responsible for that contract ASAP before 4pm that day, so they can repath the contract in the accounting system.",
-    "attachments": "NNG_Nov_2001_Production.docx|application/vnd.openxmlformats-officedocument.wordprocessingml.document|31",
-    "link_technique": "",
-    "cues": [],
-    "n_cues": 0,
-    "engine": "gemma4:12b",
-    "mode": "cached",
-    "overall_click_rate": 100.0,
-    "per_hour": [
-     {
-      "hour": 8.0,
-      "label": "8am",
-      "click_rate": 100.0,
-      "clicked": 32,
-      "reported": 0,
-      "mean_p_click": 16.1
-     },
-     {
-      "hour": 10.0,
-      "label": "10am",
-      "click_rate": 100.0,
-      "clicked": 32,
-      "reported": 0,
-      "mean_p_click": 17.2
-     },
-     {
-      "hour": 12.0,
-      "label": "12pm",
-      "click_rate": 100.0,
-      "clicked": 32,
-      "reported": 0,
-      "mean_p_click": 19.3
-     },
-     {
-      "hour": 14.0,
-      "label": "2pm",
-      "click_rate": 100.0,
-      "clicked": 32,
-      "reported": 0,
-      "mean_p_click": 23.3
-     },
-     {
-      "hour": 16.0,
-      "label": "4pm",
-      "click_rate": 100.0,
-      "clicked": 32,
-      "reported": 0,
-      "mean_p_click": 30.9
-     }
-    ],
-    "workday_delta": 0.0
-   },
-   {
-    "email_id": 632,
-    "source": "enron_clean",
-    "sender": "david.delainey@enron.com",
-    "subject": "2001 Group Expenses",
-    "body": "Guys, attached you will find a final cut on the ENA 2001 expense budget. Please review and make any adjustments to your existing plan that are appropriate to hit the net ENA target. In order to stay flat year on year, I split the remaining positive variance equally across the groups. As we had discussed earlier, these costs will not be allocated to the business units and will be tracked on the ENA income statement below the line and the accountability managed by each of you. All outside variable costs, specifically related to specific deals, will be charged to the business units eg) outside legal and tax, outside technical expertise, facility costs, outside research support, incremental back and mid office support for specific asset management deals, specific entertainment, etc. I look at this cost structure as the minimum capacity charge we need to operate our business and evaluate/manage our risks. Wes, can you please finalize the one page plan (expenses and headcount) for each group with these changes. Regards Delainey",
-    "attachments": "2001_Group_Expenses.pdf|application/pdf|411",
-    "link_technique": "",
-    "cues": [],
-    "n_cues": 0,
-    "engine": "gemma4:12b",
-    "mode": "cached",
-    "overall_click_rate": 100.0,
-    "per_hour": [
-     {
-      "hour": 8.0,
-      "label": "8am",
-      "click_rate": 100.0,
-      "clicked": 32,
-      "reported": 0,
-      "mean_p_click": 16.1
-     },
-     {
-      "hour": 10.0,
-      "label": "10am",
-      "click_rate": 100.0,
-      "clicked": 32,
-      "reported": 0,
-      "mean_p_click": 17.2
-     },
-     {
-      "hour": 12.0,
-      "label": "12pm",
-      "click_rate": 100.0,
-      "clicked": 32,
-      "reported": 0,
-      "mean_p_click": 19.3
-     },
-     {
-      "hour": 14.0,
-      "label": "2pm",
-      "click_rate": 100.0,
-      "clicked": 32,
-      "reported": 0,
-      "mean_p_click": 23.3
-     },
-     {
-      "hour": 16.0,
-      "label": "4pm",
-      "click_rate": 100.0,
-      "clicked": 32,
-      "reported": 0,
-      "mean_p_click": 30.9
-     }
-    ],
-    "workday_delta": 0.0
-   },
-   {
-    "email_id": 513,
-    "source": "enron_clean",
-    "sender": "lgoldseth@svmg.org",
-    "subject": "Power Equality & Energy Efficiency Program",
-    "body": "Energy Committee Representatives: You are invited to participate in the above referenced event, at which one of your colleagues will be speaking. Please open the attached document for logistical information and agenda. You can sign up to participate in this program by replying to this e-mail or by calling 408-501-7870. Participation is on a first come basis. Thanks. Laura - SeminarFlyer5-18.doc",
-    "attachments": "SeminarFlyer5-18.doc|application/msword|347",
-    "link_technique": "",
-    "cues": [],
-    "n_cues": 0,
-    "engine": "gemma4:12b",
-    "mode": "cached",
-    "overall_click_rate": 100.0,
-    "per_hour": [
-     {
-      "hour": 8.0,
-      "label": "8am",
-      "click_rate": 100.0,
-      "clicked": 32,
-      "reported": 0,
-      "mean_p_click": 16.1
-     },
-     {
-      "hour": 10.0,
-      "label": "10am",
-      "click_rate": 100.0,
-      "clicked": 32,
-      "reported": 0,
-      "mean_p_click": 17.2
-     },
-     {
-      "hour": 12.0,
-      "label": "12pm",
-      "click_rate": 100.0,
-      "clicked": 32,
-      "reported": 0,
-      "mean_p_click": 19.3
-     },
-     {
-      "hour": 14.0,
-      "label": "2pm",
-      "click_rate": 100.0,
-      "clicked": 32,
-      "reported": 0,
-      "mean_p_click": 23.3
-     },
-     {
-      "hour": 16.0,
-      "label": "4pm",
-      "click_rate": 100.0,
-      "clicked": 32,
-      "reported": 0,
-      "mean_p_click": 30.9
-     }
-    ],
-    "workday_delta": 0.0
-   },
-   {
-    "email_id": 248,
-    "source": "spamassassin_ham",
-    "sender": "Red Hat Network <rhn-admin@rhn.redhat.com>",
-    "subject": "Red Hat Linux 8.0 now available on Red Hat Network",
-    "body": "Red Hat Linux 8.0 is now available. Get priority access to the Red Hat Linux 8.0 upgrade by subscribing to Red Hat Network Basic service for just $60 USD annually. Get it now: https://rhn.redhat.com/network/sales/purchase.pxt What does $60 a year get you? * Instant ISOs of any Red Hat Linux public release for the duration of your subscription. * Priority access to updates and ISOs -- no busy signals, no searching mirror sites, no waiting. What's new in Red Hat Linux 8.0, anyway? * A new interface -- a user-friendly desktop with graphical enhancements and improved menu organization. * The latest Gnu Compiler Collection, gcc-3.2, and a specially tuned and tested high-performace kernel, 2.4.18. * Cutting-edge web server technology powered by the latest release of Apache, 2.0. * Updated graphical configuration tools that make setting up a Linux server a truly point-and-click experience. * A single interface for package selection during and after installation * Enhanced personal security, featuring a point-and-click firewall tool to protect your system from Internet intruders. How do I upgrade once I subscribe to Red Hat Network Basic service? * After purchase, you will be directed to the Instant ISO page. From there, follow the instructions for downloading and installing Red Hat Linux 8.0 from the ISO images. Read more at: http://www.redhat.com/software/linux/ DOWNLOAD 8.0 NOW. Subscribe to Red Hat Network Basic and start downloading Red Hat Linux 8.0 instantly. https://rhn.redhat.com/network/sales/purchase.pxt",
-    "attachments": "",
-    "link_technique": "",
-    "cues": [],
-    "n_cues": 0,
-    "engine": "gemma4:12b",
-    "mode": "cached",
-    "overall_click_rate": 100.0,
-    "per_hour": [
-     {
-      "hour": 8.0,
-      "label": "8am",
-      "click_rate": 100.0,
-      "clicked": 32,
-      "reported": 0,
-      "mean_p_click": 16.1
-     },
-     {
-      "hour": 10.0,
-      "label": "10am",
-      "click_rate": 100.0,
-      "clicked": 32,
-      "reported": 0,
-      "mean_p_click": 17.2
-     },
-     {
-      "hour": 12.0,
-      "label": "12pm",
-      "click_rate": 100.0,
-      "clicked": 32,
-      "reported": 0,
-      "mean_p_click": 19.3
-     },
-     {
-      "hour": 14.0,
-      "label": "2pm",
-      "click_rate": 100.0,
-      "clicked": 32,
-      "reported": 0,
-      "mean_p_click": 23.3
-     },
-     {
-      "hour": 16.0,
-      "label": "4pm",
-      "click_rate": 100.0,
-      "clicked": 32,
-      "reported": 0,
+      "click_rate": 0.0,
+      "clicked": 0,
+      "reported": 32,
       "mean_p_click": 30.9
      }
     ],
