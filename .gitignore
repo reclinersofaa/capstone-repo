@@ -117,3 +117,6 @@ test_gemma.py
 
 # Human-subject quiz responses: personal research data, never committed.
 data/human_quiz/
+
+# full_run.py output (scripts/full_run.py)
+runs/

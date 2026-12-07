@@ -41,3 +41,4 @@ anthropic==2.17.0
 ipykernel==7.2.0
 nbformat==5.10.4
 nbconvert==7.17.1
+rich==15.0.0

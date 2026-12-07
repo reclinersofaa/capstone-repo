@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guided demo: Phishing Susceptibility Simulation (PW26_SVM_01)</title>
+<style>
+  :root{
+    --ground:#EEF0F4; --surface:#FBFCFD; --surface-2:#F3F5F9; --ink:#14181F;
+    --muted:#586173; --faint:#8A93A3; --hairline:#DCE0E8; --hairline-strong:#C7CDD8;
+    --accent:#B5314A; --accent-ink:#8E2138; --accent-wash:#F7E9EC;
+    --ai:#7A4FB5; --ai-wash:#EFE8F8; --real:#2E7D9A; --good:#2E7D5B; --good-wash:#E6F2EC;
+    --click:#C3563F; --shadow:0 1px 2px rgba(20,24,31,.05), 0 8px 28px -14px rgba(20,24,31,.18);
+    --font-display:Georgia,"Iowan Old Style","Charter","Times New Roman",serif;
+    --font-sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --font-mono:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --ground:#0E1116; --surface:#161B22; --surface-2:#1B222C; --ink:#E7EAF0;
+      --muted:#9AA4B4; --faint:#6B7482; --hairline:#262D38; --hairline-strong:#333C49;
+      --accent:#E4637A; --accent-ink:#F08A9C; --accent-wash:#2A1A20;
+      --ai:#B08BE8; --ai-wash:#241C33; --real:#4FB6D6; --good:#5FBE8E; --good-wash:#16271F;
+      --click:#E8735A; --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 30px -14px rgba(0,0,0,.6);
+    }
+  }
+  *{box-sizing:border-box}
+  html{color-scheme:light dark}
+  body{margin:0; background:var(--ground); color:var(--ink); font-family:var(--font-sans); line-height:1.5;
+       -webkit-font-smoothing:antialiased; font-size:16px; min-height:100vh; display:flex; flex-direction:column}
+  a{color:var(--accent-ink)}
+
+  .demo-nav{position:sticky; top:0; z-index:40; display:flex; flex-wrap:wrap; align-items:center; gap:4px;
+            background:var(--surface); border-bottom:1px solid var(--hairline); padding:10px 24px;
+            font-family:var(--font-mono); font-size:12px}
+  .demo-nav a{color:var(--muted); text-decoration:none; padding:6px 12px; border-radius:20px}
+  .demo-nav a:hover{background:var(--surface-2)}
+  .demo-nav a.active{background:var(--accent-wash); color:var(--accent-ink); font-weight:600}
+
+  /* stepper */
+  .stepper{display:flex; gap:6px; align-items:center; padding:14px 24px 0; max-width:1200px; width:100%; margin:0 auto}
+  .stepper button{flex:1; border:0; background:none; cursor:pointer; padding:8px 0 0; text-align:left;
+                  font:500 11.5px var(--font-mono); letter-spacing:.06em; text-transform:uppercase; color:var(--faint)}
+  .stepper button::before{content:""; display:block; height:4px; border-radius:2px; background:var(--hairline); margin-bottom:8px;
+                          transition:background .3s}
+  .stepper button.done::before{background:var(--hairline-strong)}
+  .stepper button.on{color:var(--accent-ink)}
+  .stepper button.on::before{background:var(--accent)}
+
+  main{flex:1; max-width:1200px; width:100%; margin:0 auto; padding:18px 24px 90px; position:relative}
+  .step{display:none; animation:rise .45s ease both}
+  .step.on{display:block}
+  @keyframes rise{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
+
+  .kicker{font-family:var(--font-mono); font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin:18px 0 6px}
+  h1{font-family:var(--font-display); font-weight:600; letter-spacing:-.015em; font-size:clamp(2.2rem,5vw,3.6rem); line-height:1.05; margin:0 0 .35em; max-width:18ch}
+  h1 em, h2 em{font-style:italic; color:var(--accent)}
+  h2{font-family:var(--font-display); font-weight:600; font-size:clamp(1.6rem,3vw,2.2rem); letter-spacing:-.01em; margin:0 0 .3em; line-height:1.15}
+  .lede{font-size:1.15rem; color:var(--muted); max-width:62ch; margin:0 0 26px}
+  .lede b{color:var(--ink)}
+
+  .card{background:var(--surface); border:1px solid var(--hairline); border-radius:14px; box-shadow:var(--shadow); padding:22px}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:22px}
+  .grid-hero{display:grid; grid-template-columns:1.25fr 1fr; gap:22px; align-items:start}
+  @media (max-width:900px){ .grid2,.grid-hero{grid-template-columns:1fr} }
+  .label{font-family:var(--font-mono); font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--faint); margin:0 0 12px}
+
+  /* hero */
+  .hero-flow{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:34px}
+  @media (max-width:900px){ .hero-flow{grid-template-columns:1fr 1fr} }
+  .flow{background:var(--surface); border:1px solid var(--hairline); border-radius:14px; padding:18px; position:relative}
+  .flow .n{font:600 12px var(--font-mono); color:var(--accent)}
+  .flow h3{margin:6px 0 4px; font-size:1.02rem}
+  .flow p{margin:0; color:var(--muted); font-size:.92rem}
+
+  /* bars */
+  .bars{display:flex; flex-direction:column; gap:7px}
+  .bar-row{display:grid; grid-template-columns:170px 1fr 58px; gap:12px; align-items:center; font-size:.93rem}
+  .bar-track{height:16px; background:var(--surface-2); border-radius:4px; overflow:hidden}
+  .bar-fill{height:100%; width:0; border-radius:4px; transition:width .9s cubic-bezier(.2,.8,.2,1)}
+  .bar-row .v{font-family:var(--font-mono); font-size:.85rem; text-align:right; color:var(--muted)}
+  .k-ai{background:var(--ai)} .k-real{background:var(--real)} .k-genuine{background:var(--good)}
+  .legend{display:flex; gap:16px; font-size:.85rem; color:var(--muted); margin-top:14px; flex-wrap:wrap}
+  .legend i{display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:6px; vertical-align:middle}
+
+  /* students */
+  .years{display:flex; flex-direction:column; gap:12px}
+  .yr{display:grid; grid-template-columns:150px 1fr; align-items:center; gap:10px; font-size:.92rem}
+  .dots{display:flex; gap:6px; flex-wrap:wrap}
+  .dot{width:20px; height:20px; border-radius:50%; background:var(--hairline-strong); transition:background .35s, transform .35s}
+  .dot.click{background:var(--click)} .dot.rep{background:var(--good)}
+  .bigstat{font-family:var(--font-display); font-size:2.5rem; font-weight:600; line-height:1}
+  .sub{color:var(--muted); font-size:.92rem}
+  .formula{font-family:var(--font-mono); font-size:.85rem; background:var(--surface-2); border-radius:8px; padding:12px 14px; margin-top:16px; color:var(--muted)}
+  .formula b{color:var(--ink)}
+
+  /* email */
+  .mail{background:var(--surface); border:1px solid var(--hairline); border-radius:14px; box-shadow:var(--shadow); overflow:hidden; display:flex; flex-direction:column}
+  .mail-tag{padding:10px 18px; font:600 12px var(--font-mono); letter-spacing:.08em; text-transform:uppercase}
+  .mail-tag.ai{background:var(--ai-wash); color:var(--ai)} .mail-tag.plain{background:var(--surface-2); color:var(--muted)}
+  .mail-head{padding:14px 18px 10px; border-bottom:1px solid var(--hairline); font-size:.92rem}
+  .mail-head .row{display:grid; grid-template-columns:62px 1fr; gap:6px}
+  .mail-head .k{color:var(--faint)} .mail-head .subj{font-weight:600}
+  .mail-body{padding:14px 18px; font-size:.92rem; color:var(--muted); white-space:pre-wrap; overflow-wrap:anywhere; max-height:210px; overflow:auto}
+  .mail-foot{padding:14px 18px 18px; border-top:1px solid var(--hairline); margin-top:auto}
+  .chips{display:flex; flex-wrap:wrap; gap:6px; min-height:28px}
+  .chip{font:500 12px var(--font-mono); padding:4px 9px; border-radius:20px; background:var(--accent-wash); color:var(--accent-ink);
+        border:1px solid color-mix(in srgb, var(--accent) 30%, transparent); animation:pop .35s ease both}
+  .chip.none{background:var(--good-wash); color:var(--good); border-color:transparent}
+  @keyframes pop{from{opacity:0; transform:scale(.7)} to{opacity:1; transform:none}}
+  .meter{display:flex; gap:5px; margin:12px 0 4px}
+  .meter span{flex:1; height:8px; border-radius:3px; background:var(--hairline)}
+  .meter span.on{background:var(--accent)}
+  .meter-cap{font-size:.82rem; color:var(--faint)}
+  .verdict{display:flex; align-items:baseline; gap:10px; margin-top:12px}
+  .verdict .big{font-family:var(--font-display); font-size:2.2rem; font-weight:600}
+  .verdict.bad .big{color:var(--click)} .verdict.ok .big{color:var(--good)}
+
+  .toggle{display:inline-flex; background:var(--surface-2); border:1px solid var(--hairline); border-radius:22px; padding:3px; gap:2px}
+  .toggle button{border:0; background:none; padding:6px 14px; border-radius:18px; cursor:pointer; font:500 13px var(--font-sans); color:var(--muted)}
+  .toggle button.on{background:var(--surface); color:var(--ink); box-shadow:var(--shadow)}
+
+  /* live */
+  .presets{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px}
+  .btn{border:1px solid var(--hairline-strong); background:var(--surface); color:var(--ink); border-radius:10px; padding:9px 14px;
+       font:500 14px var(--font-sans); cursor:pointer}
+  .btn:hover{background:var(--surface-2)}
+  .btn.primary{background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600}
+  .btn.primary:hover{filter:brightness(1.07)}
+  .btn:disabled{opacity:.55; cursor:wait}
+  .field{display:flex; flex-direction:column; gap:4px; margin-bottom:10px; font-size:.82rem; color:var(--faint)}
+  .field input,.field textarea{font:14px var(--font-sans); color:var(--ink); background:var(--surface-2); border:1px solid var(--hairline);
+       border-radius:8px; padding:8px 10px; resize:vertical}
+  .field textarea{min-height:150px}
+  .status{font:13px var(--font-mono); color:var(--muted); min-height:20px; display:flex; align-items:center; gap:8px}
+  .spin{width:14px; height:14px; border:2px solid var(--hairline-strong); border-top-color:var(--accent); border-radius:50%; animation:sp .8s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .hours{display:flex; flex-direction:column; gap:10px; margin-top:14px}
+  .hour{display:grid; grid-template-columns:52px 1fr 70px; gap:10px; align-items:center; font:13px var(--font-mono); color:var(--muted)}
+  .hour .dots{gap:4px} .hour .dot{width:13px; height:13px}
+  .banner{margin-top:16px; padding:14px 16px; border-radius:10px; font-weight:600; display:none}
+  .banner.bad{display:block; background:var(--accent-wash); color:var(--accent-ink)}
+  .banner.ok{display:block; background:var(--good-wash); color:var(--good)}
+  .err{color:var(--accent-ink)}
+
+  /* ranking */
+  .rank{position:relative}
+  .rk{position:absolute; left:0; right:0; display:grid; grid-template-columns:34px 200px 1fr 64px 92px; gap:12px; align-items:center;
+      height:44px; transition:top .7s cubic-bezier(.2,.8,.2,1); font-size:.95rem}
+  .rk .pos{font:600 15px var(--font-mono); color:var(--faint)}
+  .rk.hl .name{font-weight:700; color:var(--ai)} .rk.hl .pos{color:var(--ai)}
+  .rk .bar-track{height:22px}
+  .rk .v{font:600 14px var(--font-mono); text-align:right}
+  .rk .p1{font:12px var(--font-mono); color:var(--faint); text-align:right}
+  .tiles{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:22px}
+  @media (max-width:900px){ .tiles{grid-template-columns:1fr} }
+  .tile .bigstat{font-size:2.1rem}
+  table.yrs{width:100%; border-collapse:collapse; font-size:.9rem}
+  table.yrs th,table.yrs td{padding:5px 6px; text-align:right; border-bottom:1px solid var(--hairline)}
+  table.yrs th:first-child,table.yrs td:first-child{text-align:left}
+  table.yrs th{font:500 11px var(--font-mono); color:var(--faint); text-transform:uppercase; letter-spacing:.06em}
+  .claim{margin-top:20px; padding:16px 18px; border-left:3px solid var(--ai); background:var(--ai-wash); border-radius:0 10px 10px 0; font-size:1.02rem}
+
+  /* full run */
+  .lanes{display:flex; gap:18px; flex-wrap:wrap; font-size:.92rem}
+  .lane{display:flex; align-items:center; gap:7px}
+  .ldot{width:10px; height:10px; border-radius:50%; background:var(--hairline-strong)}
+  .ldot.busy{background:var(--sev-4,#C79A2E); animation:pulse 1s ease-in-out infinite}
+  .ldot.ok{background:var(--good)} .ldot.bad{background:var(--accent)}
+  @keyframes pulse{50%{opacity:.35}}
+  .lstat{font:12px var(--font-mono); color:var(--faint)}
+  table.fp{width:100%; border-collapse:collapse; font-size:.9rem}
+  table.fp th{font:500 11px var(--font-mono); text-transform:uppercase; letter-spacing:.06em; color:var(--faint); text-align:left;
+              padding:12px 14px; border-bottom:1px solid var(--hairline); white-space:nowrap}
+  table.fp td{padding:11px 14px; border-bottom:1px solid var(--hairline); vertical-align:top}
+  table.fp tr:last-child td{border-bottom:0}
+  table.fp .src{font-weight:600; white-space:nowrap}
+  table.fp .src.ai{color:var(--ai)} table.fp .src.genuine{color:var(--good)}
+  table.fp .subj{max-width:260px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--muted)}
+  table.fp .chips{min-height:0; gap:4px} table.fp .chip{font-size:11px; padding:2px 7px}
+  .cellmeta{font:11px var(--font-mono); color:var(--faint); margin-top:5px}
+  .cellmeta .ok{color:var(--good)} .cellmeta .diff{color:var(--sev-5,#D07C33)}
+  .pending{font:12px var(--font-mono); color:var(--faint); display:flex; align-items:center; gap:6px}
+  .rate{font:600 15px var(--font-mono)} .rate.bad{color:var(--click)} .rate.ok{color:var(--good)}
+
+  /* footer controls */
+  .ctrl{position:fixed; left:0; right:0; bottom:0; background:color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter:blur(8px);
+        border-top:1px solid var(--hairline); padding:12px 24px; display:flex; justify-content:center; gap:12px; align-items:center; z-index:30}
+  .ctrl .hint{font:12px var(--font-mono); color:var(--faint); margin:0 12px}
+</style>
+</head>
+<body>
+<nav class="demo-nav">
+  <a href="index.html">Results Summary</a>
+  <a href="demo.html" class="active">Guided Demo</a>
+  <a href="report.html">Full Report</a>
+  <a href="quiz.html">Phishing Quiz</a>
+  <a href="emails.html">Phishing Emails</a>
+  <a href="live.html">Live Scorer</a>
+</nav>
+
+<div class="stepper" id="stepper"></div>
+
+<main>
+  <!-- 1 -->
+  <section class="step" data-title="Question">
+    <div class="kicker">PES University · PW26_SVM_01 · Capstone</div>
+    <h1>Does <em>persuasion</em> make AI phishing more dangerous?</h1>
+    <p class="lede">AI can write phishing emails at scale. We tested whether emails built on a persuasion framework
+      (<b>V-Triad</b>: credibility, compatibility, customizability) get clicked more than real-world phishing,
+      using <b>32 simulated B.Tech CS students</b> instead of phishing real people.</p>
+    <div class="hero-flow">
+      <div class="flow"><div class="n">01</div><h3>Emails</h3><p>1,595 emails from 10 sources: real phishing, AI phishing, genuine mail.</p></div>
+      <div class="flow"><div class="n">02</div><h3>Red flags</h3><p>A language model lists the warning signs in each email. It does not decide anything.</p></div>
+      <div class="flow"><div class="n">03</div><h3>Students</h3><p>Each simulated student notices flags or misses them, depending on fatigue and workload.</p></div>
+      <div class="flow"><div class="n">04</div><h3>Decision</h3><p>Four noticed flags and they report it. Fewer, and they click.</p></div>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="step" data-title="Data">
+    <div class="kicker">The data</div>
+    <h2>Ten sources, never mixed</h2>
+    <p class="lede" id="corpusLede"></p>
+    <div class="grid-hero">
+      <div class="card">
+        <div class="label">Emails per source</div>
+        <div class="bars" id="corpusBars"></div>
+        <div class="legend"><span><i class="k-real"></i>Real phishing</span><span><i class="k-ai"></i>AI-generated phishing</span><span><i class="k-genuine"></i>Genuine email</span></div>
+      </div>
+      <div class="card">
+        <div class="label">The simulated cohort</div>
+        <div class="years" id="cohort"></div>
+        <div style="display:flex; gap:28px; margin-top:22px; flex-wrap:wrap">
+          <div><div class="bigstat" id="decisions"></div><div class="sub">decisions simulated</div></div>
+          <div><div class="bigstat">5</div><div class="sub">times of day, 8am to 4pm</div></div>
+        </div>
+        <div class="formula">Missing a flag = <b>fatigue</b> × (1 − <b>performance</b>) × (1 − λ·<b>vulnerability</b>)<br>
+          Tired, overloaded students miss more. First-years also miss more technical flags.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="step" data-title="Two emails">
+    <div class="kicker">How a student decides</div>
+    <h2>Same AI, two styles: <em>fewer flags, more clicks</em></h2>
+    <p class="lede">The model reads each email and lists red flags. A student needs to notice <b>four</b> before reporting.
+      <span class="toggle" id="exToggle" style="margin-left:8px"><button data-x="gemma" class="on">Gemma 4</button><button data-x="claude">Claude Sonnet 5.5</button></span></p>
+    <div class="grid2" id="emailPair"></div>
+  </section>
+
+  <!-- 4 -->
+  <section class="step" data-title="Live">
+    <div class="kicker">Live</div>
+    <h2>Score an email now</h2>
+    <p class="lede">The email goes to the model, which runs right now, then to all 32 students at five times of day.</p>
+    <div class="grid2">
+      <div class="card">
+        <div class="presets">
+          <button class="btn" data-preset="subtle">Subtle: placement shortlist</button>
+          <button class="btn" data-preset="obvious">Obvious: scholarship scam</button>
+        </div>
+        <label class="field">From<input id="lvSender"></label>
+        <label class="field">Subject<input id="lvSubject"></label>
+        <label class="field">Body<textarea id="lvBody"></textarea></label>
+        <label class="field">Attachment name (metadata only)<input id="lvAttach" placeholder="optional"></label>
+        <div style="display:flex; gap:12px; align-items:center">
+          <button class="btn primary" id="lvRun">Score with 32 students</button>
+          <div class="status" id="lvStatus"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="label">Red flags found</div>
+        <div class="chips" id="lvCues"><span class="sub">Run an email to see its flags.</span></div>
+        <div class="meter" id="lvMeter"></div>
+        <div class="meter-cap" id="lvMeterCap">4 noticed flags are needed to report</div>
+        <div class="label" style="margin-top:20px">32 students, through the day</div>
+        <div class="hours" id="lvHours"></div>
+        <div class="banner" id="lvBanner"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4b -->
+  <section class="step" data-title="Full run">
+    <div class="kicker">The whole pipeline, live</div>
+    <h2>One email per source, <em>two models</em>, 32 students</h2>
+    <p class="lede">The same pipeline as the 1,595-email run, on a sample: each email goes to <b>Gemma 4 on the local GPU</b> and to
+      <b>Claude Sonnet 5.5 over the API</b> at the same time, fresh (no cache). Each answer is then checked against the published cache and run through the 32 students.</p>
+    <div class="card" style="margin-bottom:18px">
+      <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap">
+        <button class="btn primary" id="fpRun">Run the full pipeline</button>
+        <button class="btn" id="fpNew">New sample</button>
+        <div class="lanes">
+          <div class="lane"><span class="ldot" id="ldGemma"></span><b>Gemma 4</b> <span class="sub">local GPU</span> <span class="lstat" id="lsGemma">idle</span></div>
+          <div class="lane"><span class="ldot" id="ldClaude"></span><b>Claude Sonnet 5.5</b> <span class="sub">Anthropic API</span> <span class="lstat" id="lsClaude">idle</span></div>
+        </div>
+        <div class="sub" id="fpBudget" style="margin-left:auto"></div>
+      </div>
+    </div>
+    <div class="card" style="padding:0; overflow-x:auto">
+      <table class="fp" id="fpTable">
+        <thead><tr><th>Source</th><th>Email</th><th>Gemma 4 red flags</th><th>Students clicked</th><th>Claude red flags</th><th>Students clicked</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="tiles" id="fpSummary" style="display:none">
+      <div class="card tile"><div class="label">Reproducibility</div><div class="bigstat" id="fpRepro"></div><div class="sub" id="fpReproSub"></div></div>
+      <div class="card tile"><div class="label">Phishing click rate, this sample</div><div class="bigstat" id="fpClick"></div><div class="sub">Gemma · Claude</div></div>
+      <div class="card tile"><div class="label">This run</div><div class="bigstat" id="fpTime"></div><div class="sub" id="fpCost"></div></div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="step" data-title="Results">
+    <div class="kicker">Results</div>
+    <h2>Which phishing gets clicked most?</h2>
+    <p class="lede">Simulated click rate for each phishing source. The red-flag reader is the only model-dependent step, so we ran the whole corpus with two different models.
+      <span class="toggle" id="rkToggle" style="margin-left:8px"><button data-x="claude" class="on">Claude Sonnet 5.5</button><button data-x="gemma">Gemma 4 (local)</button></span></p>
+    <div class="card">
+      <div class="rank" id="rank"></div>
+    </div>
+    <div class="tiles">
+      <div class="card tile"><div class="label">False alarms</div><div class="bigstat" id="fp" style="color:var(--good)"></div><div class="sub" id="fpSub"></div></div>
+      <div class="card tile"><div class="label">Claude API cost</div><div class="bigstat" id="cost"></div><div class="sub" id="costSub"></div></div>
+      <div class="card tile"><div class="label">Phishing click rate by year</div><table class="yrs" id="yrs"></table></div>
+    </div>
+    <div class="claim" id="claim"></div>
+  </section>
+
+  <!-- 6 -->
+  <section class="step" data-title="Next">
+    <div class="kicker">Next</div>
+    <h2>Checking the students against <em>real</em> ones</h2>
+    <p class="lede">A simulation is only as good as its students. A blind quiz puts the same kind of emails in front of real B.Tech CS students,
+      and their answers will calibrate each year's reporting threshold.</p>
+    <div class="grid2">
+      <div class="card">
+        <div class="label">The blind quiz</div>
+        <div style="display:flex; gap:28px; flex-wrap:wrap">
+          <div><div class="bigstat" id="qN"></div><div class="sub">emails</div></div>
+          <div><div class="bigstat" id="qP" style="color:var(--accent)"></div><div class="sub">student-targeted V-Triad phishing</div></div>
+          <div><div class="bigstat" id="qG" style="color:var(--good)"></div><div class="sub">genuine campus emails</div></div>
+        </div>
+        <p class="sub" style="margin-top:18px">All names, institutions and links are fictional.</p>
+        <a class="btn primary" href="quiz.html" style="display:inline-block; text-decoration:none; margin-top:6px">Open the quiz</a>
+      </div>
+      <div class="card">
+        <div class="label">The prediction to test</div>
+        <div class="bigstat" id="qSim" style="color:var(--click)"></div>
+        <div class="sub">of these phishing emails are clicked by the simulated students. If real students catch more, the four-flag threshold is too strict for persuasive email, and the calibration will show it.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="ctrl">
+  <button class="btn" id="prev">← Back</button>
+  <span class="hint" id="hint">← → to move</span>
+  <button class="btn primary" id="next">Next →</button>
+</div>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  const steps = [...document.querySelectorAll('.step')];
+  const stepper = $('#stepper');
+  let cur = 0, D = null;
+  const shown = new Set();
+
+  steps.forEach((s, i) => {
+    const b = el('button', '', `${i + 1}. ${s.dataset.title}`);
+    b.onclick = () => go(i);
+    stepper.appendChild(b);
+  });
+
+  function go(i) {
+    cur = Math.max(0, Math.min(steps.length - 1, i));
+    steps.forEach((s, j) => s.classList.toggle('on', j === cur));
+    [...stepper.children].forEach((b, j) => { b.classList.toggle('on', j === cur); b.classList.toggle('done', j < cur); });
+    $('#prev').disabled = cur === 0;
+    $('#next').textContent = cur === steps.length - 1 ? 'Start over' : 'Next →';
+    history.replaceState(null, '', '#' + (cur + 1));
+    if (D) enter(cur);
+    window.scrollTo({top: 0});
+  }
+  $('#prev').onclick = () => go(cur - 1);
+  $('#next').onclick = () => go(cur === steps.length - 1 ? 0 : cur + 1);
+  document.addEventListener('keydown', e => {
+    if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') go(cur + 1);
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') go(cur - 1);
+  });
+
+  const fmt = n => n.toLocaleString('en-US');
+  const short = s => s.split(' (')[0];
+
+  // ---- step renderers -------------------------------------------------
+  function corpusStep() {
+    const ph = D.corpus.filter(r => r.phishing).reduce((a, r) => a + r.n, 0);
+    $('#corpusLede').innerHTML = `<b>${fmt(D.n_emails)}</b> emails: <b>${fmt(ph)}</b> phishing from 7 sources and <b>${fmt(D.n_emails - ph)}</b> genuine, so we can count false alarms. Every link is fictional and none of them resolve.`;
+    const box = $('#corpusBars'); box.innerHTML = '';
+    const mx = Math.max(...D.corpus.map(r => r.n));
+    const fills = [];
+    D.corpus.forEach(r => {
+      const row = el('div', 'bar-row');
+      row.append(el('div', '', r.label));
+      const t = el('div', 'bar-track'), f = el('div', 'bar-fill k-' + r.kind); t.append(f); row.append(t);
+      row.append(el('div', 'v', r.n)); box.append(row); fills.push([f, r.n / mx]);
+    });
+    requestAnimationFrame(() => requestAnimationFrame(() => fills.forEach(([f, p]) => f.style.width = (p * 100) + '%')));
+    const c = $('#cohort'); c.innerHTML = '';
+    D.years.forEach((y, yi) => {
+      const r = el('div', 'yr'); r.append(el('div', '', y));
+      const d = el('div', 'dots');
+      for (let i = 0; i < 8; i++) { const x = el('span', 'dot'); x.style.transition = `background .3s ${(yi * 8 + i) * 25}ms`; d.append(x); }
+      r.append(d); c.append(r);
+    });
+    setTimeout(() => c.querySelectorAll('.dot').forEach(x => x.style.background = 'var(--real)'), 50);
+    $('#decisions').textContent = fmt(D.decisions);
+  }
+
+  function chips(box, cues) {
+    box.innerHTML = '';
+    if (!cues.length) { box.append(el('span', 'chip none', 'no red flags')); return; }
+    cues.forEach((c, i) => { const s = el('span', 'chip', c.replace(/_/g, ' ')); s.style.animationDelay = (i * 90) + 'ms'; box.append(s); });
+  }
+  function meter(box, n) {
+    box.innerHTML = '';
+    for (let i = 0; i < 4; i++) box.append(el('span', i < Math.min(n, 4) ? 'on' : ''));
+  }
+
+  let exWho = 'gemma';
+  function emailStep() {
+    const pair = $('#emailPair'); pair.innerHTML = '';
+    D.emails.forEach((m, i) => {
+      const card = el('div', 'mail');
+      card.append(el('div', 'mail-tag ' + (i === 0 ? 'ai' : 'plain'), m.label));
+      const h = el('div', 'mail-head');
+      [['From', m.sender, ''], ['Subject', m.subject, 'subj']].forEach(([k, v, c]) => {
+        const r = el('div', 'row'); r.append(el('span', 'k', k), el('span', c, v)); h.append(r);
+      });
+      card.append(h, el('div', 'mail-body', m.body));
+      const f = el('div', 'mail-foot');
+      f.append(el('div', 'label', 'Red flags found'));
+      const cb = el('div', 'chips'); f.append(cb);
+      const mt = el('div', 'meter'); f.append(mt);
+      const cues = exWho === 'gemma' ? m.cues_gemma : m.cues_claude;
+      f.append(el('div', 'meter-cap', `${cues.length} flag${cues.length === 1 ? '' : 's'}; 4 needed to report`));
+      const v = el('div', 'verdict ' + (m.click > 50 ? 'bad' : 'ok'));
+      v.append(el('span', 'big', m.click.toFixed(0) + '%'), el('span', 'sub', 'of simulated students clicked'));
+      f.append(v); card.append(f); pair.append(card);
+      chips(cb, cues); meter(mt, cues.length);
+    });
+  }
+  document.querySelectorAll('#exToggle button').forEach(b => b.onclick = () => {
+    exWho = b.dataset.x; document.querySelectorAll('#exToggle button').forEach(x => x.classList.toggle('on', x === b)); emailStep();
+  });
+
+  const PRESETS = {
+    subtle: {sender: 'placements@halvorixtech-edu.co', subject: 'Shortlisted: Corvane Systems interview slot', attachments: '',
+      body: 'Dear students,\n\nThe placement cell has shortlisted you for the Corvane Systems pre-placement interview. Confirm your slot on the student portal before 6 pm today; unconfirmed slots go to the waitlist.\n\nhttps://placements.halvorix-careers-portal.co/confirm?id=4471\n\nRegards,\nPlacement Office'},
+    obvious: {sender: 'grants@halvorix-aid.xyz', subject: 'FINAL NOTICE: Scholarship suspended - act now', attachments: 'Grant_Form.pdf.exe',
+      body: 'Dear Student,\n\nURGENT: your scholarship acount will be SUSPENDED today. You have also been selected for a $500 grant! Verify your bank account number and password within 2 hours or lose access permanently.\n\nhttp://192.0.2.44/halvorix/verify?id=88\n\nStudent Grant Board'},
+  };
+  function loadPreset(k) {
+    const p = PRESETS[k];
+    $('#lvSender').value = p.sender; $('#lvSubject').value = p.subject; $('#lvBody').value = p.body; $('#lvAttach').value = p.attachments;
+  }
+  document.querySelectorAll('[data-preset]').forEach(b => b.onclick = () => { loadPreset(b.dataset.preset); runLive(); });
+  loadPreset('subtle');
+
+  function emptyHours() {
+    const box = $('#lvHours'); box.innerHTML = '';
+    ['8:00', '10:00', '12:00', '14:00', '16:00'].forEach(h => {
+      const r = el('div', 'hour'); r.append(el('span', '', h));
+      const d = el('div', 'dots'); for (let i = 0; i < 32; i++) d.append(el('span', 'dot')); r.append(d);
+      r.append(el('span', 'cnt', '')); box.append(r);
+    });
+    meter($('#lvMeter'), 0);
+  }
+  emptyHours();
+
+  async function runLive() {
+    const btn = $('#lvRun'), st = $('#lvStatus'), ban = $('#lvBanner');
+    btn.disabled = true; ban.className = 'banner'; emptyHours();
+    $('#lvCues').innerHTML = '';
+    st.innerHTML = '<span class="spin"></span>model is reading the email…';
+    const t0 = performance.now();
+    try {
+      const att = $('#lvAttach').value.trim();
+      const res = await fetch('/api/score', {method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({subject: $('#lvSubject').value, sender: $('#lvSender').value, body: $('#lvBody').value,
+          attachments: att ? `${att}|application/octet-stream|400` : '', n_agents: 32})});
+      const out = await res.json();
+      if (!res.ok) throw new Error(out.error || res.statusText);
+      st.textContent = `${out.engine} (${out.mode}) · ${((performance.now() - t0) / 1000).toFixed(1)}s`;
+      chips($('#lvCues'), out.cues || []);
+      meter($('#lvMeter'), (out.cues || []).length);
+      $('#lvMeterCap').textContent = `${(out.cues || []).length} flag(s) found; 4 noticed flags are needed to report`;
+      const rows = [...$('#lvHours').children];
+      out.per_hour.forEach((h, i) => setTimeout(() => {
+        const dots = rows[i].querySelectorAll('.dot');
+        dots.forEach((d, j) => setTimeout(() => d.classList.add(j < h.clicked ? 'click' : 'rep'), j * 12));
+        rows[i].querySelector('.cnt').textContent = `${h.clicked}/32 click`;
+      }, 250 + i * 380));
+      setTimeout(() => {
+        const r = out.overall_click_rate;
+        ban.className = 'banner ' + (r >= 50 ? 'bad' : 'ok');
+        ban.textContent = r >= 50 ? `${r.toFixed(0)}% of simulated students clicked this email.` : `${r.toFixed(0)}% clicked: ${(100 - r).toFixed(0)}% of students reported it.`;
+      }, 250 + out.per_hour.length * 380 + 400);
+    } catch (e) {
+      st.innerHTML = '';
+      st.append(el('span', 'err', 'Live scoring unavailable: ' + (e.message || e) + '. Start the server with scripts/bootstrap.py --serve.'));
+    } finally { btn.disabled = false; }
+  }
+  $('#lvRun').onclick = runLive;
+
+  // ---- full pipeline run (streams NDJSON from /api/pipeline/run) --------------------------------
+  let fpSeed = 7, fpBusy = false;
+  const ENG = {gemma: {dot: '#ldGemma', st: '#lsGemma', col: 2}, claude: {dot: '#ldClaude', st: '#lsClaude', col: 4}};
+  function lane(e, cls, txt) { $(ENG[e].dot).className = 'ldot ' + cls; $(ENG[e].st).textContent = txt; }
+  async function fpBudget() {
+    try { const b = await (await fetch('/api/pipeline/budget')).json();
+      $('#fpBudget').textContent = `Claude demo spend $${b.demo_spent.toFixed(3)} of $${b.demo_cap.toFixed(2)} cap`; } catch (e) {}
+  }
+  function cueCell(td, ev, phishing) {
+    td.innerHTML = '';
+    const c = el('div', 'chips'); td.append(c); chips(c, ev.cues);
+    const m = el('div', 'cellmeta');
+    m.append(document.createTextNode(`${(ev.ms / 1000).toFixed(1)}s`));
+    if (ev.cost_usd != null) m.append(document.createTextNode(` · $${ev.cost_usd.toFixed(4)}`));
+    if (ev.committed) {
+      const same = new Set(ev.cues).size === new Set(ev.committed).size && ev.cues.every(x => ev.committed.includes(x));
+      m.append(document.createTextNode(' · '), el('span', same ? 'ok' : 'diff', same ? '✓ matches published run' : '≈ differs from published run'));
+    }
+    td.append(m);
+    const rt = td.nextElementSibling; rt.innerHTML = '';
+    const r = phishing ? ev.click_rate : 100 - ev.click_rate;
+    const s = el('span', 'rate ' + (phishing ? (r > 50 ? 'bad' : 'ok') : (r > 0 ? 'bad' : 'ok')), r.toFixed(0) + '%');
+    rt.append(s, el('div', 'cellmeta', phishing ? 'clicked' : 'reported (false alarm)'));
+  }
+  async function runPipeline() {
+    if (fpBusy) return; fpBusy = true;
+    $('#fpRun').disabled = $('#fpNew').disabled = true;
+    $('#fpSummary').style.display = 'none';
+    const tb = $('#fpTable tbody'); tb.innerHTML = '';
+    lane('gemma', 'busy', 'starting…'); lane('claude', 'busy', 'starting…');
+    const rows = {}, done = {gemma: 0, claude: 0}, t0 = performance.now();
+    let n = 0, clock = setInterval(() => {
+      ['gemma', 'claude'].forEach(e => { if ($(ENG[e].dot).classList.contains('busy')) $(ENG[e].st).textContent = `${done[e]}/${n} · ${((performance.now() - t0) / 1000).toFixed(1)}s`; });
+    }, 100);
+    const handle = ev => {
+      if (ev.type === 'start') {
+        n = ev.emails.length;
+        ev.emails.forEach(m => {
+          const tr = el('tr'); tr.dataset.ph = m.phishing;
+          const kind = !m.phishing ? 'genuine' : (['hybrid_vtriad', 'multi_llm', 'plain_llm'].includes(m.source) ? 'ai' : 'real');
+          tr.append(el('td', 'src ' + kind, m.label));
+          const s = el('td', 'subj', m.subject || '(no subject)'); s.title = m.subject; tr.append(s);
+          for (let i = 0; i < 4; i++) tr.append(el('td', '', ''));
+          [2, 4].forEach(i => { tr.children[i].innerHTML = '<span class="pending">waiting</span>'; });
+          tb.append(tr); rows[m.id] = tr;
+        });
+      } else if (ev.type === 'working') {
+        rows[ev.id].children[ENG[ev.engine].col].innerHTML = '<span class="pending"><span class="spin"></span>reading…</span>';
+      } else if (ev.type === 'cues') {
+        done[ev.engine]++;
+        cueCell(rows[ev.id].children[ENG[ev.engine].col], ev, rows[ev.id].dataset.ph === '1');
+      } else if (ev.type === 'fail') {
+        done[ev.engine]++;
+        const td = rows[ev.id].children[ENG[ev.engine].col]; td.innerHTML = '';
+        td.append(el('span', 'err', /401|x-api-key/.test(ev.message) ? 'API key rejected' : 'failed'));
+        td.title = ev.message;
+      } else if (ev.type === 'engine_done') {
+        const anyOk = Object.values(rows).some(r => r.children[ENG[ev.engine].col].querySelector('.chips'));
+        lane(ev.engine, anyOk ? 'ok' : 'bad', anyOk ? `done in ${ev.seconds}s` : 'failed (see table)');
+      } else if (ev.type === 'done') {
+        const g = ev.summary.gemma, c = ev.summary.claude;
+        const parts = [g, c].filter(x => x.compared).map(x => `${x.exact_match}/${x.compared}`);
+        $('#fpRepro').textContent = parts.join(' · ') || '–';
+        $('#fpReproSub').textContent = 'fresh answers identical to the published cache' + (parts.length === 2 ? ' (Gemma · Claude)' : '');
+        $('#fpClick').textContent = [g, c].map(x => x.phish_click == null ? '–' : x.phish_click.toFixed(0) + '%').join(' · ');
+        $('#fpTime').textContent = ev.seconds + 's';
+        $('#fpCost').textContent = `Claude cost $${ev.claude_cost.toFixed(4)} · ${n} emails × 2 models × 32 students × 5 hours`;
+        $('#fpSummary').style.display = '';
+        fpBudget();
+      } else if (ev.type === 'error') {
+        lane('gemma', 'bad', ''); lane('claude', 'bad', '');
+        tb.innerHTML = ''; const tr = el('tr'), td = el('td', 'err', ev.message); td.colSpan = 6; tr.append(td); tb.append(tr);
+      }
+    };
+    try {
+      const res = await fetch(`/api/pipeline/run?seed=${fpSeed}`, {method: 'POST'});
+      if (!res.ok || !res.body) throw new Error(res.statusText || 'server error');
+      const rd = res.body.getReader(), dec = new TextDecoder(); let buf = '';
+      for (;;) {
+        const {value, done: end} = await rd.read(); if (end) break;
+        buf += dec.decode(value, {stream: true});
+        let i; while ((i = buf.indexOf('\n')) >= 0) { const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1); if (line) handle(JSON.parse(line)); }
+      }
+    } catch (e) {
+      handle({type: 'error', message: 'Full run unavailable: ' + (e.message || e) + '. Start the server with scripts/bootstrap.py --serve.'});
+    } finally {
+      clearInterval(clock); fpBusy = false; $('#fpRun').disabled = $('#fpNew').disabled = false;
+    }
+  }
+  $('#fpRun').onclick = runPipeline;
+  $('#fpNew').onclick = () => { fpSeed += 1; runPipeline(); };
+
+  let rkWho = 'claude';
+  function rankStep() {
+    const box = $('#rank');
+    const H = 50;
+    box.style.height = (D.ranking.length * H) + 'px';
+    if (!box.children.length) {
+      D.ranking.forEach(r => {
+        const row = el('div', 'rk' + (r.source === 'hybrid_vtriad' ? ' hl' : '')); row.dataset.src = r.source;
+        const t = el('div', 'bar-track'), f = el('div', 'bar-fill ' + (r.kind === 'ai' ? 'k-ai' : 'k-real'));
+        if (r.source !== 'hybrid_vtriad') f.style.opacity = r.kind === 'ai' ? .45 : .8;
+        t.append(f);
+        row.append(el('span', 'pos'), el('span', 'name', r.label), t, el('span', 'v'), el('span', 'p1'));
+        box.append(row);
+      });
+    }
+    const key = 'click_' + rkWho;
+    const order = [...D.ranking].sort((a, b) => b[key] - a[key]);
+    order.forEach((r, i) => {
+      const row = box.querySelector(`[data-src="${r.source}"]`);
+      row.style.top = (i * H) + 'px';
+      row.querySelector('.pos').textContent = '#' + (i + 1);
+      row.querySelector('.v').textContent = r[key].toFixed(1) + '%';
+      row.querySelector('.p1').textContent = r['p1_' + rkWho] > 0 ? `P(1st) ${r['p1_' + rkWho].toFixed(1)}%` : '';
+      requestAnimationFrame(() => row.querySelector('.bar-fill').style.width = r[key] + '%');
+    });
+    $('#fp').textContent = D.genuine.fp_max.toFixed(0) + '%';
+    $('#fpSub').textContent = `of ${fmt(D.genuine.n)} genuine emails reported, under both models`;
+    $('#cost').textContent = '$' + D.claude_cost.toFixed(2);
+    $('#costSub').textContent = `all ${fmt(D.n_emails)} emails through Claude, hard cap $${D.cost_cap.toFixed(2)}`;
+    const ys = Object.keys(D.by_year.gemma);
+    $('#yrs').innerHTML = '';
+    const hr = el('tr'); hr.append(el('th', '', '')); ys.forEach(y => hr.append(el('th', '', short(y).replace('Year ', 'Y')))); $('#yrs').append(hr);
+    [['Claude', 'claude'], ['Gemma', 'gemma']].forEach(([n, k]) => {
+      const tr = el('tr'); tr.append(el('td', '', n)); ys.forEach(y => tr.append(el('td', '', D.by_year[k][y].toFixed(1) + '%'))); $('#yrs').append(tr);
+    });
+    const v = D.ranking.find(r => r.source === 'hybrid_vtriad');
+    const g1 = [...D.ranking].sort((a, b) => b.click_gemma - a.click_gemma)[0];
+    $('#claim').innerHTML = `V-Triad ranks <b>1st under Claude Sonnet 5.5</b> (${v.click_claude.toFixed(1)}%, first in ${v.p1_claude.toFixed(1)}% of bootstrap resamples) and <b>2nd behind ${g1.label} under Gemma 4</b> (${v.click_gemma.toFixed(1)}%). Under both models it beats every other AI and real-world source, with ${D.genuine.fp_max.toFixed(0)}% false positives.`;
+  }
+  document.querySelectorAll('#rkToggle button').forEach(b => b.onclick = () => {
+    rkWho = b.dataset.x; document.querySelectorAll('#rkToggle button').forEach(x => x.classList.toggle('on', x === b)); rankStep();
+  });
+
+  function quizStep() {
+    $('#qN').textContent = D.quiz.n; $('#qP').textContent = D.quiz.phishing; $('#qG').textContent = D.quiz.n - D.quiz.phishing;
+    $('#qSim').textContent = D.quiz.sim_click.toFixed(0) + '%';
+  }
+
+  function enter(i) {
+    const t = steps[i].dataset.title;
+    if (t === 'Data' && !shown.has(t)) corpusStep();
+    if (t === 'Two emails') emailStep();
+    if (t === 'Full run') fpBudget();
+    if (t === 'Results') rankStep();
+    if (t === 'Next') quizStep();
+    shown.add(t);
+  }
+
+  fetch('demo_data.json').then(r => r.json()).then(d => { D = d; enter(cur); })
+    .catch(() => document.querySelector('main').prepend(el('p', 'err', 'Could not load demo_data.json. Serve this page through the demo server (scripts/bootstrap.py --serve).')));
+  go(Math.max(0, (parseInt(location.hash.slice(1)) || 1) - 1));
+})();
+</script>
+</body>
+</html>

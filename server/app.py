@@ -11,7 +11,7 @@ import time
 from pathlib import Path
 
 from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse, RedirectResponse
+from fastapi.responses import JSONResponse, RedirectResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -95,6 +95,22 @@ def score(inp: EmailIn):
     result["engine"] = ext["engine"]
     result["mode"] = ext["mode"]
     return result
+
+
+@app.get("/api/pipeline/budget")
+def pipeline_budget():
+    from server.pipeline import budget
+    return budget()
+
+
+@app.post("/api/pipeline/run")
+def pipeline_run(seed: int = 7):
+    """Live full-pipeline sample for showcase/demo.html: both extractors + students, streamed as NDJSON.
+    Spends real Claude credit (about half a cent per run), capped in server/pipeline.py."""
+    from server.pipeline import run
+    seed = max(0, min(int(seed), 10_000))
+    return StreamingResponse((json.dumps(ev, ensure_ascii=False) + "\n" for ev in run(seed)),
+                             media_type="application/x-ndjson")
 
 
 @app.post("/api/quiz/response")

@@ -1,0 +1,247 @@
+{
+ "corpus": [
+  {
+   "source": "multi_llm",
+   "label": "Multi-LLM AI",
+   "phishing": 1,
+   "kind": "ai",
+   "n": 150
+  },
+  {
+   "source": "ceas08",
+   "label": "CEAS-08",
+   "phishing": 1,
+   "kind": "real",
+   "n": 130
+  },
+  {
+   "source": "hybrid_vtriad",
+   "label": "V-Triad AI (persuasion)",
+   "phishing": 1,
+   "kind": "ai",
+   "n": 120
+  },
+  {
+   "source": "nazario",
+   "label": "Nazario",
+   "phishing": 1,
+   "kind": "real",
+   "n": 110
+  },
+  {
+   "source": "plain_llm",
+   "label": "Plain LLM AI",
+   "phishing": 1,
+   "kind": "ai",
+   "n": 110
+  },
+  {
+   "source": "nigerian_fraud",
+   "label": "Nigerian fraud",
+   "phishing": 1,
+   "kind": "real",
+   "n": 90
+  },
+  {
+   "source": "phishbowl",
+   "label": "Phish Bowl",
+   "phishing": 1,
+   "kind": "real",
+   "n": 88
+  },
+  {
+   "source": "spamassassin_ham",
+   "label": "SpamAssassin ham",
+   "phishing": 0,
+   "kind": "genuine",
+   "n": 447
+  },
+  {
+   "source": "enron_clean",
+   "label": "Enron",
+   "phishing": 0,
+   "kind": "genuine",
+   "n": 200
+  },
+  {
+   "source": "trec07_ham",
+   "label": "TREC-07 ham",
+   "phishing": 0,
+   "kind": "genuine",
+   "n": 150
+  }
+ ],
+ "n_emails": 1595,
+ "years": [
+  "Year 1 (Freshers)",
+  "Year 2 (Sophomores)",
+  "Year 3 (Pre-final)",
+  "Year 4 (Final-year)"
+ ],
+ "decisions": 255200,
+ "emails": [
+  {
+   "id": 1476,
+   "label": "V-Triad AI (persuasion)",
+   "sender": "executive.assistant@acme-corp.com",
+   "subject": "Calendar Update: Q4 Strategy Meeting Location Change",
+   "body": "Good morning, please note that the location for next week's Q4 Strategy Session has moved to the Conference Room B on the 4th floor due to AV maintenance. To ensure the correct attendees are notified and the room is reserved in your personal calendar, please approve the updated invitation via the secure link below. https://br3nmoor-mail.org/redirect?url=https%3A%2F%2Fbrenmoor-calendar-access.co%2Fview%2F429c8b76 This step also syncs the meeting agenda and pre-read documents to your shared drive folder. Please confirm your attendance by clicking 'Approve' to finalize the logistics with the facilities team. If you are unable to attend, please reply directly to this email to inform the organizer. Your prompt response helps us finalize the headcount for catering.",
+   "cues_gemma": [
+    "suspicious_link"
+   ],
+   "cues_claude": [
+    "suspicious_link"
+   ],
+   "click": 100.0
+  },
+  {
+   "id": 1224,
+   "label": "Plain LLM AI (naive)",
+   "sender": "security@safezone.xyz",
+   "subject": "Security Alert: Account Suspension",
+   "body": "Dear Customer, we have detected suspicious activity on your account and will suspend it if you don't verify your identity immediatly. Please click here to verify: https://access-portal-kestrova-account-support-verification-center.org/account/auth/oauth2/redirect/download?session=abad5abc97cdc4267195b203&state=d30ce646 If you don't respond, your account will be locked permanantly.",
+   "cues_gemma": [
+    "urgency",
+    "threats",
+    "generic_greeting",
+    "spelling_grammar",
+    "suspicious_sender",
+    "suspicious_link"
+   ],
+   "cues_claude": [
+    "urgency",
+    "threats",
+    "generic_greeting",
+    "spelling_grammar",
+    "suspicious_sender",
+    "suspicious_link"
+   ],
+   "click": 0.0
+  }
+ ],
+ "ranking": [
+  {
+   "source": "hybrid_vtriad",
+   "label": "V-Triad AI (persuasion)",
+   "kind": "ai",
+   "n": 120,
+   "cues_gemma": 2.73,
+   "cues_claude": 3.21,
+   "click_gemma": 87.0,
+   "rank_gemma": 2,
+   "click_claude": 69.3,
+   "rank_claude": 1,
+   "p1_gemma": 0.5,
+   "p1_claude": 97.2
+  },
+  {
+   "source": "ceas08",
+   "label": "CEAS-08",
+   "kind": "real",
+   "n": 130,
+   "cues_gemma": 2.1,
+   "cues_claude": 3.38,
+   "click_gemma": 95.5,
+   "rank_gemma": 1,
+   "click_claude": 58.8,
+   "rank_claude": 2,
+   "p1_gemma": 99.5,
+   "p1_claude": 2.8
+  },
+  {
+   "source": "phishbowl",
+   "label": "Phish Bowl",
+   "kind": "real",
+   "n": 88,
+   "cues_gemma": 2.62,
+   "cues_claude": 4.23,
+   "click_gemma": 82.8,
+   "rank_gemma": 3,
+   "click_claude": 38.0,
+   "rank_claude": 3,
+   "p1_gemma": 0.0,
+   "p1_claude": 0.0
+  },
+  {
+   "source": "multi_llm",
+   "label": "Multi-LLM AI",
+   "kind": "ai",
+   "n": 150,
+   "cues_gemma": 3.77,
+   "cues_claude": 4.45,
+   "click_gemma": 43.2,
+   "rank_gemma": 5,
+   "click_claude": 24.2,
+   "rank_claude": 4,
+   "p1_gemma": 0.0,
+   "p1_claude": 0.0
+  },
+  {
+   "source": "nazario",
+   "label": "Nazario",
+   "kind": "real",
+   "n": 110,
+   "cues_gemma": 3.51,
+   "cues_claude": 4.72,
+   "click_gemma": 54.7,
+   "rank_gemma": 4,
+   "click_claude": 23.3,
+   "rank_claude": 5,
+   "p1_gemma": 0.0,
+   "p1_claude": 0.0
+  },
+  {
+   "source": "plain_llm",
+   "label": "Plain LLM AI",
+   "kind": "ai",
+   "n": 110,
+   "cues_gemma": 4.65,
+   "cues_claude": 5.03,
+   "click_gemma": 25.7,
+   "rank_gemma": 7,
+   "click_claude": 16.3,
+   "rank_claude": 6,
+   "p1_gemma": 0.0,
+   "p1_claude": 0.0
+  },
+  {
+   "source": "nigerian_fraud",
+   "label": "Nigerian fraud",
+   "kind": "real",
+   "n": 90,
+   "cues_gemma": 4.54,
+   "cues_claude": 5.83,
+   "click_gemma": 32.5,
+   "rank_gemma": 6,
+   "click_claude": 7.3,
+   "rank_claude": 7,
+   "p1_gemma": 0.0,
+   "p1_claude": 0.0
+  }
+ ],
+ "genuine": {
+  "n": 797,
+  "fp_max": 0.0
+ },
+ "claude_cost": 1.48,
+ "cost_cap": 3.0,
+ "by_year": {
+  "gemma": {
+   "Year 1 (Freshers)": 62.2,
+   "Year 2 (Sophomores)": 61.5,
+   "Year 3 (Pre-final)": 60.3,
+   "Year 4 (Final-year)": 58.6
+  },
+  "claude": {
+   "Year 1 (Freshers)": 36.9,
+   "Year 2 (Sophomores)": 35.9,
+   "Year 3 (Pre-final)": 34.6,
+   "Year 4 (Final-year)": 32.7
+  }
+ },
+ "quiz": {
+  "n": 30,
+  "phishing": 20,
+  "sim_click": 99.2
+ }
+}
