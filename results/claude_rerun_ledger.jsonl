@@ -1,0 +1,15 @@
+{"kind": "prewarm", "tokens": {"input": 46, "output": 9, "write_1h": 0, "write_5m": 0, "read": 5488}, "cost_usd": 0.0007308000000000001, "t": "09:01:56"}
+{"kind": "batch", "batch_id": "msgbatch_01Jg3XpRf4Tu3Eiocntkv6DH", "n": 20, "ok": 20, "tokens": {"input": 9868, "output": 533, "write_1h": 5488, "write_5m": 0, "read": 104272}, "cost_usd": 0.028722600000000004, "t": "09:08:05"}
+{"kind": "prewarm", "tokens": {"input": 46, "output": 9, "write_1h": 5488, "write_5m": 0, "read": 0}, "cost_usd": 0.022134, "t": "09:12:51"}
+{"kind": "batch", "batch_id": "msgbatch_01N6qKSkb1ns1UDcukGJR2AA", "n": 20, "ok": 20, "tokens": {"input": 8491, "output": 583, "write_1h": 0, "write_5m": 0, "read": 109760}, "cost_usd": 0.016894, "t": "09:18:19"}
+{"kind": "prewarm", "tokens": {"input": 46, "output": 9, "write_1h": 0, "write_5m": 0, "read": 5488}, "cost_usd": 0.0007308000000000001, "t": "09:26:21"}
+{"kind": "batch", "batch_id": "msgbatch_01Qib4aZwybUHjXCEjWjDgR2", "n": 60, "ok": 60, "tokens": {"input": 31336, "output": 564, "write_1h": 0, "write_5m": 0, "read": 329280}, "cost_usd": 0.05061999999999999, "t": "09:31:29"}
+{"kind": "batch", "batch_id": "msgbatch_01CPPJSYW9ddvwiRkQ2Ksjr9", "n": 237, "ok": 237, "tokens": {"input": 121816, "output": 2176, "write_1h": 0, "write_5m": 0, "read": 1300656}, "cost_usd": 0.19772879999999998, "t": "09:37:58"}
+{"kind": "batch", "batch_id": "msgbatch_01JGB5jSPimwfeS2fKdYxTky", "n": 222, "ok": 222, "tokens": {"input": 126043, "output": 2040, "write_1h": 0, "write_5m": 0, "read": 1218336}, "cost_usd": 0.1971598000000001, "t": "09:44:08"}
+{"kind": "batch", "batch_id": "msgbatch_01MNvs1n89pXSY13anyowuep", "n": 208, "ok": 208, "tokens": {"input": 128814, "output": 2049, "write_1h": 0, "write_5m": 0, "read": 1141504}, "cost_usd": 0.19613419999999998, "t": "09:46:13"}
+{"kind": "batch", "batch_id": "msgbatch_01VpgdyJAtZzpg98dTMtQ9Bt", "n": 193, "ok": 193, "tokens": {"input": 124233, "output": 4681, "write_1h": 0, "write_5m": 0, "read": 1059184}, "cost_usd": 0.20059719999999998, "t": "09:48:18"}
+{"kind": "batch", "batch_id": "msgbatch_01UFzNSySbpCeWJnMEFFhsai", "n": 178, "ok": 178, "tokens": {"input": 92564, "output": 7395, "write_1h": 0, "write_5m": 0, "read": 976864}, "cost_usd": 0.1783822, "t": "09:50:03"}
+{"kind": "batch", "batch_id": "msgbatch_01MM8nXweMrNvCTQu5ML4E5x", "n": 165, "ok": 165, "tokens": {"input": 69128, "output": 6717, "write_1h": 0, "write_5m": 0, "read": 905520}, "cost_usd": 0.147989, "t": "09:52:28"}
+{"kind": "batch", "batch_id": "msgbatch_01NSFJNkMjdhW7udqKHGYvPy", "n": 154, "ok": 154, "tokens": {"input": 59029, "output": 5562, "write_1h": 0, "write_5m": 0, "read": 845152}, "cost_usd": 0.1290966, "t": "09:54:13"}
+{"kind": "batch", "batch_id": "msgbatch_01SCvt5wWgJffGtJRw5aSJ2m", "n": 145, "ok": 145, "tokens": {"input": 61737, "output": 4310, "write_1h": 0, "write_5m": 0, "read": 795760}, "cost_usd": 0.123075, "t": "09:56:17"}
+{"kind": "batch", "batch_id": "msgbatch_01XrtJ6KK5uHZBF4F1HfpmmM", "n": 33, "ok": 33, "tokens": {"input": 11350, "output": 910, "write_1h": 0, "write_5m": 0, "read": 181104}, "cost_usd": 0.024955200000000004, "t": "09:58:22"}
