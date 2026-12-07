@@ -98,8 +98,12 @@ def main():
     # ---- 1. corpus ---------------------------------------------------------------------------------
     stage(1, "Corpus", "validate, then pick the emails for this run")
     t = time.time()
+    report = "results/validate_v3_report.json"    # the validator rewrites this; keep the committed full report
+    saved = open(report, "rb").read() if os.path.exists(report) else None
     r = subprocess.run([sys.executable, "scripts/validate_dataset.py"], capture_output=True, text=True,
                        encoding="utf-8", errors="replace", env={**os.environ, "PYTHONIOENCODING": "utf-8"})
+    if saved is not None:
+        open(report, "wb").write(saved)
     lines = [l for l in r.stdout.splitlines() if l.strip()]
     for l in lines[-8:]:
         con.print("  " + l)

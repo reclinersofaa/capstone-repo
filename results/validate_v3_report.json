@@ -136,6 +136,11 @@
    "detail": "697 hosts, 0 unexpected: []"
   },
   {
+   "check": "safety (dns): no synthetic host resolves",
+   "ok": true,
+   "detail": "0 resolve: []"
+  },
+  {
    "check": "attachments: format name|mime|size_kb",
    "ok": true,
    "detail": "[]"
@@ -194,6 +199,61 @@
    "check": "determinism: rewrite re-run is byte-identical",
    "ok": true,
    "detail": ""
+  },
+  {
+   "check": "cache: 1,595/1,595 hits in v3 cache",
+   "ok": true,
+   "detail": "1595/1595"
+  },
+  {
+   "check": "cache: only valid cue names",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "cache: no suspicious_sender on sender-less rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "cache: no suspicious_attachment without attachment",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "label isolation (dynamic): shuffled label/source/audit cols -> identical decisions",
+   "ok": true,
+   "detail": "7500 decisions compared"
+  },
+  {
+   "check": "results: 32 student agents x 5 hours (8am-4pm)",
+   "ok": true,
+   "detail": "32 agents, hours [np.float64(8.0), np.float64(10.0), np.float64(12.0), np.float64(14.0), np.float64(16.0)]"
+  },
+  {
+   "check": "results: exactly 160 decisions per email",
+   "ok": true,
+   "detail": "min=160 max=160 emails=1595"
+  },
+  {
+   "check": "results: 255,200 rows",
+   "ok": true,
+   "detail": "255,200"
+  },
+  {
+   "check": "results: source/label per email match corpus",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "results: perceived_vulnerability constant within each year group",
+   "ok": true,
+   "detail": "{'Year 1 (Freshers)': 0.3, 'Year 2 (Sophomores)': 0.38, 'Year 3 (Pre-final)': 0.47, 'Year 4 (Final-year)': 0.55}"
+  },
+  {
+   "check": "results: base_suspicion_threshold constant",
+   "ok": true,
+   "detail": "[3.25]"
   }
  ],
  "info": [
@@ -220,6 +280,10 @@
   {
    "info": "attachments: benign attachments",
    "detail": "22 benign / 77 phishing; benign risky-type (verbatim from body): 0"
+  },
+  {
+   "info": "cache: phishing rows with [] listed for review",
+   "detail": "5: [1129, 1138, 1144, 1151, 1189]"
   }
  ]
 }
