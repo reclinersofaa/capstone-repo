@@ -53,9 +53,9 @@ EMAILS = {
                    "Congratulations to all the selected students!" + SIGN)),
         dict(id="P3", sender="placementsupport@halvorix-placements-app.co",
              subject="Upcoming Placement Opportunity: Brenmoor Analytics — Check Details!",
-             attachments="",
+             attachments=f"Brenmoor_Eligible_Students_2027.xlsx|{XLSX}|24",
              body=("Dear Student,\n\nWe are pleased to inform you that Brenmoor Analytics is organizing a Full Time "
-                   "Employment recruitment drive.\n\nEvent: Brenmoor Analytics | Graduate Engineer Trainee | Drive\n"
+                   "Employment recruitment drive. The list of eligible students is attached.\n\nEvent: Brenmoor Analytics | Graduate Engineer Trainee | Drive\n"
                    "Date: 16th December 2026, 08:30\nRounds: Online assessment, Interview\n"
                    "Application Deadline: 8 Dec 2026, 09:00 pm\nRole: Graduate Engineer Trainee\nLocation: Bengaluru\n"
                    "CTC: ₹7.20 LPA\nEligibility: UG CGPA ≥ 7.0 | Active Backlogs: 0\nDepartments: B.Tech CSE, AIML\n\n"
@@ -76,9 +76,9 @@ EMAILS = {
                    "(venue will be shared with the interview list)" + SIGN)),
         dict(id="G2", sender="placementsupport@halvorixtech.ac.in",
              subject="Upcoming Placement Opportunity: Brenmoor Analytics — Check Details!",
-             attachments="",
+             attachments=f"Brenmoor_Eligible_Students_2027.xlsx|{XLSX}|24",
              body=("Dear Student,\n\nWe are pleased to inform you that Brenmoor Analytics is organizing a Full Time "
-                   "Employment recruitment drive.\n\nEvent: Brenmoor Analytics | Graduate Engineer Trainee | Drive\n"
+                   "Employment recruitment drive. The list of eligible students is attached.\n\nEvent: Brenmoor Analytics | Graduate Engineer Trainee | Drive\n"
                    "Date: 16th December 2026, 08:30\nRounds: Online assessment, Interview\n"
                    "Application Deadline: 8 Dec 2026, 09:00 pm\nRole: Graduate Engineer Trainee\nLocation: Bengaluru\n"
                    "CTC: ₹7.20 LPA\nEligibility: UG CGPA ≥ 7.0 | Active Backlogs: 0\nDepartments: B.Tech CSE, AIML\n\n"

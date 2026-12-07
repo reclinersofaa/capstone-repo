@@ -144,9 +144,14 @@
         <div class="mw-body" id="ex-body"></div>
       </div>
       <div class="legend" id="ex-legend"></div>
-      <div class="scorebox"><span class="k">Click-through rate</span> <span class="big" id="ex-rate">-</span></div>
-      <p class="note" id="ex-read"></p>
-      <p class="note">Share of the 32 simulated B.Tech CS students (4 years × 8) who click, across the 8am–4pm day. A relative, within-model score, not a real-world click rate: fewer detectable red flags means a higher score by construction.</p>
+      <div class="two-col">
+        <div>
+          <div class="scorebox"><span class="k">Click-through rate</span> <span class="big" id="ex-rate">-</span></div>
+          <p class="note" id="ex-read"></p>
+          <p class="note">Share of the 32 simulated B.Tech CS students (4 years × 8) who click, across the 8am–4pm day. The graph shows how many click at each point in the day.</p>
+        </div>
+        <figure style="margin:0"><svg id="ex-chart" viewBox="0 0 320 200" role="img" aria-label="Click-through rate through the day"></svg></figure>
+      </div>
     </div>
   </section>
 
@@ -248,6 +253,11 @@
   // (every 2nd sentence). Safe on already-escaped/highlighted HTML -- no cue label
   // or highlight markup contains ". " followed by a capital letter.
   function paragraphize(html){
+    if (/\n/.test(html)) {   // the email has its own layout: blank line = new paragraph, single newline = line break
+      return html.replace(/\r/g, '').split(/\n\s*\n/).map(function(p){
+        return '<p>' + p.replace(/^\n+|\n+$/g, '').replace(/\n/g, '<br>') + '</p>';
+      }).join('');
+    }
     var n = 0;
     return '<p>' + html.replace(/([.!?])\s+(?=[A-Z])/g, function(m, p){
       n++;
@@ -349,6 +359,7 @@
 
   function renderScore(prefix, res){
     $(prefix + '-rate').textContent = res.overall_click_rate + '%';
+    if (res.per_hour && res.per_hour.length > 1) chart(prefix + '-chart', res.per_hour);
   }
 
   // ---- example cycling ----
@@ -429,8 +440,11 @@
             '<div class="mw-body" id="own-body"></div>' +
           '</div>' +
           '<div class="legend" id="own-legend"></div>' +
-          '<div class="scorebox"><span class="k">Click-through rate</span> <span class="big" id="own-rate"></span></div>' +
-          '<p class="note">Extracted by ' + esc(res.d.engine || 'the extractor') + ' (' + esc(res.d.mode || '') + ').</p>';
+          '<div class="two-col">' +
+            '<div><div class="scorebox"><span class="k">Click-through rate</span> <span class="big" id="own-rate"></span></div>' +
+            '<p class="note">Extracted by ' + esc(res.d.engine || 'the extractor') + ' (' + esc(res.d.mode || '') + ').</p></div>' +
+            '<figure style="margin:0"><svg id="own-chart" viewBox="0 0 320 200" role="img" aria-label="Click-through rate through the day"></svg></figure>' +
+          '</div>';
         renderMail('own', sender, subject, body, res.d.cues, att);
         renderScore('own', res.d);
       })
