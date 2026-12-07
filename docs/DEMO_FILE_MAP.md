@@ -25,6 +25,7 @@ Opening line: *"That was the pipeline running. Here's the code behind each stage
 | File | Lines | What it is |
 |---|---|---|
 | `data/processed/master_emails_v3.csv` | **1** (header) | One row per email. Columns: `subject, sender, body, extracted_urls, source, actual_class, attachments, link_technique, attachment_technique`. |
+| `data/processed/master_emails_v4.csv` | **rows 2–10** (ids 9901–9909) | v3 plus the 9 fictional placement emails from the live scorer on top. The rows below them are the v3 corpus unchanged. The research numbers all come from v3; v4 is for showing the live-scorer emails in the same format. |
 | `src/synthetic_iocs.py` | **32** `FICTIONAL_BRANDS`, **38** `REAL_BRAND_DENYLIST` | Every company in a link is invented, and real brands are blocked. |
 | `src/synthetic_iocs.py` | **57** `URL_TECHNIQUES`, **62** `ATTACHMENT_TECHNIQUES` | The real-world link tricks (look-alike domains, shorteners, IP links…) and attachment tricks (double extension, macros, archives). |
 | `scripts/validate_dataset.py` | **101–107** | Segregation: each source has exactly one label, and labels never change. |

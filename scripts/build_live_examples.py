@@ -26,6 +26,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 OUT = ROOT / "showcase" / "live_examples.json"
+V3_CSV = ROOT / "data" / "processed" / "master_emails_v3.csv"
+CSV_OUT = ROOT / "data" / "processed" / "master_emails_v4.csv"
 CACHE = ROOT / "data" / "cue_cache_live_placement" / "gemma4-12b"
 XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
 XLSM = "application/vnd.ms-excel.sheet.macroEnabled.12"
@@ -155,6 +157,20 @@ def main():
         out[key] = {"label": label, "examples": examples}
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print("wrote", OUT)
+    # master_emails_v4.csv = these 9 demo emails on top (ids 9901-9909) + the untouched v3 corpus below.
+    # v3 stays the research corpus; every published number comes from v3, not v4.
+    import pandas as pd
+    v3 = pd.read_csv(V3_CSV)
+    tech = {"P1": "macro_enabled", "O2": "double_extension"}
+    rows = [{"email_id": 9901 + i, "subject": e["subject"], "sender": e["sender"], "body": e["body"],
+             "extracted_urls": ";".join(URL_RX.findall(e["body"])), "source": "live_demo_" + e["source"],
+             "actual_class": 0 if e["source"] == "genuine" else 1, "attachments": e["attachments"],
+             "link_technique": "", "attachment_technique": tech.get(e["email_id"], "")}
+            for i, e in enumerate(ex for g in out.values() for ex in g["examples"])]
+    v4 = pd.concat([pd.DataFrame(rows, columns=v3.columns), v3], ignore_index=True)
+    assert v4.email_id.is_unique and len(v4) == len(v3) + len(rows)
+    v4.to_csv(CSV_OUT, index=False, encoding="utf-8")
+    print("wrote", CSV_OUT, f"({len(rows)} demo emails on top + {len(v3)} v3 emails)")
 
 
 if __name__ == "__main__":
